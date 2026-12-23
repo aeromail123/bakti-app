@@ -13,6 +13,11 @@ import { Text } from '@/components/ui/text';
 import { TAGLINE } from '@/constants/brand';
 import { breakpoints, colors, radius, spacing } from '@/constants/theme';
 
+const FAMILY_SCENE_RATIO = 644 / 852;
+const DESKTOP_WAVES_HEIGHT = 90;
+/** Tagline (54) + jarak antar elemen + ruang kosong minimum di atas dan bawah logo. */
+const DESKTOP_BRAND_SPACING = 134;
+
 /** Ilustrasi kepala halaman. `overlap` = bagian bawah gambar yang tertutup kartu form. */
 const HEADERS = {
   mosque: { source: mosqueScene, ratio: 172 / 541, overlap: 0.24, logo: 132, tagline: true },
@@ -50,20 +55,25 @@ export function AuthLayout({ title, subtitle, children, header = 'mosque', showB
   );
 
   if (isDesktop) {
-    const sceneWidth = Math.min(width * 0.46, 660, (height * 0.5) / (644 / 852));
+    // Ilustrasi memakai sisa tinggi panel agar logo tidak terpotong di layar laptop yang pendek.
+    const logoWidth = Math.min(190, height * 0.2);
+    const freeHeight = height - logoWidth * 1.2 - DESKTOP_WAVES_HEIGHT - DESKTOP_BRAND_SPACING;
+    const sceneHeight = Math.min(height * 0.5, freeHeight, Math.min(width * 0.46, 660) * FAMILY_SCENE_RATIO);
     return (
       <View style={styles.desktop}>
         <View style={styles.brandPanel}>
           <View style={styles.brandContent}>
-            <Logo width={Math.min(190, height * 0.2)} />
+            <Logo width={logoWidth} />
             <Text style={[styles.center, styles.desktopTagline]}>{TAGLINE}</Text>
           </View>
-          <Image
-            source={familyScene}
-            aria-label="Ilustrasi ayah, ibu, dan anak membaca buku bersama"
-            style={[styles.brandScene, { width: sceneWidth, height: sceneWidth * (644 / 852) }]}
-          />
-          <Waves height={90} />
+          {sceneHeight >= 120 && (
+            <Image
+              source={familyScene}
+              aria-label="Ilustrasi ayah, ibu, dan anak membaca buku bersama"
+              style={[styles.brandScene, { width: sceneHeight / FAMILY_SCENE_RATIO, height: sceneHeight }]}
+            />
+          )}
+          <Waves height={DESKTOP_WAVES_HEIGHT} />
         </View>
         <ScrollView style={styles.formPanel} contentContainerStyle={styles.formPanelContent} keyboardShouldPersistTaps="handled">
           {showBack && <BackButton style={styles.desktopBack} />}

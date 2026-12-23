@@ -50,7 +50,7 @@ export function RegisterScreen() {
       subtitle="Mari bergabung untuk mendampingi anak tumbuh dalam kebaikan.">
       {failure && <Notice tone="error">{failure.message}</Notice>}
       <TextField
-        label="Nama Lengkap Orang Tua"
+        label="Nama Lengkap"
         icon="user"
         value={values.fullName}
         onChangeText={(text) => set('fullName', text)}
