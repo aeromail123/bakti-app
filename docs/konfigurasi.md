@@ -12,14 +12,20 @@ Jangan pernah memasukkan `sb_secret_...` atau `service_role` ke aplikasi ini.
 ## Supabase Dashboard
 
 1. **Authentication > URL Configuration**
-   - Site URL: alamat aplikasi (selama pengembangan `http://localhost:8081`).
-   - Redirect URLs: `http://localhost:8081/auth/callback`, `http://localhost:8081/reset-password`, `bakti://auth/callback`, `bakti://reset-password`, dan pasangan yang sama untuk domain production.
+   - Site URL: `https://bakti-app.vercel.app`
+   - Redirect URLs (satu per baris):
+     - `https://bakti-app.vercel.app/auth/callback`
+     - `https://bakti-app.vercel.app/reset-password`
+     - `http://localhost:8081/auth/callback`
+     - `http://localhost:8081/reset-password`
+     - `bakti://auth/callback`
+     - `bakti://reset-password`
 2. **Authentication > Sign In / Providers > Email**: aktifkan *Confirm email*; panjang password minimum 8; wajib huruf dan angka. Validasi di aplikasi dapat dilewati, jadi aturan di server tetap diperlukan.
 3. **SMTP**: layanan email bawaan Supabase hanya untuk percobaan dan sangat terbatas. Pasang SMTP sendiri sebelum aplikasi dipakai umum.
 
 ## Vercel
 
-Import repository, atur **Root Directory** ke `apps/mobile`, lalu isi kedua environment variable di atas. Pengaturan lain sudah ada di `vercel.json`.
+Proyek `bakti-app` sudah terhubung ke repository ini (Root Directory `apps/mobile`) dan kedua environment variable sudah terisi. Setiap push ke `main` otomatis memperbarui https://bakti-app.vercel.app. Pengaturan build ada di `apps/mobile/vercel.json`.
 
 ## Hal yang perlu diketahui
 
