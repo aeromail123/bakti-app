@@ -11,6 +11,8 @@ Jangan pernah memasukkan `sb_secret_...` atau `service_role` ke aplikasi ini.
 
 ## Supabase Dashboard
 
+Proyek yang dipakai: **BAKTI** (`illspixreqbdvwxnnkpe`). Pastikan kode ini ada di alamat browser sebelum mengubah pengaturan.
+
 1. **Authentication > URL Configuration**
    - Site URL: `https://bakti-app.vercel.app`
    - Redirect URLs (satu per baris):
