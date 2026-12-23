@@ -1,0 +1,88 @@
+/** Aturan validasi form. Fungsi murni: tidak bergantung pada React sehingga mudah diuji. */
+export type Errors<T> = Partial<Record<keyof T, string>>;
+
+export type LoginValues = { email: string; password: string };
+export type RegisterValues = {
+  fullName: string;
+  email: string;
+  phone: string;
+  password: string;
+  confirmPassword: string;
+  acceptTerms: boolean;
+  acceptPrivacy: boolean;
+};
+export type ResetValues = Pick<RegisterValues, 'password' | 'confirmPassword'>;
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const E164 = /^\+[1-9]\d{7,14}$/;
+
+export const normalizeEmail = (email: string) => email.trim().toLowerCase();
+
+/** "0812-3456-7890" -> "+6281234567890". Nomor luar negeri ditulis lengkap dengan "+". Null bila tidak valid. */
+export function normalizePhone(input: string): string | null {
+  let phone = input.replace(/[\s().-]/g, '');
+  if (phone.startsWith('00')) phone = `+${phone.slice(2)}`;
+  else if (phone.startsWith('0')) phone = `+62${phone.slice(1)}`;
+  else if (phone.startsWith('62')) phone = `+${phone}`;
+  else if (phone.startsWith('8')) phone = `+62${phone}`;
+  if (phone.startsWith('+62') && !/^\+628\d{7,11}$/.test(phone)) return null;
+  return E164.test(phone) ? phone : null;
+}
+
+export function validateEmail(email: string) {
+  const value = normalizeEmail(email);
+  if (!value) return 'Email wajib diisi.';
+  if (!value.includes('@') && normalizePhone(value)) {
+    return 'Masuk dengan nomor handphone belum tersedia. Gunakan email yang terdaftar.';
+  }
+  if (!EMAIL.test(value) || value.length > 254) return 'Format email belum benar. Contoh: nama@email.com';
+}
+
+export function validateNewPassword(password: string) {
+  if (!password) return 'Password wajib diisi.';
+  if (password.length < 8) return 'Password minimal 8 karakter.';
+  if (new TextEncoder().encode(password).length > 72) return 'Password terlalu panjang.'; // batas bcrypt
+  if (!/\p{L}/u.test(password) || !/\d/.test(password)) return 'Gunakan gabungan huruf dan angka.';
+}
+
+function clean<T>(errors: Errors<T>): Errors<T> {
+  return Object.fromEntries(Object.entries(errors).filter(([, message]) => message)) as Errors<T>;
+}
+
+export function validateLogin(values: LoginValues): Errors<LoginValues> {
+  return clean<LoginValues>({
+    email: validateEmail(values.email),
+    password: values.password ? undefined : 'Password wajib diisi.',
+  });
+}
+
+export function validateReset(values: ResetValues): Errors<ResetValues> {
+  return clean<ResetValues>({
+    password: validateNewPassword(values.password),
+    confirmPassword: !values.confirmPassword
+      ? 'Ulangi password untuk konfirmasi.'
+      : values.confirmPassword !== values.password
+        ? 'Konfirmasi password belum sama.'
+        : undefined,
+  });
+}
+
+export function validateRegister(values: RegisterValues): Errors<RegisterValues> {
+  const name = values.fullName.trim();
+  return clean<RegisterValues>({
+    fullName: !name
+      ? 'Nama lengkap wajib diisi.'
+      : name.length < 2 || name.length > 100
+        ? 'Nama harus 2 sampai 100 karakter.'
+        : undefined,
+    email: validateEmail(values.email)?.replace(/^Masuk dengan.*$/, 'Kolom ini untuk email, bukan nomor handphone.'),
+    phone: !values.phone.trim()
+      ? 'Nomor handphone wajib diisi.'
+      : normalizePhone(values.phone)
+        ? undefined
+        : 'Nomor belum benar. Contoh: 081234567890, atau +60123456789 untuk luar negeri.',
+    ...validateReset(values),
+    acceptTerms: values.acceptTerms ? undefined : 'Setujui Syarat & Ketentuan untuk melanjutkan.',
+    acceptPrivacy: values.acceptPrivacy ? undefined : 'Setujui Kebijakan Privasi untuk melanjutkan.',
+  });
+}

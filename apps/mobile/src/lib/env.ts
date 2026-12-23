@@ -1,0 +1,11 @@
+// Expo hanya menyisipkan EXPO_PUBLIC_* bila ditulis lengkap seperti di bawah (bukan process.env[nama]).
+const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
+const publishableKey = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+
+if (!url || !publishableKey) {
+  throw new Error(
+    'Konfigurasi Supabase belum lengkap. Isi EXPO_PUBLIC_SUPABASE_URL dan EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY (lihat .env.example), lalu jalankan ulang.',
+  );
+}
+
+export const env = { supabaseUrl: url, supabasePublishableKey: publishableKey };

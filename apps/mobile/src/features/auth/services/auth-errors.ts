@@ -1,0 +1,27 @@
+import { isAuthError, isAuthRetryableFetchError } from '@supabase/supabase-js';
+
+const GENERIC = 'Terjadi kendala di sistem kami. Coba lagi beberapa saat lagi.';
+export const OFFLINE_MESSAGE = 'Tidak dapat terhubung. Periksa koneksi internet, lalu coba lagi.';
+
+const MESSAGES: Record<string, string> = {
+  // Sengaja tidak menyebut mana yang salah, agar orang lain tidak bisa menebak email terdaftar.
+  invalid_credentials: 'Email atau password salah.',
+  email_not_confirmed: 'Email belum diverifikasi. Buka tautan yang kami kirim ke email kamu.',
+  over_email_send_rate_limit: 'Terlalu banyak permintaan email. Tunggu beberapa menit, lalu coba lagi.',
+  over_request_rate_limit: 'Terlalu banyak percobaan. Tunggu beberapa menit, lalu coba lagi.',
+  weak_password: 'Password terlalu mudah ditebak. Gunakan kombinasi lain.',
+  same_password: 'Password baru harus berbeda dari password lama.',
+  email_address_invalid: 'Alamat email ini tidak dapat digunakan.',
+  signup_disabled: 'Pendaftaran sedang ditutup sementara.',
+};
+
+export type AuthFailure = { code: string; message: string };
+
+export const isOffline = (error: unknown) => isAuthRetryableFetchError(error);
+
+/** Mengubah error teknis menjadi pesan aman. Detail asli tidak ditampilkan dan tidak dicatat ke console. */
+export function toAuthFailure(error: unknown): AuthFailure {
+  if (isOffline(error)) return { code: 'offline', message: OFFLINE_MESSAGE };
+  const code = (isAuthError(error) && error.code) || 'unknown';
+  return { code, message: MESSAGES[code] ?? GENERIC };
+}

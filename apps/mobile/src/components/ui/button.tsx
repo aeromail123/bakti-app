@@ -1,0 +1,63 @@
+import Feather from '@expo/vector-icons/Feather';
+import { ActivityIndicator, Pressable, StyleSheet } from 'react-native';
+
+import { colors, fonts, radius, spacing } from '@/constants/theme';
+
+import { Text } from './text';
+
+type Props = {
+  title: string;
+  onPress: () => void;
+  variant?: 'primary' | 'secondary';
+  loading?: boolean;
+  disabled?: boolean;
+  arrow?: boolean;
+};
+
+export function Button({ title, onPress, variant = 'primary', loading = false, disabled = false, arrow = false }: Props) {
+  const inactive = disabled || loading;
+  const color = variant === 'primary' ? colors.white : colors.primary;
+  return (
+    <Pressable
+      role="button"
+      aria-label={title}
+      aria-busy={loading}
+      aria-disabled={inactive}
+      disabled={inactive}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.base,
+        variant === 'primary' ? styles.primary : styles.secondary,
+        pressed && (variant === 'primary' ? styles.primaryPressed : styles.secondaryPressed),
+        disabled && styles.disabled,
+      ]}>
+      {loading ? (
+        <ActivityIndicator color={color} />
+      ) : (
+        <>
+          <Text style={[styles.title, { color }]}>{title}</Text>
+          {arrow && <Feather name="arrow-right" size={22} color={color} />}
+        </>
+      )}
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  base: {
+    minHeight: 56,
+    borderRadius: radius.button,
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.md,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.md,
+  },
+  primary: { backgroundColor: colors.primary, boxShadow: '0 4px 12px rgba(7, 91, 54, 0.18)' },
+  primaryPressed: { backgroundColor: colors.primaryDark, transform: [{ scale: 0.985 }] },
+  secondary: { backgroundColor: colors.white, borderWidth: 1.5, borderColor: colors.primary },
+  secondaryPressed: { backgroundColor: colors.greenLight },
+  disabled: { opacity: 0.55 },
+  title: { fontFamily: fonts.semibold, fontSize: 18, lineHeight: 24 },
+});
