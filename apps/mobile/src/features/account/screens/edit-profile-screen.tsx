@@ -10,33 +10,32 @@ import { TextField } from '@/components/ui/text-field';
 import { spacing } from '@/constants/theme';
 import { useForm } from '@/features/auth/hooks/use-form';
 import { validateProfile } from '@/features/auth/validations/auth';
-import type { Profile } from '@/types/database';
 
-import { useProfile } from '../hooks/use-profile';
-import { ProfileGate } from '../profile-gate';
-import { updateProfile } from '../services/profile-service';
+import { useAccount } from '../hooks/use-account';
+import { updateProfile } from '../services/account-service';
 
 export function EditProfileScreen() {
   return (
     <Screen title="Ubah Profil" back="/profile" width="form">
-      <ProfileGate>{(profile) => <EditProfileForm profile={profile} />}</ProfileGate>
+      <EditProfileForm />
     </Screen>
   );
 }
 
-function EditProfileForm({ profile }: { profile: Profile }) {
+function EditProfileForm() {
   const router = useRouter();
-  const { userId, setProfile } = useProfile();
+  const { userId, profile, reload } = useAccount();
   const phoneRef = useRef<TextInputInstance>(null);
   const { values, errors, failure, submitting, set, handleSubmit } = useForm(
-    { fullName: profile.full_name, phone: profile.phone },
+    { fullName: profile.full_name, phone: profile.phone ?? '' },
     validateProfile,
     async (v) => {
       const result = await updateProfile(userId, v);
-      if ('failure' in result) return result.failure;
-      setProfile(result.data);
-      router.replace('/profile');
-      return null;
+      if (!result) {
+        await reload();
+        router.replace('/profile');
+      }
+      return result;
     },
   );
 
@@ -58,7 +57,7 @@ function EditProfileForm({ profile }: { profile: Profile }) {
       />
       <TextField
         ref={phoneRef}
-        label="Nomor Handphone"
+        label="Nomor Handphone (opsional)"
         icon="phone"
         value={values.phone}
         onChangeText={(text) => set('phone', text)}

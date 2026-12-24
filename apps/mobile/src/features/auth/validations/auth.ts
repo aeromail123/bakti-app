@@ -1,3 +1,5 @@
+import { ageOn, parseDateInput } from '../../../lib/date.ts';
+
 /** Aturan validasi form. Fungsi murni: tidak bergantung pada React sehingga mudah diuji. */
 export type Errors<T> = Partial<Record<keyof T, string>>;
 
@@ -5,6 +7,8 @@ export type LoginValues = { email: string; password: string };
 export type RegisterValues = {
   fullName: string;
   email: string;
+  /** HH/BB/TTTT */
+  birthDate: string;
   phone: string;
   password: string;
   confirmPassword: string;
@@ -51,9 +55,20 @@ export function validateFullName(fullName: string) {
   if (name.length < 2 || name.length > 100) return 'Nama harus 2 sampai 100 karakter.';
 }
 
+export const MIN_SELF_REGISTER_AGE = 18; // aturan yang sama ditegakkan database
+
+export function validateBirthDate(text: string) {
+  if (!text) return 'Tanggal lahir wajib diisi.';
+  const date = parseDateInput(text);
+  if (!date || date < '1900-01-01' || ageOn(date) < 0) return 'Tanggal belum benar. Contoh: 17/05/1990';
+  if (ageOn(date) < MIN_SELF_REGISTER_AGE) {
+    return 'Pendaftaran mandiri untuk usia 18 tahun ke atas. Akun remaja nantinya dibuat bersama orang tua.';
+  }
+}
+
+/** Nomor handphone opsional; bila diisi harus benar. */
 export function validatePhone(phone: string) {
-  if (!phone.trim()) return 'Nomor handphone wajib diisi.';
-  if (!normalizePhone(phone)) return 'Nomor belum benar. Contoh: 081234567890, atau +60123456789 untuk luar negeri.';
+  if (phone.trim() && !normalizePhone(phone)) return 'Nomor belum benar. Contoh: 081234567890, atau +60123456789 untuk luar negeri.';
 }
 
 export type ProfileValues = Pick<RegisterValues, 'fullName' | 'phone'>;
@@ -88,6 +103,7 @@ export function validateRegister(values: RegisterValues): Errors<RegisterValues>
   return clean<RegisterValues>({
     ...validateProfile(values),
     email: validateEmail(values.email)?.replace(/^Masuk dengan.*$/, 'Kolom ini untuk email, bukan nomor handphone.'),
+    birthDate: validateBirthDate(values.birthDate),
     ...validateReset(values),
     acceptTerms: values.acceptTerms ? undefined : 'Setujui Syarat & Ketentuan untuk melanjutkan.',
     acceptPrivacy: values.acceptPrivacy ? undefined : 'Setujui Kebijakan Privasi untuk melanjutkan.',

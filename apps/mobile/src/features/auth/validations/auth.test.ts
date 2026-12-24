@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { normalizePhone, validateEmail, validateLogin, validateNewPassword, validateRegister } from './auth.ts';
+import { normalizePhone, validateBirthDate, validateEmail, validateLogin, validateNewPassword, validateRegister } from './auth.ts';
 
 const valid = {
   fullName: 'Siti Aminah',
   email: 'siti@email.com',
+  birthDate: '17/05/1990',
   phone: '0812-3456-7890',
   password: 'rahasia123',
   confirmPassword: 'rahasia123',
@@ -38,6 +39,23 @@ test('kekuatan password', () => {
 });
 
 test('registrasi valid tidak menghasilkan error', () => assert.deepEqual(validateRegister(valid), {}));
+
+test('nomor handphone opsional, tetapi harus benar bila diisi', () => {
+  assert.deepEqual(validateRegister({ ...valid, phone: ' ' }), {});
+  assert.deepEqual(Object.keys(validateRegister({ ...valid, phone: '0812' })), ['phone']);
+});
+
+test('batas usia pendaftaran mandiri', () => {
+  const now = new Date();
+  const two = (n: number) => String(n).padStart(2, '0');
+  const birthday = (years: number, days: number) => {
+    const d = new Date(now.getFullYear() - years, now.getMonth(), now.getDate() + days);
+    return `${two(d.getDate())}/${two(d.getMonth() + 1)}/${d.getFullYear()}`;
+  };
+  assert.equal(validateBirthDate(birthday(18, 0)), undefined);
+  assert.match(validateBirthDate(birthday(18, 1)) ?? '', /18 tahun/);
+  for (const input of ['', '31/02/1990', '01/01/1899', birthday(-1, 0)]) assert.ok(validateBirthDate(input), input);
+});
 
 test('registrasi: konfirmasi password dan kedua persetujuan wajib', () => {
   const errors = validateRegister({ ...valid, confirmPassword: 'beda12345', acceptTerms: false, acceptPrivacy: false });

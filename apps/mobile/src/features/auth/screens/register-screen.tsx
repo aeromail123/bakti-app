@@ -4,6 +4,7 @@ import { StyleSheet, View, type TextInputInstance } from 'react-native';
 
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
+import { DateField } from '@/components/ui/date-field';
 import { Notice } from '@/components/ui/notice';
 import { Text } from '@/components/ui/text';
 import { TextField } from '@/components/ui/text-field';
@@ -19,6 +20,7 @@ import { validateRegister, type RegisterValues } from '../validations/auth';
 const EMPTY: RegisterValues = {
   fullName: '',
   email: '',
+  birthDate: '',
   phone: '',
   password: '',
   confirmPassword: '',
@@ -30,6 +32,7 @@ export function RegisterScreen() {
   const router = useRouter();
   const { setPendingEmail } = useAuth();
   const emailRef = useRef<TextInputInstance>(null);
+  const birthRef = useRef<TextInputInstance>(null);
   const phoneRef = useRef<TextInputInstance>(null);
   const passwordRef = useRef<TextInputInstance>(null);
   const confirmRef = useRef<TextInputInstance>(null);
@@ -74,11 +77,22 @@ export function RegisterScreen() {
         autoComplete="email"
         returnKeyType="next"
         submitBehavior="submit"
+        onSubmitEditing={() => birthRef.current?.focus()}
+      />
+      <DateField
+        ref={birthRef}
+        label="Tanggal Lahir"
+        value={values.birthDate}
+        onChangeText={(text) => set('birthDate', text)}
+        error={errors.birthDate}
+        autoComplete="birthdate-full"
+        returnKeyType="next"
+        submitBehavior="submit"
         onSubmitEditing={() => phoneRef.current?.focus()}
       />
       <TextField
         ref={phoneRef}
-        label="Nomor Handphone"
+        label="Nomor Handphone (opsional)"
         icon="phone"
         value={values.phone}
         onChangeText={(text) => set('phone', text)}

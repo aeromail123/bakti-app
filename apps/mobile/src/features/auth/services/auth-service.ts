@@ -1,6 +1,7 @@
 import * as Linking from 'expo-linking';
 
 import { PRIVACY_VERSION, TERMS_VERSION } from '@/constants/legal';
+import { parseDateInput } from '@/lib/date';
 import { setRememberMe } from '@/lib/session-storage';
 import { supabase } from '@/lib/supabase';
 
@@ -39,6 +40,7 @@ export function signUp(values: RegisterValues): Result {
         data: {
           full_name: values.fullName.trim(),
           phone: normalizePhone(values.phone),
+          birth_date: parseDateInput(values.birthDate),
           terms_version: TERMS_VERSION,
           privacy_version: PRIVACY_VERSION,
         },
@@ -61,6 +63,12 @@ export async function updatePassword(password: string): Result {
   // Keluarkan perangkat lain: password mungkin diganti karena akun diakses orang lain.
   if (!failure) await run(() => supabase.auth.signOut({ scope: 'others' }));
   return failure;
+}
+
+/** Memastikan yang memegang perangkat memang pemilik akun sebelum tindakan berisiko. */
+export async function verifyPassword(email: string, password: string): Result {
+  const failure = await run(() => supabase.auth.signInWithPassword({ email, password }));
+  return failure?.code === 'invalid_credentials' ? { ...failure, message: 'Password saat ini salah.' } : failure;
 }
 
 export const signOut = (): Result => run(() => supabase.auth.signOut({ scope: 'local' }));

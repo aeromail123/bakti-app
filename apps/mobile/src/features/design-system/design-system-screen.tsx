@@ -73,7 +73,7 @@ export function DesignSystemScreen() {
       </Card>
       <Card style={styles.card}>
         <Text variant="subheading">Form</Text>
-        <TextField label="Kolom biasa" icon="user" value={text} onChangeText={setText} hint="Teks bantuan saat kolom aktif." />
+        <TextField label="Kolom biasa" icon="user" value={text} onChangeText={setText} hint="Teks bantuan untuk kolom ini." />
         <TextField label="Kolom dengan kesalahan" icon="mail" value="nama@" error="Format email belum benar." />
         <TextField label="Password" icon="lock" password value={text} onChangeText={setText} />
         <Checkbox label="Contoh pilihan" checked={checked} onChange={setChecked}>
