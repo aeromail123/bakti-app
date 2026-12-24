@@ -42,7 +42,7 @@ begin
   perform pg_temp.fails('persetujuan tidak bisa dihapus', 'delete from public.policy_consents', 'permission denied');
 
   -- Onboarding
-  perform pg_temp.equals('ringkasan akun baru', public.my_account(), '{"age_group": "adult", "onboarded": false, "is_parent": false, "access_paused": false, "permissions": [], "pending_documents": []}'::jsonb);
+  perform pg_temp.equals('ringkasan akun baru', public.my_account(), '{"age_group": "adult", "onboarded": false, "is_parent": false, "access_paused": false, "suspended": false, "permissions": [], "pending_documents": []}'::jsonb);
   perform public.complete_onboarding('2001-01-01', array['learning', 'family'], null, null);
   perform pg_temp.equals('onboarding tercatat', (public.my_account() ->> 'onboarded')::boolean, true);
   perform pg_temp.equals('tanggal lahir tidak tertimpa', (select birth_date from public.profiles), date '1990-05-17');
@@ -59,7 +59,7 @@ begin
   perform pg_temp.fails('akun lama di bawah umur ditolak', format('select public.complete_onboarding(%L, %L, %L, %L)', today - 5000, '{}', '0.3-draf', '0.4-draf'), 'UNDERAGE');
   perform pg_temp.fails('persetujuan versi lama ditolak', $q$select public.complete_onboarding('1980-01-01', '{}', '0.1-draf', '0.4-draf')$q$, 'CONSENT_REQUIRED');
   perform public.complete_onboarding('1980-01-01', '{}', '0.3-draf', '0.4-draf');
-  perform pg_temp.equals('akun lama selesai', public.my_account(), '{"age_group": "adult", "onboarded": true, "is_parent": false, "access_paused": false, "permissions": [], "pending_documents": []}'::jsonb);
+  perform pg_temp.equals('akun lama selesai', public.my_account(), '{"age_group": "adult", "onboarded": true, "is_parent": false, "access_paused": false, "suspended": false, "permissions": [], "pending_documents": []}'::jsonb);
 
   -- Role, permission, audit
   perform pg_temp.fails('pengguna biasa tidak bisa memberi role', format('select public.set_user_role(%L, %L, true)', b, 'admin'), 'FORBIDDEN');
@@ -82,7 +82,7 @@ begin
   perform pg_temp.fails('super admin terakhir tidak bisa menghapus akun', 'select public.delete_my_account()', 'LAST_SUPER_ADMIN');
 
   perform pg_temp.act_as(a);
-  perform pg_temp.equals('admin mendapat izin yang tepat', public.my_account() -> 'permissions', '["activities.manage", "content.publish", "content.write", "users.read"]'::jsonb);
+  perform pg_temp.equals('admin mendapat izin yang tepat', public.my_account() -> 'permissions', '["activities.manage", "analytics.read", "content.publish", "content.write", "notifications.send", "users.manage", "users.read"]'::jsonb);
   perform pg_temp.fails('admin tidak bisa memberi role', format('select public.set_user_role(%L, %L, true)', b, 'admin'), 'FORBIDDEN');
 
   -- Hapus akun

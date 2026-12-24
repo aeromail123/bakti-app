@@ -26,13 +26,19 @@ export function AdminScreen() {
   const [status, setStatus] = useState<ContentStatus>(permissions.includes('content.review') ? 'pending_review' : 'draft');
   return (
     <Screen title="Panel Pengelola" subtitle="Setiap materi harus disetujui peninjau sebelum terbit." back="/profile">
-      {(permissions.includes('activities.manage') || permissions.includes('roles.manage')) && (
+      {['activities.manage', 'notifications.send', 'settings.manage', 'roles.manage'].some((permission) => permissions.includes(permission)) && (
         <Card>
           {permissions.includes('activities.manage') && (
             <>
               <ListRow link icon="flag" title="Misi dan tantangan" onPress={() => router.navigate('/admin/missions')} />
               <ListRow link icon="award" title="Badge dan level" onPress={() => router.navigate('/admin/badges')} />
             </>
+          )}
+          {permissions.includes('notifications.send') && (
+            <ListRow link icon="bell" title="Pengumuman" onPress={() => router.navigate('/admin/announcements')} />
+          )}
+          {permissions.includes('settings.manage') && (
+            <ListRow link icon="sliders" title="Pengaturan sistem" description="Fitur aplikasi dan daftar izin" onPress={() => router.navigate('/admin/settings')} />
           )}
           {permissions.includes('roles.manage') && (
             <ListRow link icon="users" title="Kelola role" description="Beri akses kepada editor dan peninjau" onPress={() => router.navigate('/admin/roles')} />

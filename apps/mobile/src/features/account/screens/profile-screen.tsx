@@ -63,6 +63,7 @@ export function ProfileScreen() {
       )}
       <Card>
         <ListRow link icon="edit-2" title="Ubah profil" description="Nama dan nomor handphone" onPress={() => router.push('/profile/edit')} />
+        <ListRow link icon="bell" title="Notifikasi" description="Pilih yang ingin kamu terima" onPress={() => router.push('/profile/notifications')} />
         <ListRow link icon="lock" title="Ganti password" onPress={() => router.push('/profile/password')} />
         <ListRow link icon="file-text" title="Syarat & Ketentuan" onPress={() => router.push('/legal/terms')} />
         <ListRow link icon="shield" title="Kebijakan Privasi" onPress={() => router.push('/legal/privacy')} />

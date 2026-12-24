@@ -56,5 +56,13 @@
 36. **Orang tua hanya melihat jumlah kegiatan 30 hari**, itu pun bila remajanya membagikan. Setelah berusia 18 tahun ringkasan berhenti otomatis.
 37. **Orang tua terakhir tidak bisa pergi** selama masih ada akun remaja di keluarganya.
 
+## Tahap 7: pengelola dan notifikasi (24 Desember 2026)
+
+38. **Notifikasi tampil di dalam aplikasi**, belum berupa push ke HP. Kejadian pribadi (badge, apresiasi, kegiatan keluarga) dibuat trigger database; pengumuman dan materi baru disimpan satu baris untuk semua orang dan tampil sendiri saat jadwalnya tiba. Isi apresiasi tidak disalin ke notifikasi.
+39. **Tautan notifikasi hanya ke halaman di dalam aplikasi**, diperiksa database.
+40. **Daftar pengguna untuk admin** hanya berisi nama, email, kelompok usia, role, dan jumlah kegiatan. Nomor HP, tanggal lahir, keluarga, dan isi catatan tidak dikirim.
+41. **Menangguhkan akun** menutup materi, misi, keluarga, dan semua izin pengelola di tingkat database. Alasan wajib dan masuk audit log. Akun pengelola hanya bisa ditangguhkan Super Admin.
+42. **Analitik hanya angka gabungan.** Isi role dan izin hanya bisa diubah lewat migration.
+
 ### Migration
 Uji di komputer: `DATABASE_URL=postgres://... supabase/tests/run.sh` pada PostgreSQL kosong. Urutan rilis: pasang di dev, tinjau pratinjau, pasang di production, baru gabungkan ke `main`.

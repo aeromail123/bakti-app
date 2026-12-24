@@ -25,6 +25,8 @@ export type AccountSummary = {
   permissions: string[];
   /** Remaja yang izin orang tuanya dicabut. */
   access_paused: boolean;
+  /** Ditangguhkan pengelola. */
+  suspended: boolean;
   is_parent: boolean;
 };
 
@@ -133,6 +135,26 @@ export type ConsentRecord = {
   created_at: string;
 };
 export type FeatureConfiguration = { key: string; description: string; enabled: boolean; updated_at: string };
+export type AppNotification = {
+  id: string;
+  kind: 'achievement' | 'family' | 'content' | 'info';
+  title: string;
+  body: string;
+  link: string | null;
+  created_at: string;
+  unread: boolean;
+};
+export type NotificationPreferences = Record<AppNotification['kind'], boolean>;
+export type AnnouncementFields = { title: string; body: string; link: string | null; age_groups: ('teen' | 'adult')[]; publish_at: string };
+export type Announcement = AnnouncementFields & { id: string; kind: 'info' | 'content'; created_by: string | null; created_at: string };
+export type AdminUser = { id: string; full_name: string; email: string; age_group: 'teen' | 'adult' | null; created_at: string; suspended: boolean };
+export type AdminUserDetail = AdminUser & { roles: RoleKey[]; lessons: number; missions: number };
+type TopItem = { id: string; title: string; completed: number };
+export type AdminStats = Record<
+  'users' | 'teens' | 'adults' | 'parents' | 'managed_children' | 'active_users' | 'lessons' | 'quizzes' | 'missions',
+  number
+> & { contents: Partial<Record<ContentStatus, number>>; growth: { week_start: string; users: number }[]; top_contents: TopItem[]; top_missions: TopItem[] };
+export type AuditEntry = { id: number; action: string; entity: string; entity_id: string; details: Record<string, unknown>; created_at: string; actor: string | null };
 export type ContentReview = {
   id: number;
   content_id: string;
@@ -181,6 +203,10 @@ export type Database = {
       family_events: Table<FamilyEvent, EventFields & { family_id: string }, EventFields>;
       family_event_participants: Table<{ event_id: string; user_id: string }, { event_id: string }, never>;
       appreciations: Table<Appreciation, { family_id: string; to_user: string | null; to_child: string | null; message: string }, never>;
+      notification_settings: Table<NotificationPreferences & { user_id: string }, NotificationPreferences & { user_id: string }, Partial<NotificationPreferences>>;
+      announcements: Table<Announcement, AnnouncementFields, never>;
+      role_permissions: Table<{ role_key: RoleKey; permission_key: string }, never, never>;
+      permissions: Table<{ key: string; description: string }, never, never>;
       milestones: Table<Milestone, MilestoneFields, Partial<MilestoneFields>>;
       learning_contents: Table<LearningContent, ContentFields, Partial<ContentFields>>;
       content_reviews: Table<ContentReview, never, never>;
@@ -216,6 +242,16 @@ export type Database = {
       set_my_sharing: { Args: { p_learning: boolean; p_activity: boolean }; Returns: undefined };
       delete_child: { Args: { p_child_id: string }; Returns: undefined };
       leave_family: { Args: Record<string, never>; Returns: undefined };
+      my_notifications: { Args: Record<string, never>; Returns: { unread: number; items: AppNotification[] } };
+      mark_notifications_seen: { Args: Record<string, never>; Returns: undefined };
+      set_user_suspended: { Args: { p_user_id: string; p_suspended: boolean; p_reason: string }; Returns: undefined };
+      admin_users: {
+        Args: { p_search: string; p_age_group: string | null; p_status: string | null; p_limit: number; p_offset: number };
+        Returns: { total: number; items: AdminUser[] };
+      };
+      admin_user: { Args: { p_user_id: string }; Returns: AdminUserDetail | null };
+      admin_stats: { Args: Record<string, never>; Returns: AdminStats };
+      admin_audit: { Args: { p_before: number | null }; Returns: AuditEntry[] };
       delete_my_account: { Args: Record<never, never>; Returns: undefined };
       set_user_role: { Args: { p_user_id: string; p_role: string; p_granted: boolean }; Returns: undefined };
     };

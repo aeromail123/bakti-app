@@ -16,6 +16,7 @@ import { fetchHabits } from '@/features/habits/habit-service';
 import { ContentList } from '@/features/learning/content-list';
 import { fetchContents } from '@/features/learning/learning-service';
 import { fetchMissions } from '@/features/missions/mission-service';
+import { NotificationBell } from '@/features/notifications/notification-bell';
 import { addDays, todayIso } from '@/lib/date';
 import { useAsync } from '@/lib/use-async';
 import { useBreakpoint } from '@/lib/use-breakpoint';
@@ -44,6 +45,7 @@ export function DashboardScreen() {
     <Screen>
       <View style={styles.hero}>
         <GeometricPattern color="rgba(255, 255, 255, 0.12)" />
+        <NotificationBell />
         <Text variant="label" style={styles.heroText}>
           Assalamu’alaikum,
         </Text>

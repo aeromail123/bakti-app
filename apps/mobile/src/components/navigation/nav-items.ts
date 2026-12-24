@@ -18,4 +18,18 @@ export const ADULT_NAV: readonly NavItem[] = [
 ];
 export const TEEN_NAV: readonly NavItem[] = [home, learn, activities, { href: '/family', label: 'Keluarga', short: 'Keluarga', icon: 'heart' }, profile];
 
-export const isActive = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
+/** Panel pengelola punya menunya sendiri; yang tampil mengikuti izin. */
+const ADMIN_NAV: readonly (NavItem & { permission?: string })[] = [
+  { href: '/admin', label: 'Materi dan pengaturan', short: 'Panel', icon: 'settings' },
+  { href: '/admin/users', label: 'Pengguna', short: 'Pengguna', icon: 'users', permission: 'users.read' },
+  { href: '/admin/analytics', label: 'Analitik', short: 'Analitik', icon: 'bar-chart-2', permission: 'analytics.read' },
+  { href: '/admin/audit', label: 'Audit log', short: 'Audit', icon: 'list', permission: 'audit.read' },
+  { href: '/dashboard', label: 'Kembali ke aplikasi', short: 'Aplikasi', icon: 'log-out' },
+];
+export const adminNav = (permissions: string[]): NavItem[] => ADMIN_NAV.filter(({ permission }) => !permission || permissions.includes(permission));
+
+/** Hanya menu yang paling cocok yang menyala: /admin/users tidak ikut menyalakan /admin. */
+export function isActive(pathname: string, href: string) {
+  const matches = (path: string) => pathname === path || pathname.startsWith(`${path}/`);
+  return matches(href) && !ADMIN_NAV.some((item) => item.href.length > href.length && item.href.startsWith(`${href}/`) && matches(item.href));
+}
