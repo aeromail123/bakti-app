@@ -1,7 +1,15 @@
-import { Stack } from 'expo-router';
+import { Slot } from 'expo-router';
 
-import { colors } from '@/constants/theme';
+import { AppShell } from '@/components/navigation/app-shell';
+import { ADULT_NAV } from '@/components/navigation/nav-items';
+import { ProfileProvider } from '@/features/profile/hooks/use-profile';
 
 export default function Layout() {
-  return <Stack screenOptions={{ headerShown: false, animation: 'fade', contentStyle: { backgroundColor: colors.cream } }} />;
+  return (
+    <ProfileProvider>
+      <AppShell items={ADULT_NAV}>
+        <Slot />
+      </AppShell>
+    </ProfileProvider>
+  );
 }

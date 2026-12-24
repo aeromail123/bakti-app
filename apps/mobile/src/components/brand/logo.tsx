@@ -1,18 +1,33 @@
-import { Image, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import emblem from '@/assets/images/logo-emblem.webp';
-import wordmark from '@/assets/images/logo-wordmark.webp';
+import { Text } from '@/components/ui/text';
+import { APP_NAME } from '@/constants/brand';
+import { colors, fonts } from '@/constants/theme';
 
-/** Logo BAKTI-QU. `width` adalah ukuran dasar logo: simbol sedikit lebih kecil, tulisan 1,4 kalinya. */
-export function Logo({ width }: { width: number }) {
-  const emblemWidth = width * 0.96;
-  const wordmarkWidth = width * 1.4;
+import { LogoMark } from './logo-mark';
+
+type Props = {
+  /** Tinggi simbol B. */
+  size: number;
+  direction?: 'vertical' | 'horizontal';
+  color?: string;
+};
+
+export function Logo({ size, direction = 'vertical', color = colors.logo }: Props) {
+  const vertical = direction === 'vertical';
+  const fontSize = size * (vertical ? 0.4 : 0.56);
   return (
-    <View role="img" aria-label="BAKTI-QU" style={styles.logo}>
-      <Image source={emblem} style={{ width: emblemWidth, height: emblemWidth * (673 / 709) }} />
-      <Image source={wordmark} style={{ width: wordmarkWidth, height: wordmarkWidth * (98 / 640), marginTop: width * 0.03 }} />
+    <View role="img" aria-label="BAKTI-QU" style={[styles.logo, !vertical && styles.horizontal, { gap: size * (vertical ? 0.1 : 0.22) }]}>
+      <LogoMark size={size} color={color} />
+      <Text aria-hidden allowFontScaling={false} style={[styles.name, { color, fontSize, lineHeight: fontSize * 1.25 }]}>
+        {APP_NAME}
+      </Text>
     </View>
   );
 }
 
-const styles = StyleSheet.create({ logo: { alignItems: 'center' } });
+const styles = StyleSheet.create({
+  logo: { alignItems: 'center' },
+  horizontal: { flexDirection: 'row' },
+  name: { fontFamily: fonts.headingBold },
+});

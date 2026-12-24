@@ -1,66 +1,70 @@
-import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
+import { StyleSheet, View } from 'react-native';
 
-import { Logo } from '@/components/brand/logo';
-import { Button } from '@/components/ui/button';
-import { Notice } from '@/components/ui/notice';
+import { GeometricPattern } from '@/components/brand/geometric-pattern';
+import { ADULT_NAV } from '@/components/navigation/nav-items';
+import { Card } from '@/components/ui/card';
+import { ListRow } from '@/components/ui/list-row';
+import { Screen } from '@/components/ui/screen';
+import { Tag } from '@/components/ui/tag';
 import { Text } from '@/components/ui/text';
 import { colors, radius, spacing } from '@/constants/theme';
-import { useAuth } from '@/features/auth/hooks/use-auth';
-import { signOut } from '@/features/auth/services/auth-service';
-import { supabase } from '@/lib/supabase';
-import type { Profile } from '@/types/database';
+import { COMING_SOON } from '@/features/coming-soon/modules';
+import { ProfileGate } from '@/features/profile/profile-gate';
+import { useBreakpoint } from '@/lib/use-breakpoint';
 
-/** Halaman awal setelah masuk. Isi modul menyusul; setiap role baru mendapat tampilan sendiri di sini. */
+const MODULES = ADULT_NAV.flatMap((item) => (item.href in COMING_SOON ? [{ ...item, ...COMING_SOON[item.href as keyof typeof COMING_SOON] }] : []));
+
+/** Beranda. Ringkasan progres ditambahkan bersama modulnya, agar tidak menampilkan angka contoh. */
 export function DashboardScreen() {
-  const { session } = useAuth();
-  const userId = session?.user.id;
-  const [profile, setProfile] = useState<Profile | null>(null);
-  const [message, setMessage] = useState<string | null>(null);
-
-  // Data diperiksa server lewat RLS. Mengubah state di browser tidak membuka data siapa pun.
-  const load = useCallback(async () => {
-    if (!userId) return;
-    const { data, error } = await supabase.from('profiles').select('*').eq('id', userId).maybeSingle();
-    if (error || !data) setMessage('Profil belum bisa dimuat. Periksa koneksi, lalu coba lagi.');
-    else {
-      setMessage(null);
-      setProfile(data);
-    }
-  }, [userId]);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- state diisi setelah data diterima
-    void load();
-  }, [load]);
-
-  const logout = async () => {
-    const failure = await signOut();
-    if (failure) setMessage(failure.message);
-  };
-
+  const router = useRouter();
+  const mobile = useBreakpoint() === 'mobile';
   return (
-    <SafeAreaView style={styles.screen}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <Logo width={96} />
-        {message && <Notice tone="error">{message}</Notice>}
-        {message && !profile && <Button variant="secondary" title="Coba lagi" onPress={load} />}
-        {!profile && !message && <ActivityIndicator size="large" color={colors.primary} />}
-        {profile?.role === 'parent' && (
-          <View style={styles.card}>
-            <Text variant="title">Assalamu’alaikum, {profile.full_name}</Text>
-            <Text>Akun orang tuamu sudah aktif. Profil anak dan aktivitas kebaikan akan hadir di halaman ini.</Text>
-          </View>
+    <Screen>
+      <ProfileGate>
+        {(profile) => (
+          <>
+            <View style={styles.hero}>
+              <GeometricPattern color="rgba(255, 255, 255, 0.12)" />
+              <Text variant="label" style={styles.heroText}>
+                Assalamu’alaikum,
+              </Text>
+              <Text variant="title" style={styles.heroTitle}>
+                {profile.full_name}
+              </Text>
+              <Text style={styles.heroText}>Mari terus bertumbuh dalam kebaikan, selangkah demi selangkah.</Text>
+            </View>
+            <View style={styles.section}>
+              <Text variant="subheading">Sedang disiapkan untukmu</Text>
+              <View style={[styles.grid, mobile && styles.column]}>
+                {MODULES.map((module) => (
+                  <Card key={module.href} style={[styles.module, !mobile && styles.moduleWide]}>
+                    <ListRow
+                      link
+                      icon={module.icon}
+                      title={module.label}
+                      description={module.summary}
+                      trailing={<Tag>Segera</Tag>}
+                      onPress={() => router.navigate(module.href)}
+                    />
+                  </Card>
+                ))}
+              </View>
+            </View>
+          </>
         )}
-        <Button variant="secondary" title="Keluar" onPress={logout} />
-      </ScrollView>
-    </SafeAreaView>
+      </ProfileGate>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.cream },
-  content: { width: '100%', maxWidth: 560, alignSelf: 'center', padding: spacing.xl, gap: spacing.xl },
-  card: { gap: spacing.sm, padding: spacing.xl, borderRadius: radius.card, backgroundColor: colors.greenLight },
+  hero: { gap: spacing.xs, padding: spacing.xl, borderRadius: radius.panel, overflow: 'hidden', backgroundColor: colors.primaryDark },
+  heroTitle: { color: colors.white },
+  heroText: { maxWidth: 480, color: colors.white },
+  section: { gap: spacing.md },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
+  column: { flexDirection: 'column', flexWrap: 'nowrap' },
+  module: { padding: spacing.sm },
+  moduleWide: { flexGrow: 1, flexBasis: 270 },
 });

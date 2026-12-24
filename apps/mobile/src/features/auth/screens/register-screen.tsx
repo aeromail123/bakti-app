@@ -45,9 +45,8 @@ export function RegisterScreen() {
 
   return (
     <AuthLayout
-      header="family"
       showBack
-      title={`Daftar Akun ${APP_NAME}`}
+      title={`Buat Akun ${APP_NAME}`}
       subtitle="Mari bergabung untuk mendampingi anak tumbuh dalam kebaikan.">
       {failure && <Notice tone="error">{failure.message}</Notice>}
       <TextField

@@ -8,7 +8,7 @@ import { Text } from './text';
 type Props = {
   title: string;
   onPress: () => void;
-  variant?: 'primary' | 'secondary';
+  variant?: 'primary' | 'secondary' | 'danger';
   loading?: boolean;
   disabled?: boolean;
   arrow?: boolean;
@@ -16,7 +16,7 @@ type Props = {
 
 export function Button({ title, onPress, variant = 'primary', loading = false, disabled = false, arrow = false }: Props) {
   const inactive = disabled || loading;
-  const color = variant === 'primary' ? colors.white : colors.primary;
+  const color = variant === 'secondary' ? colors.primaryDark : colors.white;
   return (
     <Pressable
       role="button"
@@ -27,8 +27,8 @@ export function Button({ title, onPress, variant = 'primary', loading = false, d
       onPress={onPress}
       style={({ pressed }) => [
         styles.base,
-        variant === 'primary' ? styles.primary : styles.secondary,
-        pressed && (variant === 'primary' ? styles.primaryPressed : styles.secondaryPressed),
+        styles[variant],
+        pressed && styles[`${variant}Pressed`],
         disabled && styles.disabled,
       ]}>
       {loading ? (
@@ -54,10 +54,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: spacing.md,
   },
-  primary: { backgroundColor: colors.primary, boxShadow: '0 4px 12px rgba(7, 91, 54, 0.18)' },
-  primaryPressed: { backgroundColor: colors.primaryDark, transform: [{ scale: 0.985 }] },
-  secondary: { backgroundColor: colors.white, borderWidth: 1.5, borderColor: colors.primary },
+  primary: { backgroundColor: colors.primaryDark, boxShadow: '0 4px 12px rgba(7, 91, 54, 0.18)' },
+  primaryPressed: { backgroundColor: colors.primaryPressed, transform: [{ scale: 0.985 }] },
+  secondary: { backgroundColor: colors.white, borderWidth: 1.5, borderColor: colors.primaryDark },
   secondaryPressed: { backgroundColor: colors.greenLight },
+  danger: { backgroundColor: colors.error },
+  dangerPressed: { opacity: 0.85 },
   disabled: { opacity: 0.55 },
-  title: { fontFamily: fonts.semibold, fontSize: 18, lineHeight: 24 },
+  title: { fontFamily: fonts.heading, fontSize: 16, lineHeight: 24 },
 });

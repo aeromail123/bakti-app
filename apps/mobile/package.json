@@ -13,9 +13,12 @@
     "lint": "eslint src",
     "test": "node --test \"src/**/*.test.ts\""
   },
-  "engines": { "node": ">=22.18" },
+  "engines": {
+    "node": ">=22.18"
+  },
   "dependencies": {
-    "@expo-google-fonts/figtree": "^0.4.1",
+    "@expo-google-fonts/inter": "^0.4.3",
+    "@expo-google-fonts/poppins": "^0.4.1",
     "@expo/vector-icons": "^15.0.2",
     "@supabase/supabase-js": "^2.121.0",
     "expo": "~58.1.5",

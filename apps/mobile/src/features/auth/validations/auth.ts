@@ -45,6 +45,23 @@ export function validateNewPassword(password: string) {
   if (!/\p{L}/u.test(password) || !/\d/.test(password)) return 'Gunakan gabungan huruf dan angka.';
 }
 
+export function validateFullName(fullName: string) {
+  const name = fullName.trim();
+  if (!name) return 'Nama lengkap wajib diisi.';
+  if (name.length < 2 || name.length > 100) return 'Nama harus 2 sampai 100 karakter.';
+}
+
+export function validatePhone(phone: string) {
+  if (!phone.trim()) return 'Nomor handphone wajib diisi.';
+  if (!normalizePhone(phone)) return 'Nomor belum benar. Contoh: 081234567890, atau +60123456789 untuk luar negeri.';
+}
+
+export type ProfileValues = Pick<RegisterValues, 'fullName' | 'phone'>;
+
+export function validateProfile(values: ProfileValues): Errors<ProfileValues> {
+  return clean<ProfileValues>({ fullName: validateFullName(values.fullName), phone: validatePhone(values.phone) });
+}
+
 function clean<T>(errors: Errors<T>): Errors<T> {
   return Object.fromEntries(Object.entries(errors).filter(([, message]) => message)) as Errors<T>;
 }
@@ -68,19 +85,9 @@ export function validateReset(values: ResetValues): Errors<ResetValues> {
 }
 
 export function validateRegister(values: RegisterValues): Errors<RegisterValues> {
-  const name = values.fullName.trim();
   return clean<RegisterValues>({
-    fullName: !name
-      ? 'Nama lengkap wajib diisi.'
-      : name.length < 2 || name.length > 100
-        ? 'Nama harus 2 sampai 100 karakter.'
-        : undefined,
+    ...validateProfile(values),
     email: validateEmail(values.email)?.replace(/^Masuk dengan.*$/, 'Kolom ini untuk email, bukan nomor handphone.'),
-    phone: !values.phone.trim()
-      ? 'Nomor handphone wajib diisi.'
-      : normalizePhone(values.phone)
-        ? undefined
-        : 'Nomor belum benar. Contoh: 081234567890, atau +60123456789 untuk luar negeri.',
     ...validateReset(values),
     acceptTerms: values.acceptTerms ? undefined : 'Setujui Syarat & Ketentuan untuk melanjutkan.',
     acceptPrivacy: values.acceptPrivacy ? undefined : 'Setujui Kebijakan Privasi untuk melanjutkan.',

@@ -8,4 +8,9 @@ if (!url || !publishableKey) {
   );
 }
 
-export const env = { supabaseUrl: url, supabasePublishableKey: publishableKey };
+export const env = {
+  supabaseUrl: url,
+  supabasePublishableKey: publishableKey,
+  /** Halaman contoh komponen; hanya dinyalakan di lingkungan pratinjau, tidak di production. */
+  showDesignSystem: process.env.EXPO_PUBLIC_SHOW_DESIGN_SYSTEM === '1',
+};
