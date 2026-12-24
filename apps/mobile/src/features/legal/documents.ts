@@ -25,6 +25,7 @@ export const PRIVACY: LegalDocument = {
   paragraphs: [
     'Kami menyimpan nama lengkap, email, tanggal lahir, dan minat yang kamu pilih, serta versi dan waktu persetujuan dokumen ini. Nomor handphone hanya disimpan bila kamu mengisinya.',
     'Tanggal lahir dipakai untuk memastikan batas usia dan menyesuaikan isi. Data lain dipakai untuk membuat akun, memverifikasi email, dan memulihkan akses.',
+    'Kebiasaan, jurnal, target, dan riwayat belajar yang kamu isi disimpan untuk ditampilkan kembali kepadamu. Lewat aplikasi, tidak ada pengguna, orang tua, atau admin lain yang bisa membukanya. Data ini tersimpan di database kami, sehingga secara teknis tetap dapat dijangkau pengelola server; akses itu dibatasi dan tidak dipakai untuk membaca isi jurnal.',
     'Password dikelola layanan autentikasi Supabase dalam bentuk teracak (hash), sehingga tidak dapat kami baca.',
     'Kami tidak meminta data pribadi anak saat pendaftaran. Data anak yang diperlukan nanti hanya dapat ditambahkan oleh orang tua.',
     'Saat akun dihapus, profil, persetujuan, dan data login ikut terhapus. Yang tersisa hanya catatan keamanan berisi kode akun dan waktu penghapusan, tanpa nama atau email.',

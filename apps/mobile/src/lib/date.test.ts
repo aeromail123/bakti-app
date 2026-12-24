@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { ageOn, formatDateInput, formatDateLong, parseDateInput } from './date.ts';
+import {
+  addDays, addMonths, ageOn, dateRange, dayName, formatDateInput, formatDateLong, formatMonth, parseDateInput, startOfMonth, startOfWeek, todayIso,
+} from './date.ts';
 
 test('garis miring disisipkan saat mengetik dan menghapus', () => {
   const cases = { '1': '1', '17': '17', '170': '17/0', '17/05': '17/05', '17051990': '17/05/1990', '17/05/19901': '17/05/1990', 'a1b7': '17', '': '' };
@@ -22,3 +24,20 @@ test('usia dihitung tepat pada hari ulang tahun', () => {
 });
 
 test('tanggal ditampilkan dalam bahasa Indonesia', () => assert.equal(formatDateLong('1990-05-17'), '17 Mei 1990'));
+
+test('pekan dimulai Senin dan melewati pergantian tahun', () => {
+  assert.equal(startOfWeek('2026-12-24'), '2026-12-21');
+  assert.equal(startOfWeek('2026-12-27'), '2026-12-21');
+  assert.equal(startOfWeek('2027-01-01'), '2026-12-28');
+  assert.equal(dayName('2026-12-24'), 'Kamis');
+});
+
+test('perhitungan hari dan bulan', () => {
+  assert.equal(addDays('2026-12-31', 1), '2027-01-01');
+  assert.equal(addMonths('2026-12-24', 1), '2027-01-01');
+  assert.equal(addMonths('2027-03-31', -1), '2027-02-01');
+  assert.equal(startOfMonth('2026-12-24'), '2026-12-01');
+  assert.equal(formatMonth('2026-12-24'), 'Desember 2026');
+  assert.equal(dateRange('2028-02-01', addMonths('2028-02-01', 1)).length, 29);
+  assert.equal(todayIso(new Date(2026, 0, 5, 23, 59)), '2026-01-05');
+});

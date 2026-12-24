@@ -12,7 +12,7 @@
 7. **Logo final: huruf B dengan lengkungan**, disimpan sebagai vektor di `components/brand/logo-mark.tsx` agar tajam di semua ukuran dan bisa diberi warna putih.
 8. **Poppins untuk judul dan tombol, Inter untuk isi dan form.** Hijau lime dan hijau sekunder hanya untuk hiasan karena kontrasnya terlalu rendah untuk teks.
 9. **Satu kerangka navigasi** (`components/navigation/app-shell.tsx`): menu bawah di mobile, menu samping ringkas di tablet, menu samping lengkap di desktop. Daftar menu ada di `nav-items.ts`.
-10. **Modul yang belum dibangun ditandai "Segera"** (`features/coming-soon`). Tidak ada angka atau data contoh di aplikasi.
+10. **Tidak ada angka atau data contoh di aplikasi.** Modul yang belum dibangun tidak ditampilkan.
 11. **Halaman `/design-system`** hanya terbuka bila `EXPO_PUBLIC_SHOW_DESIGN_SYSTEM=1`, yaitu di pratinjau Vercel.
 12. **Perubahan dikerjakan di branch**, ditinjau lewat pratinjau, lalu digabung ke `main` setelah disetujui.
 
@@ -30,6 +30,15 @@
 19. **Data pribadi dibuang dari metadata auth** setelah pendaftaran karena metadata ikut tertulis di token sesi.
 20. **Fungsi inti ada di schema `private`**; schema `public` hanya berisi pembungkus.
 21. **Dua database:** "BAKTI" untuk production, "BAKTI-QU dev" untuk pratinjau dan pengembangan.
+
+## Tahap 3 dan 4: konten dan modul harian (24 Desember 2026)
+
+22. **Status materi hanya berubah lewat `change_content_status()`**: draf, menunggu tinjauan, disetujui, terbit, arsip. Penulis tidak bisa menyetujui tulisannya sendiri, dan materi tanpa rujukan tidak bisa diajukan. Tombol di aplikasi hanya mengikuti aturan itu.
+23. **Kebiasaan, jurnal, target, dan riwayat belajar hanya bisa diakses pemiliknya.** Tidak ada kebijakan akses untuk peran pengelola mana pun. Pengelola server secara teknis tetap bisa menjangkau database; ini ditulis terbuka di Kebijakan Privasi.
+24. **Satu jurnal per jenis per periode.** Membuka "Tulis jurnal" lagi pada periode yang sama akan melanjutkan tulisan yang ada.
+25. **Pekan dimulai hari Senin** dan "hari ini" mengikuti jam perangkat pengguna.
+26. **Halaman memuat data lewat `useAsync` + `AsyncView`** (memuat, gagal, isi) dan menyimpan lewat `writeFailure` (`lib/db.ts`), sehingga pesan kesalahan seragam.
+27. **Isi materi berupa teks biasa**: baris kosong memisah paragraf, `## ` untuk subjudul. Tidak ada HTML, jadi tidak ada celah XSS.
 
 ### Migration
 Uji di komputer: `DATABASE_URL=postgres://... supabase/tests/run.sh` pada PostgreSQL kosong. Urutan rilis: pasang di dev, tinjau pratinjau, pasang di production, baru gabungkan ke `main`.

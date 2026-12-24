@@ -1,7 +1,8 @@
 import { isAuthError, isAuthRetryableFetchError } from '@supabase/supabase-js';
 
+import { OFFLINE_MESSAGE, type Failure } from '@/lib/db';
+
 const GENERIC = 'Terjadi kendala di sistem kami. Coba lagi beberapa saat lagi.';
-export const OFFLINE_MESSAGE = 'Tidak dapat terhubung. Periksa koneksi internet, lalu coba lagi.';
 
 const MESSAGES: Record<string, string> = {
   // Sengaja tidak menyebut mana yang salah, agar orang lain tidak bisa menebak email terdaftar.
@@ -15,7 +16,7 @@ const MESSAGES: Record<string, string> = {
   signup_disabled: 'Pendaftaran sedang ditutup sementara.',
 };
 
-export type AuthFailure = { code: string; message: string };
+export type AuthFailure = Failure;
 
 export const isOffline = (error: unknown) => isAuthRetryableFetchError(error);
 

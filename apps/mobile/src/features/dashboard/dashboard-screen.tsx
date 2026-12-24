@@ -1,25 +1,42 @@
 import { useRouter } from 'expo-router';
+import { useCallback } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { GeometricPattern } from '@/components/brand/geometric-pattern';
-import { ADULT_NAV } from '@/components/navigation/nav-items';
+import { AsyncView } from '@/components/ui/async-view';
 import { Card } from '@/components/ui/card';
 import { ListRow } from '@/components/ui/list-row';
+import { ProgressRing } from '@/components/ui/progress';
 import { Screen } from '@/components/ui/screen';
-import { Tag } from '@/components/ui/tag';
 import { Text } from '@/components/ui/text';
 import { colors, radius, spacing } from '@/constants/theme';
-import { COMING_SOON } from '@/features/coming-soon/modules';
 import { useAccount } from '@/features/account/hooks/use-account';
+import { fetchGoals } from '@/features/goals/goal-service';
+import { fetchHabits } from '@/features/habits/habit-service';
+import { ContentList } from '@/features/learning/content-list';
+import { fetchContents } from '@/features/learning/learning-service';
+import { addDays, todayIso } from '@/lib/date';
+import { useAsync } from '@/lib/use-async';
 import { useBreakpoint } from '@/lib/use-breakpoint';
 
-const MODULES = ADULT_NAV.flatMap((item) => (item.href in COMING_SOON ? [{ ...item, ...COMING_SOON[item.href as keyof typeof COMING_SOON] }] : []));
+async function fetchToday(today: string) {
+  const [habits, goals] = await Promise.all([fetchHabits(today, addDays(today, 1)), fetchGoals(today)]);
+  return {
+    habits: { done: habits.filter((habit) => habit.doneOn.has(today)).length, total: habits.length },
+    goals: { done: goals.filter((goal) => goal.amount >= goal.target).length, total: goals.length },
+  };
+}
 
-/** Beranda. Ringkasan progres ditambahkan bersama modulnya, agar tidak menampilkan angka contoh. */
+const fetchRecommended = () => fetchContents({ limit: 3 });
+
+/** Beranda: ringkasan dari data pengguna sendiri. */
 export function DashboardScreen() {
-  const router = useRouter();
   const { profile } = useAccount();
   const mobile = useBreakpoint() === 'mobile';
+  const today = todayIso();
+  const progress = useAsync(useCallback(() => fetchToday(today), [today]));
+  const recommended = useAsync(fetchRecommended);
+
   return (
     <Screen>
       <View style={styles.hero}>
@@ -32,24 +49,69 @@ export function DashboardScreen() {
         </Text>
         <Text style={styles.heroText}>Mari terus bertumbuh dalam kebaikan, selangkah demi selangkah.</Text>
       </View>
-      <View style={styles.section}>
-        <Text variant="subheading">Sedang disiapkan untukmu</Text>
-        <View style={[styles.grid, mobile && styles.column]}>
-          {MODULES.map((module) => (
-            <Card key={module.href} style={[styles.module, !mobile && styles.moduleWide]}>
-              <ListRow
-                link
-                icon={module.icon}
-                title={module.label}
-                description={module.summary}
-                trailing={<Tag>Segera</Tag>}
-                onPress={() => router.navigate(module.href)}
-              />
-            </Card>
-          ))}
+      <View style={mobile ? styles.stack : styles.columns}>
+        <View style={!mobile && styles.column}>
+          <Card>
+            <AsyncView state={progress}>{(data) => <TodaySummary {...data} />}</AsyncView>
+          </Card>
+        </View>
+        <View style={!mobile && styles.column}>
+          <Card>
+            <Text variant="subheading">Materi terbaru</Text>
+            <AsyncView state={recommended}>
+              {(items) =>
+                items.length ? (
+                  <ContentList contents={items} />
+                ) : (
+                  <Text variant="helper" style={styles.empty}>
+                    Materi akan muncul di sini setelah selesai ditinjau.
+                  </Text>
+                )
+              }
+            </AsyncView>
+          </Card>
         </View>
       </View>
     </Screen>
+  );
+}
+
+type Count = { done: number; total: number };
+
+function TodaySummary({ habits, goals }: { habits: Count; goals: Count }) {
+  const router = useRouter();
+  return (
+    <>
+      <View style={styles.summary}>
+        <ProgressRing value={habits.done} max={habits.total} size={84} label="Kebiasaan hari ini" />
+        <View style={styles.summaryText}>
+          <Text variant="subheading">Hari ini</Text>
+          <Text variant="helper">
+            {habits.total ? `${habits.done} dari ${habits.total} kebiasaan selesai` : 'Belum ada kebiasaan yang dijaga'}
+          </Text>
+        </View>
+      </View>
+      <ListRow
+        link
+        icon="check-square"
+        title={habits.total ? 'Lihat kebiasaan' : 'Mulai satu kebiasaan'}
+        onPress={() => router.navigate(habits.total ? '/activities' : '/activities/habit/new')}
+      />
+      <ListRow
+        link
+        icon="target"
+        title="Target pribadi"
+        description={goals.total ? `${goals.done} dari ${goals.total} tercapai` : 'Tentukan targetmu sendiri'}
+        onPress={() => router.navigate('/growth')}
+      />
+      <ListRow
+        link
+        icon="edit-3"
+        title="Refleksi hari ini"
+        description="Beberapa menit untuk melihat ke dalam diri"
+        onPress={() => router.navigate('/activities/journal/write?kind=daily')}
+      />
+    </>
   );
 }
 
@@ -57,9 +119,10 @@ const styles = StyleSheet.create({
   hero: { gap: spacing.xs, padding: spacing.xl, borderRadius: radius.panel, overflow: 'hidden', backgroundColor: colors.primaryDark },
   heroTitle: { color: colors.white },
   heroText: { maxWidth: 480, color: colors.white },
-  section: { gap: spacing.md },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
-  column: { flexDirection: 'column', flexWrap: 'nowrap' },
-  module: { padding: spacing.sm },
-  moduleWide: { flexGrow: 1, flexBasis: 270 },
+  columns: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.xl },
+  column: { flexGrow: 1, flexShrink: 1, flexBasis: 0, minWidth: 0 },
+  stack: { gap: spacing.xl },
+  summary: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg, padding: spacing.sm },
+  summaryText: { flex: 1 },
+  empty: { paddingVertical: spacing.lg },
 });

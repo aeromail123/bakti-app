@@ -16,7 +16,7 @@ import { useAccount } from '../hooks/use-account';
 
 export function ProfileScreen() {
   const router = useRouter();
-  const { email, profile } = useAccount();
+  const { email, profile, summary } = useAccount();
   const [confirming, setConfirming] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -43,6 +43,11 @@ export function ProfileScreen() {
           {profile.birth_date && <Text variant="helper">Lahir {formatDateLong(profile.birth_date)}</Text>}
         </View>
       </Card>
+      {summary.permissions.length > 0 && (
+        <Card>
+          <ListRow link icon="settings" title="Panel pengelola" description="Materi, tinjauan, dan role" onPress={() => router.push('/admin')} />
+        </Card>
+      )}
       <Card>
         <ListRow link icon="edit-2" title="Ubah profil" description="Nama dan nomor handphone" onPress={() => router.push('/profile/edit')} />
         <ListRow link icon="lock" title="Ganti password" onPress={() => router.push('/profile/password')} />
