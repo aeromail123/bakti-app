@@ -79,6 +79,11 @@ export function GrowthScreen() {
         <Button title="Tambah target" onPress={() => router.navigate('/growth/goal/new')} />
       </Card>
       <Card>
+        <ListRow link icon="award" title="Pencapaian" onPress={() => router.navigate('/growth/achievements')} />
+        <ListRow link icon="activity" title="Statistik" onPress={() => router.navigate('/growth/statistics')} />
+        <ListRow link icon="map" title="Perjalanan diri" description="Momen yang ingin kamu ingat" onPress={() => router.navigate('/growth/journey')} />
+      </Card>
+      <Card>
         <ListRow
           link
           icon="calendar"

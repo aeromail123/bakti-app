@@ -82,7 +82,7 @@ begin
   perform pg_temp.fails('super admin terakhir tidak bisa menghapus akun', 'select public.delete_my_account()', 'LAST_SUPER_ADMIN');
 
   perform pg_temp.act_as(a);
-  perform pg_temp.equals('admin mendapat izin yang tepat', public.my_account() -> 'permissions', '["content.publish", "content.write", "users.read"]'::jsonb);
+  perform pg_temp.equals('admin mendapat izin yang tepat', public.my_account() -> 'permissions', '["activities.manage", "content.publish", "content.write", "users.read"]'::jsonb);
   perform pg_temp.fails('admin tidak bisa memberi role', format('select public.set_user_role(%L, %L, true)', b, 'admin'), 'FORBIDDEN');
 
   -- Hapus akun

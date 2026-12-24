@@ -59,6 +59,7 @@ export type ContentFields = {
 export type LearningContent = ContentFields & {
   id: string;
   status: ContentStatus;
+  question_count: number;
   version: number;
   author_id: string | null;
   reviewer_id: string | null;
@@ -67,6 +68,33 @@ export type LearningContent = ContentFields & {
   created_at: string;
   updated_at: string;
 };
+export type Collection = 'learning' | 'story' | 'lifestyle' | 'growth' | 'parenting';
+export type ContentCategory = { key: string; name: string; sort_order: number; collection: Collection };
+/** `correct_index` dimulai dari 1. Hanya dikirim ke tim konten dan setelah kuis dijawab. */
+export type QuizQuestion = { content_id: string; position: number; question: string; options: string[]; correct_index: number; explanation: string };
+export type QuizResult = { score: number; total: number; review: Pick<QuizQuestion, 'position' | 'correct_index' | 'explanation'>[] };
+type QuizAttempt = { id: string; user_id: string; content_id: string; content_version: number; score: number; total: number; created_at: string };
+export type ActivityCategory = 'family' | 'speech' | 'responsibility' | 'learning' | 'cleanliness' | 'friendship' | 'worship' | 'social';
+export type ActivityStatus = 'draft' | 'published' | 'archived';
+export type ActivityFields = {
+  title: string;
+  description: string;
+  category: ActivityCategory;
+  period: 'daily' | 'weekly';
+  age_groups: ('teen' | 'adult')[];
+  status: ActivityStatus;
+  starts_on: string | null;
+  ends_on: string | null;
+};
+export type Activity = ActivityFields & { id: string; created_at: string; updated_at: string };
+type ActivityCompletion = { user_id: string; activity_id: string; period_start: string; created_at: string };
+export type Metric = 'lessons' | 'quizzes' | 'missions' | 'habits' | 'reflections';
+export type BadgeFields = { name: string; description: string; metric: Metric; threshold: number; is_active: boolean };
+export type Badge = BadgeFields & { id: string; created_at: string };
+export type AchievementLevel = { level: number; name: string; min_steps: number };
+export type MilestoneFields = { title: string; note: string; reached_on: string };
+export type Milestone = MilestoneFields & { id: string; user_id: string; created_at: string };
+export type WeeklyStats = { week_start: string } & Record<Exclude<Metric, 'quizzes'>, number>;
 export type ContentReview = {
   id: number;
   content_id: string;
@@ -101,7 +129,15 @@ export type Database = {
     Tables: {
       legal_documents: Table<LegalDocument, never, never>;
       policy_consents: Table<PolicyConsent, never, never>;
-      content_categories: Table<{ key: string; name: string; sort_order: number }, never, never>;
+      content_categories: Table<ContentCategory, never, never>;
+      quiz_questions: Table<QuizQuestion, never, never>;
+      quiz_attempts: Table<QuizAttempt, never, never>;
+      activities: Table<Activity, ActivityFields, Partial<ActivityFields>>;
+      activity_completions: Table<ActivityCompletion, { activity_id: string; period_start: string }, never>;
+      badges: Table<Badge, BadgeFields, Partial<BadgeFields>>;
+      user_badges: Table<{ user_id: string; badge_id: string; awarded_at: string }, never, never>;
+      achievement_levels: Table<AchievementLevel, never, { name?: string; min_steps?: number }>;
+      milestones: Table<Milestone, MilestoneFields, Partial<MilestoneFields>>;
       learning_contents: Table<LearningContent, ContentFields, Partial<ContentFields>>;
       content_reviews: Table<ContentReview, never, never>;
       learning_progress: Table<LearningProgress, Partial<Omit<LearningProgress, 'user_id'>> & { content_id: string }, Partial<LearningProgress>>;
@@ -121,6 +157,11 @@ export type Database = {
       };
       change_content_status: { Args: { p_content_id: string; p_action: ContentAction; p_note: string | null }; Returns: undefined };
       find_user_for_role: { Args: { p_email: string }; Returns: RoleHolder | null };
+      save_quiz: { Args: { p_content_id: string; p_questions: Omit<QuizQuestion, 'content_id' | 'position'>[] }; Returns: undefined };
+      quiz_for_staff: { Args: { p_content_id: string }; Returns: QuizQuestion[] };
+      submit_quiz: { Args: { p_content_id: string; p_answers: number[] }; Returns: QuizResult };
+      refresh_my_achievements: { Args: Record<string, never>; Returns: { metrics: Record<Metric, number>; steps: number } };
+      my_weekly_stats: { Args: { p_today: string; p_weeks: number }; Returns: WeeklyStats[] };
       delete_my_account: { Args: Record<never, never>; Returns: undefined };
       set_user_role: { Args: { p_user_id: string; p_role: string; p_granted: boolean }; Returns: undefined };
     };

@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native';
 
+import { AgeGroupField } from '@/components/ui/age-group-field';
 import { AsyncView } from '@/components/ui/async-view';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Checkbox } from '@/components/ui/checkbox';
 import { ChipTabs } from '@/components/ui/chip-tabs';
 import { Notice } from '@/components/ui/notice';
 import { Stepper } from '@/components/ui/stepper';
@@ -13,7 +13,7 @@ import { TextField } from '@/components/ui/text-field';
 import { spacing } from '@/constants/theme';
 import { useForm } from '@/features/auth/hooks/use-form';
 import type { Errors } from '@/features/auth/validations/auth';
-import { CONTENT_TYPES, DIFFICULTIES, fetchCategories } from '@/features/learning/learning-service';
+import { COLLECTIONS, CONTENT_TYPES, DIFFICULTIES, fetchCategories } from '@/features/learning/learning-service';
 import { useAsync } from '@/lib/use-async';
 import type { ContentFields } from '@/types/database';
 
@@ -33,10 +33,7 @@ const EMPTY: ContentFields = {
   duration_minutes: 5,
   sources: [],
 };
-const AGE_GROUPS = [
-  { value: 'teen', label: 'Remaja (13–17 tahun)' },
-  { value: 'adult', label: 'Dewasa (18+)' },
-] as const;
+const SHELVES = [...COLLECTIONS, { value: 'parenting', label: 'Parenting' }] as const;
 
 const toLines = (text: string) => text.split('\n').map((line) => line.trim()).filter(Boolean);
 
@@ -52,7 +49,7 @@ function validate(values: Values): Errors<Values> {
 /** Menulis atau mengubah draf. Kelengkapan isi baru diwajibkan saat diajukan. */
 export function ContentForm({ id, initial = EMPTY, onSaved }: { id: string | null; initial?: ContentFields; onSaved: (id: string) => void }) {
   const categories = useAsync(fetchCategories);
-  const { values, errors, failure, submitting, set, update, handleSubmit } = useForm<Values>(
+  const { values, errors, failure, submitting, set, handleSubmit } = useForm<Values>(
     {
       category_key: initial.category_key,
       content_type: initial.content_type,
@@ -85,16 +82,27 @@ export function ContentForm({ id, initial = EMPTY, onSaved }: { id: string | nul
       {failure && <Notice tone="error">{failure.message}</Notice>}
       <TextField label="Judul" icon="type" value={values.title} onChangeText={(text) => set('title', text)} error={errors.title} maxLength={150} />
       <View style={styles.group}>
-        <Text variant="label">Kategori</Text>
+        <Text variant="label">Rak dan kategori</Text>
         <AsyncView state={categories}>
-          {(items) => (
-            <ChipTabs
-              label="Kategori"
-              options={items.map(({ key, name }) => ({ value: key, label: name }))}
-              value={values.category_key}
-              onChange={(key) => set('category_key', key)}
-            />
-          )}
+          {(items) => {
+            const collection = items.find(({ key }) => key === values.category_key)?.collection ?? 'learning';
+            return (
+              <>
+                <ChipTabs
+                  label="Rak"
+                  options={SHELVES}
+                  value={collection}
+                  onChange={(next) => set('category_key', items.find((item) => item.collection === next)?.key ?? values.category_key)}
+                />
+                <ChipTabs
+                  label="Kategori"
+                  options={items.filter((item) => item.collection === collection).map(({ key, name }) => ({ value: key, label: name }))}
+                  value={values.category_key}
+                  onChange={(key) => set('category_key', key)}
+                />
+              </>
+            );
+          }}
         </AsyncView>
       </View>
       <View style={styles.group}>
@@ -138,21 +146,7 @@ export function ContentForm({ id, initial = EMPTY, onSaved }: { id: string | nul
         <Text variant="label">Lama belajar</Text>
         <Stepper label="lama belajar" value={values.duration_minutes} min={1} max={180} onChange={(n) => set('duration_minutes', n)} format={(n) => `${n} menit`} />
       </View>
-      <View>
-        <Text variant="label">Ditujukan untuk</Text>
-        {AGE_GROUPS.map(({ value, label }) => (
-          <Checkbox
-            key={value}
-            label={label}
-            checked={values.age_groups.includes(value)}
-            onChange={(checked) =>
-              update(({ age_groups }) => ({ age_groups: checked ? [...age_groups, value] : age_groups.filter((item) => item !== value) }))
-            }>
-            {label}
-          </Checkbox>
-        ))}
-        {errors.age_groups && <Notice tone="error">{errors.age_groups}</Notice>}
-      </View>
+      <AgeGroupField value={values.age_groups} onChange={(value) => set('age_groups', value)} error={errors.age_groups} />
       <Button title="Simpan draf" loading={submitting} onPress={handleSubmit} />
     </Card>
   );

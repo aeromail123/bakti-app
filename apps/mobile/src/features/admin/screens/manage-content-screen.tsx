@@ -46,6 +46,7 @@ export function ManageContentScreen() {
 type Props = { content: LearningContent; reviews: ContentReview[]; reload: () => Promise<void> };
 
 function ManageContent({ content, reviews, reload }: Props) {
+  const router = useRouter();
   const { summary, userId } = useAccount();
   const [editing, setEditing] = useState(false);
   const [note, setNote] = useState('');
@@ -76,6 +77,11 @@ function ManageContent({ content, reviews, reload }: Props) {
       </View>
       <ContentArticle content={content} />
       {content.status === 'draft' && can('content.write') && <Button title="Ubah draf" variant="secondary" onPress={() => setEditing(true)} />}
+      <Button
+        title={content.question_count ? `Lihat soal kuis (${content.question_count})` : 'Soal kuis'}
+        variant="secondary"
+        onPress={() => router.navigate(`/admin/content/${content.id}/quiz`)}
+      />
       {ownReview && can('content.review') && <Notice tone="success">Ini tulisanmu, jadi perlu ditinjau orang lain.</Notice>}
       {reviewing && (
         <Card>

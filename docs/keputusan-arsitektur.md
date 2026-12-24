@@ -40,5 +40,12 @@
 26. **Halaman memuat data lewat `useAsync` + `AsyncView`** (memuat, gagal, isi) dan menyimpan lewat `writeFailure` (`lib/db.ts`), sehingga pesan kesalahan seragam.
 27. **Isi materi berupa teks biasa**: baris kosong memisah paragraf, `## ` untuk subjudul. Tidak ada HTML, jadi tidak ada celah XSS.
 
+## Tahap 5: kuis, misi, dan pencapaian (24 Desember 2026)
+
+28. **Cerita, gaya hidup, perjalanan diri, dan parenting memakai tabel materi yang sama.** Bedanya hanya `content_categories.collection`, sehingga semuanya melewati peninjauan yang sama.
+29. **Kuis menempel pada materi** dan hanya bisa diubah saat materi masih draf, jadi soalnya ikut ditinjau. Penilaian dilakukan di server; kunci jawaban baru dikirim setelah dijawab.
+30. **Misi hanya bisa dicatat pada periode berjalan**, dengan kelonggaran satu hari untuk perbedaan zona waktu. Tidak ada permintaan foto atau bukti.
+31. **Badge dan level hanya menghitung kegiatan sendiri** dan diberikan oleh `refresh_my_achievements()`. Tidak ada peringkat dan tidak ada data pembanding antar pengguna.
+
 ### Migration
 Uji di komputer: `DATABASE_URL=postgres://... supabase/tests/run.sh` pada PostgreSQL kosong. Urutan rilis: pasang di dev, tinjau pratinjau, pasang di production, baru gabungkan ke `main`.

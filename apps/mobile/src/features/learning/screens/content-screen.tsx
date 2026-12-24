@@ -1,4 +1,4 @@
-import { useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 
 import { AsyncView } from '@/components/ui/async-view';
@@ -25,6 +25,7 @@ export function ContentScreen() {
 }
 
 function OpenedContentView({ content, progress, related }: OpenedContent) {
+  const router = useRouter();
   const [bookmarked, setBookmarked] = useState(progress.bookmarked);
   const [completed, setCompleted] = useState(Boolean(progress.completed_at));
   const [failure, setFailure] = useState<Failure | null>(null);
@@ -44,6 +45,9 @@ function OpenedContentView({ content, progress, related }: OpenedContent) {
         variant={completed ? 'secondary' : 'primary'}
         onPress={() => void save({ completed_at: completed ? null : new Date().toISOString() }, () => setCompleted(!completed))}
       />
+      {content.question_count > 0 && (
+        <Button title={`Kerjakan kuis (${content.question_count} soal)`} variant="secondary" onPress={() => router.navigate(`/learn/quiz/${content.id}`)} />
+      )}
       <Button
         title={bookmarked ? 'Hapus dari tersimpan' : 'Simpan'}
         variant="secondary"

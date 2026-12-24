@@ -28,6 +28,7 @@ export function ActivitiesScreen() {
   return (
     <Screen title="Aktivitas" subtitle="Langkah kecil yang dijaga lebih berarti daripada sempurna." width="reading">
       <Card>
+        <ListRow link icon="flag" title="Misi kebaikan" description="Tantangan harian dan mingguan" onPress={() => router.navigate('/activities/missions')} />
         <ListRow
           link
           icon="edit-3"

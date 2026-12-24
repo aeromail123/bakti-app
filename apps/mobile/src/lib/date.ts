@@ -61,3 +61,6 @@ export function dateRange(from: string, until: string) {
   for (let date = from; date < until; date = addDays(date, 1)) dates.push(date);
   return dates;
 }
+
+/** YYYY-MM-DD menjadi HH/BB/TTTT untuk kolom isian. */
+export const displayDate = (iso: string) => iso.split('-').reverse().join('/');

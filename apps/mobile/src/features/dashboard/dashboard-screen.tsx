@@ -15,14 +15,17 @@ import { fetchGoals } from '@/features/goals/goal-service';
 import { fetchHabits } from '@/features/habits/habit-service';
 import { ContentList } from '@/features/learning/content-list';
 import { fetchContents } from '@/features/learning/learning-service';
+import { fetchMissions } from '@/features/missions/mission-service';
 import { addDays, todayIso } from '@/lib/date';
 import { useAsync } from '@/lib/use-async';
 import { useBreakpoint } from '@/lib/use-breakpoint';
 
 async function fetchToday(today: string) {
-  const [habits, goals] = await Promise.all([fetchHabits(today, addDays(today, 1)), fetchGoals(today)]);
+  const [habits, goals, allMissions] = await Promise.all([fetchHabits(today, addDays(today, 1)), fetchGoals(today), fetchMissions(today)]);
+  const missions = allMissions.filter((mission) => mission.period === 'daily');
   return {
     habits: { done: habits.filter((habit) => habit.doneOn.has(today)).length, total: habits.length },
+    missions: { done: missions.filter((mission) => mission.done).length, total: missions.length },
     goals: { done: goals.filter((goal) => goal.amount >= goal.target).length, total: goals.length },
   };
 }
@@ -78,7 +81,7 @@ export function DashboardScreen() {
 
 type Count = { done: number; total: number };
 
-function TodaySummary({ habits, goals }: { habits: Count; goals: Count }) {
+function TodaySummary({ habits, goals, missions }: Record<'habits' | 'goals' | 'missions', Count>) {
   const router = useRouter();
   return (
     <>
@@ -96,6 +99,13 @@ function TodaySummary({ habits, goals }: { habits: Count; goals: Count }) {
         icon="check-square"
         title={habits.total ? 'Lihat kebiasaan' : 'Mulai satu kebiasaan'}
         onPress={() => router.navigate(habits.total ? '/activities' : '/activities/habit/new')}
+      />
+      <ListRow
+        link
+        icon="flag"
+        title="Misi hari ini"
+        description={missions.total ? `${missions.done} dari ${missions.total} selesai` : undefined}
+        onPress={() => router.navigate('/activities/missions')}
       />
       <ListRow
         link

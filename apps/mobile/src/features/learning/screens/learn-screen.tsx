@@ -1,6 +1,6 @@
+import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
 
 import { AsyncView } from '@/components/ui/async-view';
 import { Button } from '@/components/ui/button';
@@ -12,19 +12,49 @@ import { StateView } from '@/components/ui/state-view';
 import { TextField } from '@/components/ui/text-field';
 import { spacing } from '@/constants/theme';
 import { useAsync } from '@/lib/use-async';
+import type { Collection, ContentCategory } from '@/types/database';
 
 import { ContentList } from '../content-list';
-import { fetchCategories, fetchContents, PAGE_SIZE } from '../learning-service';
+import { COLLECTIONS, fetchCategories, fetchContents, PAGE_SIZE } from '../learning-service';
 
 const ALL = 'all';
 
 export function LearnScreen() {
   const router = useRouter();
+  const [collection, setCollection] = useState<Collection>('learning');
+  return (
+    <Screen title="Belajar" subtitle="Materi yang terbit sudah ditinjau dan mencantumkan rujukan." width="reading">
+      <ChipTabs label="Rak materi" options={COLLECTIONS} value={collection} onChange={setCollection} />
+      <ContentBrowser key={collection} collection={collection} />
+      <Card>
+        <ListRow link icon="help-circle" title="Kuis" description="Uji pemahaman dan lihat hasilmu" onPress={() => router.navigate('/learn/quiz')} />
+        <ListRow link icon="bookmark" title="Tersimpan dan riwayat" onPress={() => router.navigate('/learn/saved')} />
+      </Card>
+    </Screen>
+  );
+}
+
+/** Pencarian, kategori, dan daftar materi untuk satu rak. */
+export function ContentBrowser({ collection }: { collection: Collection }) {
+  const categories = useAsync(
+    useCallback(async () => (await fetchCategories()).filter((category) => category.collection === collection), [collection]),
+  );
+  return <AsyncView state={categories}>{(items) => <CategoryBrowser categories={items} />}</AsyncView>;
+}
+
+function CategoryBrowser({ categories }: { categories: ContentCategory[] }) {
   const [text, setText] = useState('');
   const [query, setQuery] = useState({ search: '', category: ALL, limit: PAGE_SIZE });
-  const categories = useAsync(fetchCategories);
   const contents = useAsync(
-    useCallback(() => fetchContents({ ...query, category: query.category === ALL ? null : query.category }), [query]),
+    useCallback(
+      () =>
+        fetchContents({
+          search: query.search,
+          categories: query.category === ALL ? categories.map(({ key }) => key) : [query.category],
+          limit: query.limit,
+        }),
+      [query, categories],
+    ),
   );
 
   // Menunggu pengguna berhenti mengetik sebelum mencari.
@@ -38,16 +68,14 @@ export function LearnScreen() {
 
   const filtered = query.search !== '' || query.category !== ALL;
   return (
-    <Screen title="Belajar" subtitle="Materi yang terbit sudah ditinjau dan mencantumkan rujukan." width="reading">
+    <>
       <TextField label="Cari materi" icon="search" value={text} onChangeText={setText} returnKeyType="search" maxLength={80} />
-      {categories.data && (
-        <ChipTabs
-          label="Kategori"
-          options={[{ value: ALL, label: 'Semua' }, ...categories.data.map(({ key, name }) => ({ value: key, label: name }))]}
-          value={query.category}
-          onChange={(category) => setQuery((current) => ({ ...current, category, limit: PAGE_SIZE }))}
-        />
-      )}
+      <ChipTabs
+        label="Kategori"
+        options={[{ value: ALL, label: 'Semua' }, ...categories.map(({ key, name }) => ({ value: key, label: name }))]}
+        value={query.category}
+        onChange={(category) => setQuery((current) => ({ ...current, category, limit: PAGE_SIZE }))}
+      />
       <Card style={styles.list}>
         <AsyncView state={contents}>
           {(items) => (
@@ -67,10 +95,7 @@ export function LearnScreen() {
           )}
         </AsyncView>
       </Card>
-      <Card>
-        <ListRow link icon="bookmark" title="Tersimpan dan riwayat" onPress={() => router.navigate('/learn/saved')} />
-      </Card>
-    </Screen>
+    </>
   );
 }
 

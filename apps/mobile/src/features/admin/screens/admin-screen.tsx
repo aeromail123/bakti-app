@@ -26,9 +26,17 @@ export function AdminScreen() {
   const [status, setStatus] = useState<ContentStatus>(permissions.includes('content.review') ? 'pending_review' : 'draft');
   return (
     <Screen title="Panel Pengelola" subtitle="Setiap materi harus disetujui peninjau sebelum terbit." back="/profile">
-      {permissions.includes('roles.manage') && (
+      {(permissions.includes('activities.manage') || permissions.includes('roles.manage')) && (
         <Card>
-          <ListRow link icon="users" title="Kelola role" description="Beri akses kepada editor dan peninjau" onPress={() => router.navigate('/admin/roles')} />
+          {permissions.includes('activities.manage') && (
+            <>
+              <ListRow link icon="flag" title="Misi dan tantangan" onPress={() => router.navigate('/admin/missions')} />
+              <ListRow link icon="award" title="Badge dan level" onPress={() => router.navigate('/admin/badges')} />
+            </>
+          )}
+          {permissions.includes('roles.manage') && (
+            <ListRow link icon="users" title="Kelola role" description="Beri akses kepada editor dan peninjau" onPress={() => router.navigate('/admin/roles')} />
+          )}
         </Card>
       )}
       <ChipTabs label="Status materi" options={STATUSES} value={status} onChange={setStatus} />
