@@ -16,7 +16,7 @@ import { useAccount } from '../hooks/use-account';
 
 export function ProfileScreen() {
   const router = useRouter();
-  const { email, profile } = useAccount();
+  const { email, profile, summary } = useAccount();
   const [confirming, setConfirming] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -44,7 +44,26 @@ export function ProfileScreen() {
         </View>
       </Card>
       <Card>
+        {summary.age_group === 'teen' ? (
+          <ListRow link icon="trending-up" title="Pengembangan diri" description="Target, pencapaian, dan perjalananmu" onPress={() => router.push('/growth')} />
+        ) : (
+          <ListRow
+            link
+            icon="heart"
+            title={summary.is_parent ? 'Keluarga' : 'Mode Orang Tua'}
+            description={summary.is_parent ? 'Anak, kegiatan, dan apresiasi' : 'Dampingi anak dan rencanakan kegiatan keluarga'}
+            onPress={() => router.push('/family')}
+          />
+        )}
+      </Card>
+      {summary.permissions.length > 0 && (
+        <Card>
+          <ListRow link icon="settings" title="Panel pengelola" description="Materi, tinjauan, dan role" onPress={() => router.push('/admin')} />
+        </Card>
+      )}
+      <Card>
         <ListRow link icon="edit-2" title="Ubah profil" description="Nama dan nomor handphone" onPress={() => router.push('/profile/edit')} />
+        <ListRow link icon="bell" title="Notifikasi" description="Pilih yang ingin kamu terima" onPress={() => router.push('/profile/notifications')} />
         <ListRow link icon="lock" title="Ganti password" onPress={() => router.push('/profile/password')} />
         <ListRow link icon="file-text" title="Syarat & Ketentuan" onPress={() => router.push('/legal/terms')} />
         <ListRow link icon="shield" title="Kebijakan Privasi" onPress={() => router.push('/legal/privacy')} />

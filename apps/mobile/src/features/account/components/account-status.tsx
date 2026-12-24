@@ -27,6 +27,25 @@ export function AccountErrorScreen({ onRetry }: { onRetry: () => void }) {
   );
 }
 
+/** Akun tertahan: izin orang tua dijeda, atau ditangguhkan pengelola. */
+export function BlockedAccountScreen({ suspended, onRetry }: { suspended: boolean; onRetry: () => void }) {
+  return (
+    <View style={styles.screen}>
+      <StateView
+        icon="pause-circle"
+        title={suspended ? 'Akunmu ditangguhkan' : 'Akunmu sedang dijeda'}
+        message={
+          suspended
+            ? 'Pengelola menangguhkan akun ini. Catatanmu tetap tersimpan. Hubungi pengelola aplikasi bila menurutmu ini keliru.'
+            : 'Orang tuamu menjeda izin akun ini. Catatanmu tetap aman. Bicarakan dengan orang tuamu untuk mengaktifkannya lagi.'
+        }
+        action={{ label: 'Periksa lagi', onPress: onRetry }}
+      />
+      <Button title="Keluar" variant="secondary" onPress={() => void signOut()} />
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   screen: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.xl, backgroundColor: colors.cream },
 });

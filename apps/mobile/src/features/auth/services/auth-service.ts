@@ -5,7 +5,7 @@ import { parseDateInput } from '@/lib/date';
 import { setRememberMe } from '@/lib/session-storage';
 import { supabase } from '@/lib/supabase';
 
-import { normalizeEmail, normalizePhone, type RegisterValues } from '../validations/auth';
+import { normalizeEmail, normalizePhone, type JoinValues, type RegisterValues } from '../validations/auth';
 import { toAuthFailure, type AuthFailure } from './auth-errors';
 
 /** Semua fungsi mengembalikan null bila berhasil, atau pesan kegagalan yang aman ditampilkan. */
@@ -28,7 +28,8 @@ export function signIn(email: string, password: string, remember: boolean): Resu
   return run(() => supabase.auth.signInWithPassword({ email: normalizeEmail(email), password }));
 }
 
-export function signUp(values: RegisterValues): Result {
+// Trigger database memakai `data` untuk membuat profil dan bukti persetujuan.
+function register(values: Pick<RegisterValues, 'email' | 'password' | 'fullName'>, data: Record<string, string | null>): Result {
   setRememberMe(true);
   return run(() =>
     supabase.auth.signUp({
@@ -36,17 +37,22 @@ export function signUp(values: RegisterValues): Result {
       password: values.password,
       options: {
         emailRedirectTo: confirmUrl(),
-        // Trigger database memakai data ini untuk membuat profil + bukti persetujuan.
-        data: {
-          full_name: values.fullName.trim(),
-          phone: normalizePhone(values.phone),
-          birth_date: parseDateInput(values.birthDate),
-          terms_version: TERMS_VERSION,
-          privacy_version: PRIVACY_VERSION,
-        },
+        data: { full_name: values.fullName.trim(), ...data, terms_version: TERMS_VERSION, privacy_version: PRIVACY_VERSION },
       },
     }),
   );
+}
+
+export const signUp = (values: RegisterValues): Result =>
+  register(values, { phone: normalizePhone(values.phone), birth_date: parseDateInput(values.birthDate) });
+
+/** Akun remaja dengan kode dari orang tua. Kode dan email diperiksa database. */
+export async function signUpWithInvite(values: JoinValues): Result {
+  const failure = await register(values, { invite_code: values.code });
+  // Alasan penolakan dari database tidak ikut terkirim, jadi pesannya disusun di sini.
+  return failure?.code === 'rejected_by_database'
+    ? { ...failure, message: 'Kode tidak berlaku. Pastikan kode dan email sama persis dengan yang dimasukkan orang tuamu, atau minta kode baru.' }
+    : failure;
 }
 
 export const resendConfirmation = (email: string): Result =>

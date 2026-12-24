@@ -1,39 +1,7 @@
 -- Uji otomatis hak akses. Setiap kegagalan menghentikan skrip dengan error.
 begin;
 
-create function pg_temp.act_as(p_user uuid, p_password_age int default null) returns void language plpgsql as $$
-begin
-  perform set_config('request.jwt.claims', json_build_object('sub', p_user, 'role', 'authenticated',
-    'amr', case when p_password_age is null then '[]'::json
-      else json_build_array(json_build_object('method', 'password', 'timestamp', extract(epoch from now())::bigint - p_password_age)) end)::text, true);
-  perform set_config('role', 'authenticated', true);
-end $$;
-create function pg_temp.act_as_owner() returns void language plpgsql as $$
-begin perform set_config('request.jwt.claims', '', true); perform set_config('role', session_user, true); end $$;
-create function pg_temp.act_as_anon() returns void language plpgsql as $$
-begin perform set_config('request.jwt.claims', '', true); perform set_config('role', 'anon', true); end $$;
-create function pg_temp.equals(p_name text, p_actual anyelement, p_expected anyelement) returns void language plpgsql as $$
-begin
-  if p_actual is distinct from p_expected then raise exception 'GAGAL: % (hasil %, seharusnya %)', p_name, p_actual, p_expected; end if;
-  raise notice 'ok - %', p_name;
-end $$;
-create function pg_temp.fails(p_name text, p_sql text, p_message text default '') returns void language plpgsql as $$
-begin
-  begin execute p_sql;
-  exception when others then
-    if position(p_message in sqlerrm) = 0 then raise exception 'GAGAL: % (pesan: %)', p_name, sqlerrm; end if;
-    raise notice 'ok - %', p_name;
-    return;
-  end;
-  raise exception 'GAGAL: % (seharusnya ditolak)', p_name;
-end $$;
-create function pg_temp.affected(p_sql text) returns int language plpgsql as $$
-declare n int; begin execute p_sql; get diagnostics n = row_count; return n; end $$;
-create function pg_temp.sign_up(p_id uuid, p_email text, p_override jsonb default '{}') returns void language sql as $$
-  insert into auth.users (id, email, raw_user_meta_data) values (p_id, p_email, jsonb_build_object(
-    'full_name', ' Ibu Uji ', 'phone', '+6281234567890', 'birth_date', '1990-05-17', 'sub', 'x', 'role', 'super_admin',
-    'terms_version', '0.2-draf', 'privacy_version', '0.2-draf') || p_override)
-$$;
+\ir helpers.sql
 
 do $$
 declare
@@ -74,7 +42,7 @@ begin
   perform pg_temp.fails('persetujuan tidak bisa dihapus', 'delete from public.policy_consents', 'permission denied');
 
   -- Onboarding
-  perform pg_temp.equals('ringkasan akun baru', public.my_account(), '{"age_group": "adult", "onboarded": false, "permissions": [], "pending_documents": []}'::jsonb);
+  perform pg_temp.equals('ringkasan akun baru', public.my_account(), '{"age_group": "adult", "onboarded": false, "is_parent": false, "access_paused": false, "suspended": false, "permissions": [], "pending_documents": []}'::jsonb);
   perform public.complete_onboarding('2001-01-01', array['learning', 'family'], null, null);
   perform pg_temp.equals('onboarding tercatat', (public.my_account() ->> 'onboarded')::boolean, true);
   perform pg_temp.equals('tanggal lahir tidak tertimpa', (select birth_date from public.profiles), date '1990-05-17');
@@ -87,11 +55,11 @@ begin
   delete from public.policy_consents where user_id = l;
   perform pg_temp.act_as(l);
   perform pg_temp.equals('akun lama diminta menyetujui ulang', public.my_account() -> 'pending_documents', '["terms", "privacy"]'::jsonb);
-  perform pg_temp.fails('akun lama wajib tanggal lahir', $q$select public.complete_onboarding(null, '{}', '0.2-draf', '0.2-draf')$q$, 'BIRTH_DATE_REQUIRED');
-  perform pg_temp.fails('akun lama di bawah umur ditolak', format('select public.complete_onboarding(%L, %L, %L, %L)', today - 5000, '{}', '0.2-draf', '0.2-draf'), 'UNDERAGE');
-  perform pg_temp.fails('persetujuan versi lama ditolak', $q$select public.complete_onboarding('1980-01-01', '{}', '0.1-draf', '0.2-draf')$q$, 'CONSENT_REQUIRED');
-  perform public.complete_onboarding('1980-01-01', '{}', '0.2-draf', '0.2-draf');
-  perform pg_temp.equals('akun lama selesai', public.my_account(), '{"age_group": "adult", "onboarded": true, "permissions": [], "pending_documents": []}'::jsonb);
+  perform pg_temp.fails('akun lama wajib tanggal lahir', $q$select public.complete_onboarding(null, '{}', '0.3-draf', '0.4-draf')$q$, 'BIRTH_DATE_REQUIRED');
+  perform pg_temp.fails('akun lama di bawah umur ditolak', format('select public.complete_onboarding(%L, %L, %L, %L)', today - 5000, '{}', '0.3-draf', '0.4-draf'), 'UNDERAGE');
+  perform pg_temp.fails('persetujuan versi lama ditolak', $q$select public.complete_onboarding('1980-01-01', '{}', '0.1-draf', '0.4-draf')$q$, 'CONSENT_REQUIRED');
+  perform public.complete_onboarding('1980-01-01', '{}', '0.3-draf', '0.4-draf');
+  perform pg_temp.equals('akun lama selesai', public.my_account(), '{"age_group": "adult", "onboarded": true, "is_parent": false, "access_paused": false, "suspended": false, "permissions": [], "pending_documents": []}'::jsonb);
 
   -- Role, permission, audit
   perform pg_temp.fails('pengguna biasa tidak bisa memberi role', format('select public.set_user_role(%L, %L, true)', b, 'admin'), 'FORBIDDEN');
@@ -114,7 +82,7 @@ begin
   perform pg_temp.fails('super admin terakhir tidak bisa menghapus akun', 'select public.delete_my_account()', 'LAST_SUPER_ADMIN');
 
   perform pg_temp.act_as(a);
-  perform pg_temp.equals('admin mendapat izin yang tepat', public.my_account() -> 'permissions', '["content.publish", "content.write", "users.read"]'::jsonb);
+  perform pg_temp.equals('admin mendapat izin yang tepat', public.my_account() -> 'permissions', '["activities.manage", "analytics.read", "content.publish", "content.write", "notifications.send", "users.manage", "users.read"]'::jsonb);
   perform pg_temp.fails('admin tidak bisa memberi role', format('select public.set_user_role(%L, %L, true)', b, 'admin'), 'FORBIDDEN');
 
   -- Hapus akun

@@ -3,7 +3,7 @@ import { createContext, use, useCallback, useEffect, useMemo, useState, type Pro
 
 import { supabase } from '@/lib/supabase';
 
-import { isOffline } from '../services/auth-errors';
+import { isTemporary } from '../services/auth-errors';
 
 type Status = 'loading' | 'signedOut' | 'signedIn' | 'error';
 type AuthContextValue = {
@@ -35,7 +35,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
     try {
       // Sesi kedaluwarsa otomatis diperbarui di sini. Gagal koneksi menghasilkan error, bukan logout.
       const { data, error } = await withTimeout(supabase.auth.getSession());
-      if (isOffline(error)) throw error;
+      if (isTemporary(error)) throw error;
       // Error lain (mis. token dicabut) berarti sesi tidak berlaku lagi: data.session bernilai null.
       setState({ status: data.session ? 'signedIn' : 'signedOut', session: data.session });
     } catch {

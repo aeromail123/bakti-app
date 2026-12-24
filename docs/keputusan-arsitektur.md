@@ -12,7 +12,7 @@
 7. **Logo final: huruf B dengan lengkungan**, disimpan sebagai vektor di `components/brand/logo-mark.tsx` agar tajam di semua ukuran dan bisa diberi warna putih.
 8. **Poppins untuk judul dan tombol, Inter untuk isi dan form.** Hijau lime dan hijau sekunder hanya untuk hiasan karena kontrasnya terlalu rendah untuk teks.
 9. **Satu kerangka navigasi** (`components/navigation/app-shell.tsx`): menu bawah di mobile, menu samping ringkas di tablet, menu samping lengkap di desktop. Daftar menu ada di `nav-items.ts`.
-10. **Modul yang belum dibangun ditandai "Segera"** (`features/coming-soon`). Tidak ada angka atau data contoh di aplikasi.
+10. **Tidak ada angka atau data contoh di aplikasi.** Modul yang belum dibangun tidak ditampilkan.
 11. **Halaman `/design-system`** hanya terbuka bila `EXPO_PUBLIC_SHOW_DESIGN_SYSTEM=1`, yaitu di pratinjau Vercel.
 12. **Perubahan dikerjakan di branch**, ditinjau lewat pratinjau, lalu digabung ke `main` setelah disetujui.
 
@@ -30,6 +30,39 @@
 19. **Data pribadi dibuang dari metadata auth** setelah pendaftaran karena metadata ikut tertulis di token sesi.
 20. **Fungsi inti ada di schema `private`**; schema `public` hanya berisi pembungkus.
 21. **Dua database:** "BAKTI" untuk production, "BAKTI-QU dev" untuk pratinjau dan pengembangan.
+
+## Tahap 3 dan 4: konten dan modul harian (24 Desember 2026)
+
+22. **Status materi hanya berubah lewat `change_content_status()`**: draf, menunggu tinjauan, disetujui, terbit, arsip. Penulis tidak bisa menyetujui tulisannya sendiri, dan materi tanpa rujukan tidak bisa diajukan. Tombol di aplikasi hanya mengikuti aturan itu.
+23. **Kebiasaan, jurnal, target, dan riwayat belajar hanya bisa diakses pemiliknya.** Tidak ada kebijakan akses untuk peran pengelola mana pun. Pengelola server secara teknis tetap bisa menjangkau database; ini ditulis terbuka di Kebijakan Privasi.
+24. **Satu jurnal per jenis per periode.** Membuka "Tulis jurnal" lagi pada periode yang sama akan melanjutkan tulisan yang ada.
+25. **Pekan dimulai hari Senin** dan "hari ini" mengikuti jam perangkat pengguna.
+26. **Halaman memuat data lewat `useAsync` + `AsyncView`** (memuat, gagal, isi) dan menyimpan lewat `writeFailure` (`lib/db.ts`), sehingga pesan kesalahan seragam.
+27. **Isi materi berupa teks biasa**: baris kosong memisah paragraf, `## ` untuk subjudul. Tidak ada HTML, jadi tidak ada celah XSS.
+
+## Tahap 5: kuis, misi, dan pencapaian (24 Desember 2026)
+
+28. **Cerita, gaya hidup, perjalanan diri, dan parenting memakai tabel materi yang sama.** Bedanya hanya `content_categories.collection`, sehingga semuanya melewati peninjauan yang sama.
+29. **Kuis menempel pada materi** dan hanya bisa diubah saat materi masih draf, jadi soalnya ikut ditinjau. Penilaian dilakukan di server; kunci jawaban baru dikirim setelah dijawab.
+30. **Misi hanya bisa dicatat pada periode berjalan**, dengan kelonggaran satu hari untuk perbedaan zona waktu. Tidak ada permintaan foto atau bukti.
+31. **Badge dan level hanya menghitung kegiatan sendiri** dan diberikan oleh `refresh_my_achievements()`. Tidak ada peringkat dan tidak ada data pembanding antar pengguna.
+
+## Tahap 6: keluarga dan akun remaja (24 Desember 2026)
+
+32. **Tabel keluarga, anak, dan undangan tertutup sepenuhnya** bagi aplikasi. Semua baca dan tulis lewat fungsi yang memeriksa hubungan keluarga. Satu orang dewasa berada di satu keluarga; `parent_settings` dari panduan awal tidak dibuat karena Mode Orang Tua cukup ditandai baris di `family_relationships`.
+33. **Akun remaja hanya lewat undangan orang tua.** Kode sekali pakai, terikat email, berlaku 7 hari, dan hanya hash-nya yang disimpan. Tanggal lahir diambil dari profil anak. Profil lama yang ditautkan, bukan dibuat ulang, dan riwayat misinya pindah dalam satu transaksi.
+34. **Saklar `teen_accounts` mati secara default.** Nyalakan setelah dokumen persetujuan ditinjau ahli hukum.
+35. **Persetujuan dan pencabutannya hanya bertambah** di `consent_records`. Saat izin dicabut, akun remaja dijeda dan materi, misi, serta keluarga tertutup di tingkat database.
+36. **Orang tua hanya melihat jumlah kegiatan 30 hari**, itu pun bila remajanya membagikan. Setelah berusia 18 tahun ringkasan berhenti otomatis.
+37. **Orang tua terakhir tidak bisa pergi** selama masih ada akun remaja di keluarganya.
+
+## Tahap 7: pengelola dan notifikasi (24 Desember 2026)
+
+38. **Notifikasi tampil di dalam aplikasi**, belum berupa push ke HP. Kejadian pribadi (badge, apresiasi, kegiatan keluarga) dibuat trigger database; pengumuman dan materi baru disimpan satu baris untuk semua orang dan tampil sendiri saat jadwalnya tiba. Isi apresiasi tidak disalin ke notifikasi.
+39. **Tautan notifikasi hanya ke halaman di dalam aplikasi**, diperiksa database.
+40. **Daftar pengguna untuk admin** hanya berisi nama, email, kelompok usia, role, dan jumlah kegiatan. Nomor HP, tanggal lahir, keluarga, dan isi catatan tidak dikirim.
+41. **Menangguhkan akun** menutup materi, misi, keluarga, dan semua izin pengelola di tingkat database. Alasan wajib dan masuk audit log. Akun pengelola hanya bisa ditangguhkan Super Admin.
+42. **Analitik hanya angka gabungan.** Isi role dan izin hanya bisa diubah lewat migration.
 
 ### Migration
 Uji di komputer: `DATABASE_URL=postgres://... supabase/tests/run.sh` pada PostgreSQL kosong. Urutan rilis: pasang di dev, tinjau pratinjau, pasang di production, baru gabungkan ke `main`.
