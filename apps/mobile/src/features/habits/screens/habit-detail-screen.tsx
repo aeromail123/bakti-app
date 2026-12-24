@@ -1,4 +1,3 @@
-import Feather from '@expo/vector-icons/Feather';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -7,6 +6,7 @@ import { AsyncView } from '@/components/ui/async-view';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { ConfirmButton } from '@/components/ui/confirm-button';
+import { MonthHeader } from '@/components/ui/month-header';
 import { Notice } from '@/components/ui/notice';
 import { ProgressBar } from '@/components/ui/progress';
 import { Screen } from '@/components/ui/screen';
@@ -101,31 +101,8 @@ export function HabitDetailScreen() {
   );
 }
 
-function MonthHeader({ month, canGoNext, onChange }: { month: string; canGoNext: boolean; onChange: (month: string) => void }) {
-  const arrow = (icon: 'chevron-left' | 'chevron-right', label: string, months: number, disabled: boolean) => (
-    <Pressable
-      role="button"
-      aria-label={label}
-      aria-disabled={disabled}
-      disabled={disabled}
-      onPress={() => onChange(addMonths(month, months))}
-      style={[styles.arrow, disabled && styles.future]}>
-      <Feather name={icon} size={22} color={colors.primaryDark} />
-    </Pressable>
-  );
-  return (
-    <View style={styles.monthHeader}>
-      {arrow('chevron-left', 'Bulan sebelumnya', -1, false)}
-      <Text variant="subheading">{formatMonth(month)}</Text>
-      {arrow('chevron-right', 'Bulan berikutnya', 1, !canGoNext)}
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   card: { gap: spacing.md },
-  monthHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  arrow: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   calendar: { flexDirection: 'row', flexWrap: 'wrap' },
   cell: { width: `${100 / 7}%`, padding: 2 },
   date: { height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: radius.input },

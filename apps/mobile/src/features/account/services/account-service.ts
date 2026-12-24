@@ -7,9 +7,10 @@ import type { AccountSummary, Profile } from '@/types/database';
 
 // Semua aturan di sini juga ditegakkan database (RLS dan fungsi); aplikasi hanya menerjemahkan pesannya.
 const MESSAGES: Record<string, string> = {
-  UNDERAGE: 'Akun mandiri hanya untuk usia 18 tahun ke atas. Akun remaja nantinya dibuat bersama orang tua.',
+  UNDERAGE: 'Akun mandiri hanya untuk usia 18 tahun ke atas. Akun remaja dibuat bersama orang tua.',
   CONSENT_REQUIRED: 'Dokumen baru saja diperbarui. Muat ulang aplikasi, lalu setujui versi terbaru.',
   REAUTHENTICATION_REQUIRED: 'Masukkan password sekali lagi untuk melanjutkan.',
+  HAS_CHILD_ACCOUNT: 'Anakmu masih punya akun di bawah tanggung jawabmu. Hapus akunnya atau undang orang tua kedua lebih dulu lewat menu Keluarga.',
   LAST_SUPER_ADMIN: 'Kamu satu-satunya Super Admin. Berikan role itu ke orang lain sebelum menghapus akun.',
 };
 

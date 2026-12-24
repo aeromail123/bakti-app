@@ -43,6 +43,19 @@ export function ProfileScreen() {
           {profile.birth_date && <Text variant="helper">Lahir {formatDateLong(profile.birth_date)}</Text>}
         </View>
       </Card>
+      <Card>
+        {summary.age_group === 'teen' ? (
+          <ListRow link icon="trending-up" title="Pengembangan diri" description="Target, pencapaian, dan perjalananmu" onPress={() => router.push('/growth')} />
+        ) : (
+          <ListRow
+            link
+            icon="heart"
+            title={summary.is_parent ? 'Keluarga' : 'Mode Orang Tua'}
+            description={summary.is_parent ? 'Anak, kegiatan, dan apresiasi' : 'Dampingi anak dan rencanakan kegiatan keluarga'}
+            onPress={() => router.push('/family')}
+          />
+        )}
+      </Card>
       {summary.permissions.length > 0 && (
         <Card>
           <ListRow link icon="settings" title="Panel pengelola" description="Materi, tinjauan, dan role" onPress={() => router.push('/admin')} />

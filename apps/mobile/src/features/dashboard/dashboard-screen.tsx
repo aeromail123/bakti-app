@@ -83,6 +83,7 @@ type Count = { done: number; total: number };
 
 function TodaySummary({ habits, goals, missions }: Record<'habits' | 'goals' | 'missions', Count>) {
   const router = useRouter();
+  const { summary } = useAccount();
   return (
     <>
       <View style={styles.summary}>
@@ -114,6 +115,7 @@ function TodaySummary({ habits, goals, missions }: Record<'habits' | 'goals' | '
         description={goals.total ? `${goals.done} dari ${goals.total} tercapai` : 'Tentukan targetmu sendiri'}
         onPress={() => router.navigate('/growth')}
       />
+      {summary.is_parent && <ListRow link icon="heart" title="Keluarga" description="Anak, kegiatan, dan apresiasi" onPress={() => router.navigate('/family')} />}
       <ListRow
         link
         icon="edit-3"

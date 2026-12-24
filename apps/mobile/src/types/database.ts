@@ -23,6 +23,9 @@ export type AccountSummary = {
   pending_documents: DocumentType[];
   /** Hanya untuk menampilkan menu. Hak akses sebenarnya selalu diperiksa database. */
   permissions: string[];
+  /** Remaja yang izin orang tuanya dicabut. */
+  access_paused: boolean;
+  is_parent: boolean;
 };
 
 type LegalDocument = {
@@ -95,6 +98,41 @@ export type AchievementLevel = { level: number; name: string; min_steps: number 
 export type MilestoneFields = { title: string; note: string; reached_on: string };
 export type Milestone = MilestoneFields & { id: string; user_id: string; created_at: string };
 export type WeeklyStats = { week_start: string } & Record<Exclude<Metric, 'quizzes'>, number>;
+export type Relation = 'father' | 'mother' | 'guardian';
+export type Child = {
+  id: string;
+  user_id: string | null;
+  name: string;
+  age_group: 'child' | 'teen' | 'adult';
+  /** Kolom berikut null bila tidak boleh dilihat. */
+  birth_date: string | null;
+  access_active: boolean | null;
+  share_learning: boolean | null;
+  share_activity: boolean | null;
+  invited_until: string | null;
+};
+export type Family = {
+  id: string;
+  name: string;
+  is_parent: boolean;
+  my_child_id: string | null;
+  parents: { user_id: string; name: string; relation: Relation }[];
+  children: Child[];
+};
+export type ChildSummary = Partial<Record<Metric | 'badges', number>>;
+export type EventFields = { title: string; note: string; kind: 'activity' | 'challenge' | 'event'; event_date: string };
+export type FamilyEvent = EventFields & { id: string; family_id: string; created_by: string | null; created_at: string };
+export type Appreciation = { id: string; family_id: string; from_user: string; to_user: string | null; to_child: string | null; message: string; created_at: string };
+export type ConsentRecord = {
+  id: number;
+  child_id: string | null;
+  given_by: string | null;
+  consent_type: 'child_profile' | 'child_account';
+  granted: boolean;
+  version: string;
+  created_at: string;
+};
+export type FeatureConfiguration = { key: string; description: string; enabled: boolean; updated_at: string };
 export type ContentReview = {
   id: number;
   content_id: string;
@@ -137,6 +175,12 @@ export type Database = {
       badges: Table<Badge, BadgeFields, Partial<BadgeFields>>;
       user_badges: Table<{ user_id: string; badge_id: string; awarded_at: string }, never, never>;
       achievement_levels: Table<AchievementLevel, never, { name?: string; min_steps?: number }>;
+      feature_configurations: Table<FeatureConfiguration, never, { enabled: boolean }>;
+      consent_records: Table<ConsentRecord, never, never>;
+      child_activity_records: Table<{ child_id: string; activity_id: string; period_start: string }, { child_id: string; activity_id: string; period_start: string }, never>;
+      family_events: Table<FamilyEvent, EventFields & { family_id: string }, EventFields>;
+      family_event_participants: Table<{ event_id: string; user_id: string }, { event_id: string }, never>;
+      appreciations: Table<Appreciation, { family_id: string; to_user: string | null; to_child: string | null; message: string }, never>;
       milestones: Table<Milestone, MilestoneFields, Partial<MilestoneFields>>;
       learning_contents: Table<LearningContent, ContentFields, Partial<ContentFields>>;
       content_reviews: Table<ContentReview, never, never>;
@@ -162,6 +206,16 @@ export type Database = {
       submit_quiz: { Args: { p_content_id: string; p_answers: number[] }; Returns: QuizResult };
       refresh_my_achievements: { Args: Record<string, never>; Returns: { metrics: Record<Metric, number>; steps: number } };
       my_weekly_stats: { Args: { p_today: string; p_weeks: number }; Returns: WeeklyStats[] };
+      my_family: { Args: Record<string, never>; Returns: Family | null };
+      child_summary: { Args: { p_child_id: string }; Returns: ChildSummary };
+      start_family: { Args: { p_name: string; p_relation: Relation }; Returns: undefined };
+      save_child: { Args: { p_id: string | null; p_full_name: string; p_birth_date: string; p_consent: boolean }; Returns: string };
+      create_invite: { Args: { p_child_id: string | null; p_email: string; p_consent: boolean }; Returns: string };
+      accept_parent_invite: { Args: { p_code: string; p_relation: Relation }; Returns: undefined };
+      set_child_access: { Args: { p_child_id: string; p_active: boolean }; Returns: undefined };
+      set_my_sharing: { Args: { p_learning: boolean; p_activity: boolean }; Returns: undefined };
+      delete_child: { Args: { p_child_id: string }; Returns: undefined };
+      leave_family: { Args: Record<string, never>; Returns: undefined };
       delete_my_account: { Args: Record<never, never>; Returns: undefined };
       set_user_role: { Args: { p_user_id: string; p_role: string; p_granted: boolean }; Returns: undefined };
     };

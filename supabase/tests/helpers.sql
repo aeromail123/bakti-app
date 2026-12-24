@@ -30,6 +30,6 @@ declare n int; begin execute p_sql; get diagnostics n = row_count; return n; end
 create function pg_temp.sign_up(p_id uuid, p_email text, p_override jsonb default '{}') returns void language sql as $$
   insert into auth.users (id, email, raw_user_meta_data) values (p_id, p_email, jsonb_build_object(
     'full_name', ' Ibu Uji ', 'phone', '+6281234567890', 'birth_date', '1990-05-17', 'sub', 'x', 'role', 'super_admin',
-    'terms_version', '0.2-draf', 'privacy_version', '0.3-draf') || p_override)
+    'terms_version', '0.3-draf', 'privacy_version', '0.4-draf') || p_override)
 $$;
 

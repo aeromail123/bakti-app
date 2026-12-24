@@ -27,6 +27,20 @@ export function AccountErrorScreen({ onRetry }: { onRetry: () => void }) {
   );
 }
 
+export function AccessPausedScreen({ onRetry }: { onRetry: () => void }) {
+  return (
+    <View style={styles.screen}>
+      <StateView
+        icon="pause-circle"
+        title="Akunmu sedang dijeda"
+        message="Orang tuamu menjeda izin akun ini. Catatanmu tetap aman. Bicarakan dengan orang tuamu untuk mengaktifkannya lagi."
+        action={{ label: 'Periksa lagi', onPress: onRetry }}
+      />
+      <Button title="Keluar" variant="secondary" onPress={() => void signOut()} />
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   screen: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.xl, backgroundColor: colors.cream },
 });

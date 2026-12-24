@@ -47,5 +47,14 @@
 30. **Misi hanya bisa dicatat pada periode berjalan**, dengan kelonggaran satu hari untuk perbedaan zona waktu. Tidak ada permintaan foto atau bukti.
 31. **Badge dan level hanya menghitung kegiatan sendiri** dan diberikan oleh `refresh_my_achievements()`. Tidak ada peringkat dan tidak ada data pembanding antar pengguna.
 
+## Tahap 6: keluarga dan akun remaja (24 Desember 2026)
+
+32. **Tabel keluarga, anak, dan undangan tertutup sepenuhnya** bagi aplikasi. Semua baca dan tulis lewat fungsi yang memeriksa hubungan keluarga. Satu orang dewasa berada di satu keluarga; `parent_settings` dari panduan awal tidak dibuat karena Mode Orang Tua cukup ditandai baris di `family_relationships`.
+33. **Akun remaja hanya lewat undangan orang tua.** Kode sekali pakai, terikat email, berlaku 7 hari, dan hanya hash-nya yang disimpan. Tanggal lahir diambil dari profil anak. Profil lama yang ditautkan, bukan dibuat ulang, dan riwayat misinya pindah dalam satu transaksi.
+34. **Saklar `teen_accounts` mati secara default.** Nyalakan setelah dokumen persetujuan ditinjau ahli hukum.
+35. **Persetujuan dan pencabutannya hanya bertambah** di `consent_records`. Saat izin dicabut, akun remaja dijeda dan materi, misi, serta keluarga tertutup di tingkat database.
+36. **Orang tua hanya melihat jumlah kegiatan 30 hari**, itu pun bila remajanya membagikan. Setelah berusia 18 tahun ringkasan berhenti otomatis.
+37. **Orang tua terakhir tidak bisa pergi** selama masih ada akun remaja di keluarganya.
+
 ### Migration
 Uji di komputer: `DATABASE_URL=postgres://... supabase/tests/run.sh` pada PostgreSQL kosong. Urutan rilis: pasang di dev, tinjau pratinjau, pasang di production, baru gabungkan ke `main`.

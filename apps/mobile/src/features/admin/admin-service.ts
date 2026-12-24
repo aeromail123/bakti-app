@@ -34,6 +34,7 @@ const MESSAGES: Record<string, string> = {
   CONTENT_INCOMPLETE: 'Lengkapi ringkasan, isi, dan minimal satu rujukan. Video dan audio juga butuh tautan media.',
   CANNOT_REVIEW_OWN: 'Tulisan sendiri harus ditinjau orang lain.',
   NOTE_REQUIRED: 'Tulis catatan agar penulis tahu apa yang perlu diperbaiki.',
+  ADULT_ONLY: 'Role pengelola hanya untuk pengguna dewasa.',
   CANNOT_CHANGE_OWN_ROLE: 'Role sendiri tidak bisa diubah. Minta Super Admin lain.',
 };
 

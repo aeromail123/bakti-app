@@ -15,6 +15,7 @@ export type RegisterValues = {
   acceptTerms: boolean;
   acceptPrivacy: boolean;
 };
+export type JoinValues = Omit<RegisterValues, 'birthDate' | 'phone'> & { code: string };
 export type ResetValues = Pick<RegisterValues, 'password' | 'confirmPassword'>;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -62,7 +63,7 @@ export function validateBirthDate(text: string) {
   const date = parseDateInput(text);
   if (!date || date < '1900-01-01' || ageOn(date) < 0) return 'Tanggal belum benar. Contoh: 17/05/1990';
   if (ageOn(date) < MIN_SELF_REGISTER_AGE) {
-    return 'Pendaftaran mandiri untuk usia 18 tahun ke atas. Akun remaja nantinya dibuat bersama orang tua.';
+    return 'Pendaftaran mandiri untuk usia 18 tahun ke atas. Akun remaja dibuat bersama orang tua lewat kode undangan.';
   }
 }
 
@@ -108,4 +109,10 @@ export function validateRegister(values: RegisterValues): Errors<RegisterValues>
     acceptTerms: values.acceptTerms ? undefined : 'Setujui Syarat & Ketentuan untuk melanjutkan.',
     acceptPrivacy: values.acceptPrivacy ? undefined : 'Setujui Kebijakan Privasi untuk melanjutkan.',
   });
+}
+
+/** Pendaftaran remaja: usianya diambil dari profil yang dibuat orang tua. */
+export function validateJoin(values: JoinValues): Errors<JoinValues> {
+  const { birthDate: _birthDate, phone: _phone, ...errors } = validateRegister({ ...values, birthDate: '01/01/1990', phone: '' });
+  return clean<JoinValues>({ ...errors, code: values.code.replace(/[^0-9a-z]/gi, '').length === 12 ? undefined : 'Kode terdiri dari 12 huruf dan angka.' });
 }

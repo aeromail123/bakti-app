@@ -18,11 +18,16 @@ const MESSAGES: Record<string, string> = {
 
 export type AuthFailure = Failure;
 
-export const isOffline = (error: unknown) => isAuthRetryableFetchError(error);
+/** Gangguan sementara (jaringan atau server); sesi tidak boleh dianggap berakhir. */
+export const isTemporary = (error: unknown) => isAuthRetryableFetchError(error);
 
 /** Mengubah error teknis menjadi pesan aman. Detail asli tidak ditampilkan dan tidak dicatat ke console. */
 export function toAuthFailure(error: unknown): AuthFailure {
-  if (isOffline(error)) return { code: 'offline', message: OFFLINE_MESSAGE };
+  if (isAuthRetryableFetchError(error)) {
+    // Status 0 berarti permintaan tidak sampai. Selain itu server menjawab, tetapi gagal memprosesnya.
+    if (error.status === 0) return { code: 'offline', message: OFFLINE_MESSAGE };
+    return { code: error.message.startsWith('Database error') ? 'rejected_by_database' : 'server_error', message: GENERIC };
+  }
   const code = (isAuthError(error) && error.code) || 'unknown';
   return { code, message: MESSAGES[code] ?? GENERIC };
 }
