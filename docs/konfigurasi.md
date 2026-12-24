@@ -29,6 +29,9 @@ Pastikan kode proyek di alamat browser sebelum mengubah pengaturan. Untuk proyek
      - `bakti://reset-password`
 2. **Authentication > Sign In / Providers > Email**: aktifkan *Confirm email*; panjang password minimum 8; wajib huruf dan angka. Validasi di aplikasi dapat dilewati, jadi aturan di server tetap diperlukan.
 3. **SMTP**: layanan email bawaan Supabase hanya untuk percobaan dan sangat terbatas. Pasang SMTP sendiri sebelum aplikasi dipakai umum.
+4. **Authentication > Emails > Templates**: isi templat berikut dengan berkas di `supabase/templates/`. Tautannya membawa token langsung ke aplikasi, sehingga bisa dibuka di perangkat mana pun. Pasang **setelah** versi aplikasi yang mendukungnya tayang.
+   - *Confirm sign up*: `confirmation.html`, subjek "Verifikasi email BAKTI-QU"
+   - *Reset password*: `recovery.html`, subjek "Buat password baru BAKTI-QU"
 
 ## Vercel
 

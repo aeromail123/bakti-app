@@ -16,7 +16,7 @@ import { validateReset } from '../validations/auth';
 /** Tujuan tautan "lupa password" dari email. */
 export function ResetPasswordScreen() {
   const router = useRouter();
-  const link = useEmailLink();
+  const link = useEmailLink('recovery');
   const confirmRef = useRef<TextInputInstance>(null);
   const { values, errors, failure, submitting, set, handleSubmit } = useForm(
     { password: '', confirmPassword: '' },
@@ -39,7 +39,7 @@ export function ResetPasswordScreen() {
     return (
       <AuthLayout
         title="Tautan Tidak Berlaku"
-        subtitle="Tautan sudah dipakai, kedaluwarsa, atau dibuka di browser yang berbeda dari saat memintanya.">
+        subtitle="Tautan sudah dipakai atau kedaluwarsa. Bila kamu meminta lebih dari sekali, hanya tautan di email terakhir yang berlaku.">
         <Button title="Minta tautan baru" onPress={() => router.replace('/forgot-password')} />
       </AuthLayout>
     );
