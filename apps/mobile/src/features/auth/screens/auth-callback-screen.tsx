@@ -10,7 +10,7 @@ import { useEmailLink } from '../hooks/use-email-link';
 /** Tujuan tautan verifikasi email. */
 export function AuthCallbackScreen() {
   const router = useRouter();
-  const status = useEmailLink();
+  const status = useEmailLink('email');
 
   if (status === 'valid') return <Redirect href="/" />;
   if (status === 'checking') {
@@ -20,7 +20,7 @@ export function AuthCallbackScreen() {
       </AuthLayout>
     );
   }
-  // Tautan yang dibuka di browser berbeda tetap memverifikasi email, tetapi tidak bisa langsung masuk.
+  // Tautan yang sudah pernah dibuka berarti emailnya sudah terverifikasi.
   return (
     <AuthLayout
       title="Silakan Masuk"

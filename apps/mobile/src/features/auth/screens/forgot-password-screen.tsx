@@ -31,7 +31,7 @@ export function ForgotPasswordScreen() {
       {sentTo ? (
         // Pesan sama untuk email terdaftar maupun tidak, agar akun orang lain tidak bisa ditebak.
         <Notice tone="success">
-          {`Jika ${sentTo} terdaftar, tautannya akan segera masuk. Buka dari perangkat dan browser yang sama dengan ini.`}
+          {`Jika ${sentTo} terdaftar, tautannya akan segera masuk. Bila belum terlihat, periksa folder Spam.`}
         </Notice>
       ) : (
         <>

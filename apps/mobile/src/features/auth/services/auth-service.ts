@@ -61,7 +61,13 @@ export const resendConfirmation = (email: string): Result =>
 export const requestPasswordReset = (email: string): Result =>
   run(() => supabase.auth.resetPasswordForEmail(normalizeEmail(email), { redirectTo: resetUrl() }));
 
-/** Menukar kode sekali pakai dari tautan email menjadi sesi. */
+export type EmailLinkType = 'email' | 'recovery';
+
+/** Memeriksa token sekali pakai dari tautan email. Bisa dibuka di perangkat mana pun. */
+export const verifyEmailLink = (tokenHash: string, type: EmailLinkType): Result =>
+  run(() => supabase.auth.verifyOtp({ token_hash: tokenHash, type }));
+
+/** Tautan bentuk lama (`?code=`), hanya berlaku di browser yang memintanya. */
 export const exchangeEmailLink = (code: string): Result => run(() => supabase.auth.exchangeCodeForSession(code));
 
 export async function updatePassword(password: string): Result {
