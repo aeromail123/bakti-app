@@ -8,6 +8,7 @@ import { Notice } from '@/components/ui/notice';
 import { Text } from '@/components/ui/text';
 import { TextField } from '@/components/ui/text-field';
 import { TextLink } from '@/components/ui/text-link';
+import { APP_NAME } from '@/constants/brand';
 import { canChooseRememberMe } from '@/lib/session-storage';
 
 import { AuthLayout } from '../components/auth-layout';
@@ -27,7 +28,7 @@ export function LoginScreen() {
   );
 
   return (
-    <AuthLayout title="Selamat Datang Kembali!" subtitle="Mari lanjutkan perjalanan kebaikan bersama BAKTI.">
+    <AuthLayout title="Selamat Datang Kembali!" subtitle={`Mari lanjutkan perjalanan kebaikan bersama ${APP_NAME}.`}>
       {failure && <Notice tone="error">{failure.message}</Notice>}
       {failure?.code === 'email_not_confirmed' && (
         <Button

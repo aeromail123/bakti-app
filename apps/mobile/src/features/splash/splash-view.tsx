@@ -7,7 +7,7 @@ import { Logo } from '@/components/brand/logo';
 import { Waves } from '@/components/brand/waves';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
-import { TAGLINE } from '@/constants/brand';
+import { APP_NAME, TAGLINE } from '@/constants/brand';
 import { colors, spacing } from '@/constants/theme';
 
 const SCENE_RATIO = 644 / 852;
@@ -55,7 +55,7 @@ export function SplashView({ failed, onRetry }: { failed: boolean; onRetry: () =
           ) : (
             <>
               <ActivityIndicator size="large" color={colors.primary} />
-              <Text style={styles.center}>Menyiapkan BAKTI untukmu…</Text>
+              <Text style={styles.center}>Menyiapkan {APP_NAME} untukmu…</Text>
             </>
           )}
         </View>

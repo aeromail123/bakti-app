@@ -8,6 +8,7 @@ import { Notice } from '@/components/ui/notice';
 import { Text } from '@/components/ui/text';
 import { TextField } from '@/components/ui/text-field';
 import { TextLink } from '@/components/ui/text-link';
+import { APP_NAME } from '@/constants/brand';
 
 import { AuthLayout } from '../components/auth-layout';
 import { useAuth } from '../hooks/use-auth';
@@ -46,7 +47,7 @@ export function RegisterScreen() {
     <AuthLayout
       header="family"
       showBack
-      title="Daftar Akun BAKTI"
+      title={`Daftar Akun ${APP_NAME}`}
       subtitle="Mari bergabung untuk mendampingi anak tumbuh dalam kebaikan.">
       {failure && <Notice tone="error">{failure.message}</Notice>}
       <TextField

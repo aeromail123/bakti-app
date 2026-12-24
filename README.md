@@ -1,4 +1,4 @@
-# BAKTI
+# BAKTI-QU
 
 *Bersama Tumbuh, Menjadi Pribadi yang Berakhlak Mulia.*
 

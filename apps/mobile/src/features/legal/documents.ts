@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/constants/brand';
 import { PRIVACY_VERSION, TERMS_VERSION } from '@/constants/legal';
 
 export type LegalDocument = { title: string; version: string; paragraphs: string[] };
@@ -10,9 +11,9 @@ export const TERMS: LegalDocument = {
   title: 'Syarat & Ketentuan',
   version: TERMS_VERSION,
   paragraphs: [
-    'BAKTI membantu keluarga Muslim mendampingi anak membangun adab dan kebiasaan berbakti kepada orang tua.',
-    'Akun didaftarkan dan dikelola oleh orang tua atau wali. Orang tua bertanggung jawab menjaga kerahasiaan password dan mendampingi anak saat menggunakan BAKTI.',
-    'BAKTI tidak boleh digunakan untuk mempermalukan, mengancam, atau memaksa anak.',
+    `${APP_NAME} membantu keluarga Muslim mendampingi anak membangun adab dan kebiasaan berbakti kepada orang tua.`,
+    `Akun didaftarkan dan dikelola oleh orang tua atau wali. Orang tua bertanggung jawab menjaga kerahasiaan password dan mendampingi anak saat menggunakan ${APP_NAME}.`,
+    `${APP_NAME} tidak boleh digunakan untuk mempermalukan, mengancam, atau memaksa anak.`,
   ],
 };
 
