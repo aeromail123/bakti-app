@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AsyncView } from '@/components/ui/async-view';
 import { Button } from '@/components/ui/button';
@@ -126,9 +126,11 @@ function SendForm({ familyId, people, onSent }: SendProps) {
       />
       <View style={styles.suggestions}>
         {SUGGESTIONS.map((text) => (
-          <Text key={text} role="button" tabIndex={0} variant="helper" style={styles.suggestion} onPress={() => set('message', text)}>
-            {text}
-          </Text>
+          <Pressable key={text} role="button" aria-label={`Pakai: ${text}`} onPress={() => set('message', text)}>
+            <Text variant="helper" style={styles.suggestion}>
+              {text}
+            </Text>
+          </Pressable>
         ))}
       </View>
       <Button title="Kirim" loading={submitting} onPress={handleSubmit} />
