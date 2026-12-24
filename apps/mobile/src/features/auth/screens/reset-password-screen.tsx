@@ -64,7 +64,7 @@ export function ResetPasswordScreen() {
       <TextField
         ref={confirmRef}
         password
-        label="Konfirmasi Password Baru"
+        label="Ulangi Password Baru"
         icon="lock"
         value={values.confirmPassword}
         onChangeText={(text) => set('confirmPassword', text)}

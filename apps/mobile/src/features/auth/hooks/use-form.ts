@@ -15,31 +15,34 @@ export function useForm<T extends object>(
   const [submitting, setSubmitting] = useState(false);
   const busy = useRef(false); // mencegah kirim ganda saat tombol ditekan cepat
 
-  const set = <K extends keyof T>(key: K, value: T[K]) => {
-    const next = { ...values, [key]: value };
-    setValues(next);
+  const latest = useRef(initial); // nilai terbaru, agar dua perubahan beruntun (mis. isi otomatis) tidak saling menimpa
+
+  const update = (change: (current: T) => Partial<T>) => {
+    latest.current = { ...latest.current, ...change(latest.current) };
+    setValues(latest.current);
     // Error yang sudah tampil diperbarui saat diketik; error baru menunggu sampai tombol ditekan.
-    if (Object.keys(errors).length) {
-      const latest = validate(next);
-      setErrors((shown) =>
-        Object.fromEntries(Object.keys(shown).flatMap((k) => (latest[k as K] ? [[k, latest[k as K]]] : []))) as Errors<T>,
-      );
-    }
+    const found = validate(latest.current);
+    setErrors((shown) =>
+      Object.fromEntries(Object.keys(shown).flatMap((k) => (found[k as keyof T] ? [[k, found[k as keyof T]]] : []))) as Errors<T>,
+    );
   };
+
+  const set = <K extends keyof T>(key: K, value: T[K]) => update(() => ({ [key]: value }) as unknown as Partial<T>);
 
   const handleSubmit = async () => {
     if (busy.current) return;
-    const found = validate(values);
+    const current = latest.current;
+    const found = validate(current);
     setErrors(found);
     setFailure(null);
     if (Object.keys(found).length) return;
     busy.current = true;
     setSubmitting(true);
-    const result = await submit(values);
+    const result = await submit(current);
     busy.current = false;
     setSubmitting(false);
     setFailure(result);
   };
 
-  return { values, errors, failure, submitting, set, handleSubmit };
+  return { values, errors, failure, submitting, set, update, handleSubmit };
 }

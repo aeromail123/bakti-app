@@ -10,13 +10,13 @@ import { Screen } from '@/components/ui/screen';
 import { Text } from '@/components/ui/text';
 import { colors, fonts, spacing } from '@/constants/theme';
 import { signOut } from '@/features/auth/services/auth-service';
+import { formatDateLong } from '@/lib/date';
 
-import { useProfile } from '../hooks/use-profile';
-import { ProfileGate } from '../profile-gate';
+import { useAccount } from '../hooks/use-account';
 
 export function ProfileScreen() {
   const router = useRouter();
-  const { email } = useProfile();
+  const { email, profile } = useAccount();
   const [confirming, setConfirming] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -32,25 +32,30 @@ export function ProfileScreen() {
   return (
     <Screen title="Profil" width="reading">
       {error && <Notice tone="error">{error}</Notice>}
-      <ProfileGate>
-        {(profile) => (
-          <Card style={styles.identity}>
-            <View aria-hidden style={styles.avatar}>
-              <Text style={styles.initial}>{profile.full_name.charAt(0).toUpperCase()}</Text>
-            </View>
-            <View style={styles.details}>
-              <Text variant="subheading">{profile.full_name}</Text>
-              <Text variant="helper">{email}</Text>
-              <Text variant="helper">{profile.phone}</Text>
-            </View>
-          </Card>
-        )}
-      </ProfileGate>
+      <Card style={styles.identity}>
+        <View aria-hidden style={styles.avatar}>
+          <Text style={styles.initial}>{profile.full_name.charAt(0).toUpperCase()}</Text>
+        </View>
+        <View style={styles.details}>
+          <Text variant="subheading">{profile.full_name}</Text>
+          <Text variant="helper">{email}</Text>
+          {profile.phone && <Text variant="helper">{profile.phone}</Text>}
+          {profile.birth_date && <Text variant="helper">Lahir {formatDateLong(profile.birth_date)}</Text>}
+        </View>
+      </Card>
       <Card>
         <ListRow link icon="edit-2" title="Ubah profil" description="Nama dan nomor handphone" onPress={() => router.push('/profile/edit')} />
+        <ListRow link icon="lock" title="Ganti password" onPress={() => router.push('/profile/password')} />
         <ListRow link icon="file-text" title="Syarat & Ketentuan" onPress={() => router.push('/legal/terms')} />
         <ListRow link icon="shield" title="Kebijakan Privasi" onPress={() => router.push('/legal/privacy')} />
         <ListRow icon="log-out" title="Keluar" onPress={() => setConfirming(true)} />
+        <ListRow
+          link
+          icon="trash-2"
+          title="Hapus akun"
+          description="Menghapus akun dan seluruh datamu"
+          onPress={() => router.push('/profile/delete')}
+        />
       </Card>
       <ConfirmDialog
         visible={confirming}

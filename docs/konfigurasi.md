@@ -11,7 +11,12 @@ Jangan pernah memasukkan `sb_secret_...` atau `service_role` ke aplikasi ini.
 
 ## Supabase Dashboard
 
-Proyek yang dipakai: **BAKTI** (`illspixreqbdvwxnnkpe`). Pastikan kode ini ada di alamat browser sebelum mengubah pengaturan.
+| Proyek | Kode | Dipakai oleh |
+|---|---|---|
+| **BAKTI** | `illspixreqbdvwxnnkpe` | Situs online (data asli) |
+| **BAKTI-QU dev** | `nifaprmdgjitdmpojrcx` | Pratinjau dan komputer pengembang (uji coba) |
+
+Pastikan kode proyek di alamat browser sebelum mengubah pengaturan. Untuk proyek dev, Redirect URLs cukup `https://*-aero-0c71.vercel.app/**` dan `http://localhost:8081/**`.
 
 1. **Authentication > URL Configuration**
    - Site URL: `https://bakti-app.vercel.app`
@@ -31,5 +36,5 @@ Proyek `bakti-app` sudah terhubung ke repository ini (Root Directory `apps/mobil
 
 ## Hal yang perlu diketahui
 
-- Akun baru wajib membawa nama, nomor handphone, dan versi dokumen legal yang aktif. Karena itu tombol **Add user** di Supabase Dashboard akan gagal; daftarkan akun lewat aplikasi.
+- Akun baru wajib membawa nama, tanggal lahir (18+), dan versi dokumen legal yang aktif. Karena itu tombol **Add user** di Supabase Dashboard akan gagal; daftarkan akun lewat aplikasi.
 - Bila isi dokumen legal berubah: tambahkan versi baru di `legal_documents` lewat migration, lalu naikkan versinya di `src/constants/legal.ts` pada rilis yang sama.

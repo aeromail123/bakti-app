@@ -21,7 +21,8 @@ export function TextField({ label, icon, error, hint, password = false, ref, onF
   const [visible, setVisible] = useState(false);
   const messageId = useId();
   const floating = focused || Boolean(value);
-  const message = error ?? (focused ? hint : undefined);
+  // Selalu tampil: bila muncul-hilang mengikuti fokus, tata letak bergeser saat tombol ditekan dan klik meleset.
+  const message = error ?? hint;
 
   return (
     <View>

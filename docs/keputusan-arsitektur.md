@@ -18,3 +18,18 @@
 
 ### Risiko yang diketahui
 `npm audit` melaporkan kerentanan pada `domutils`/`css-select`/`css-what` (dibawa `react-native-svg`, dipakai saat membaca SVG dari teks) dan `minimatch` (alat build Expo). Aplikasi hanya menggambar SVG yang ditulis di dalam kode, jadi tidak ada masukan pengguna yang melewati paket tersebut. Perbarui saat versi yang cocok dengan Expo SDK tersedia; jangan memakai `npm audit fix --force`.
+
+## Tahap 2: usia, role, dan akun (24 Desember 2026)
+
+13. **Empat hal dipisah:** kelompok usia (dihitung dari `birth_date`), Parent Mode (Tahap 6), system role (`user_roles`), dan hubungan keluarga (Tahap 6). Kolom lama `profiles.role` tidak dipakai lagi.
+14. **Pendaftaran mandiri hanya usia 18+**, ditegakkan trigger database. Pendaftaran yang ditolak tidak menyimpan data apa pun. Akun remaja dibuat dari profil anak dengan persetujuan orang tua.
+15. **Tanggal lahir hanya bisa diisi sekali.** Bila salah, koreksinya kelak lewat admin.
+16. **Izin lewat permission, bukan nama role.** Kebijakan RLS memakai `private.has_permission('...')`. Super Admin pun tidak bisa membaca profil atau jurnal pengguna.
+17. **Role hanya berubah lewat `set_user_role()`**; tidak ada yang bisa mengubah role sendiri. Setiap perubahan role dan permission tercatat di `audit_logs`.
+18. **Hapus akun butuh password yang baru dimasukkan** (diperiksa database lewat klaim `amr`, batas 10 menit). Audit log hanya menyimpan kode akun.
+19. **Data pribadi dibuang dari metadata auth** setelah pendaftaran karena metadata ikut tertulis di token sesi.
+20. **Fungsi inti ada di schema `private`**; schema `public` hanya berisi pembungkus.
+21. **Dua database:** "BAKTI" untuk production, "BAKTI-QU dev" untuk pratinjau dan pengembangan.
+
+### Migration
+Uji di komputer: `DATABASE_URL=postgres://... supabase/tests/run.sh` pada PostgreSQL kosong. Urutan rilis: pasang di dev, tinjau pratinjau, pasang di production, baru gabungkan ke `main`.

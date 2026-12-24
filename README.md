@@ -27,11 +27,12 @@ npm run web                  # buka http://localhost:8081
 ```
 apps/mobile/
   src/app/          Rute halaman (tipis; hanya memanggil layar dari features)
-  src/features/     Fitur: auth (screens, components, hooks, services, validations), splash, dashboard, profile, legal, coming-soon, design-system
+  src/features/     Fitur: auth (screens, components, hooks, services, validations), splash, dashboard, account, legal, coming-soon, design-system
   src/components/   Komponen bersama: ui (tombol, kolom, kartu, dialog), navigation (menu), brand (logo, hiasan)
   src/constants/    Warna, ukuran, versi dokumen legal
   src/lib/          Koneksi Supabase, penyimpanan sesi
 supabase/migrations/  Perubahan database, berurutan
+supabase/tests/       Uji hak akses database otomatis
 docs/               Panduan konfigurasi dan keputusan arsitektur
 ```
 
