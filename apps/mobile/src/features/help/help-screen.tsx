@@ -13,7 +13,7 @@ const SECTIONS = [
   {
     title: 'Jadwal shalat berbeda dengan masjid di daerahku',
     paragraphs: [
-      'Beda beberapa menit itu wajar. Periksa apakah lokasi dan metode perhitungannya sudah sesuai di Tools Ibadah, lalu utamakan jadwal masjid setempat.',
+      'Periksa dulu apakah kabupaten atau kota dan metode perhitungannya sudah sesuai di Tools Ibadah. Aplikasi lain bisa memakai metode berbeda, sehingga selisih beberapa menit itu wajar. Utamakan jadwal masjid setempat.',
     ],
   },
   {
@@ -22,7 +22,7 @@ const SECTIONS = [
   },
   {
     title: 'Izin lokasi terlanjur ditolak',
-    paragraphs: ['Buka pengaturan situs di browser, izinkan Lokasi, lalu muat ulang halaman. Kamu juga bisa memilih kota sendiri di Tools Ibadah, bagian Lokasi.'],
+    paragraphs: ['Buka pengaturan situs di browser, izinkan Lokasi, lalu muat ulang halaman. Kamu juga bisa memilih kabupaten atau kota sendiri di Tools Ibadah, bagian Lokasi.'],
   },
   {
     title: 'Bagaimana membuat akun untuk anak?',

@@ -1,44 +1,56 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
+import { REGENCIES } from '../location/regencies.ts';
 import { dateIn, DEFAULT_SETTINGS, formatCountdown, formatTime, nextPrayer, prayerTimesOn, zoneLabel } from './prayer-times.ts';
 
-const JAKARTA = { latitude: -6.18, longitude: 106.83, timeZone: 'Asia/Jakarta' };
-const SURABAYA = { latitude: -7.26, longitude: 112.75, timeZone: 'Asia/Jakarta' };
-const JAYAPURA = { latitude: -2.53, longitude: 140.72, timeZone: 'Asia/Jayapura' };
+const place = (code: string) => {
+  const regency = REGENCIES.find((item) => item.code === code);
+  assert.ok(regency, code);
+  return regency;
+};
+const JAKARTA = place('31.71');
 const minutes = (text: string) => Number(text.slice(0, 2)) * 60 + Number(text.slice(3));
 
-// Jadwal Bimas Islam Kemenag yang dimuat liputan6.com, detik.com, dan kompas.com: Subuh, Dzuhur, Ashar, Maghrib, Isya.
+// Jadwal SIHAT Kemenag: Subuh, Terbit, Dzuhur, Ashar, Maghrib, Isya. Dataran rendah, dataran tinggi, dan pegunungan Papua.
 const PUBLISHED = [
-  [JAKARTA, '2026-01-25', '04:33 12:08 15:30 18:20 19:33'],
-  [JAKARTA, '2026-05-15', '04:35 11:53 15:14 17:47 18:59'],
-  [JAKARTA, '2026-07-31', '04:45 12:03 15:24 17:58 19:09'],
-  [JAKARTA, '2026-09-30', '04:24 11:46 14:52 17:50 18:59'],
-  [JAKARTA, '2026-10-31', '04:09 11:40 14:54 17:49 19:00'],
-  [JAKARTA, '2026-12-01', '04:06 11:45 15:10 17:58 19:13'],
-  [JAKARTA, '2026-12-25', '04:15 11:56 15:22 18:10 19:26'],
-  [SURABAYA, '2026-12-01', '03:40 11:22 14:46 17:37 18:52'],
-  [SURABAYA, '2026-12-22', '03:48 11:31 14:57 17:47 19:03'],
-  [JAYAPURA, '2026-09-30', '04:09 11:31 14:30 17:34 18:42'],
-  [JAYAPURA, '2026-10-31', '03:58 11:24 14:42 17:30 18:40'],
+  ['31.71', '2026-03-10', '04:43 05:55 12:06 15:10 18:11 19:20'], // Jakarta Pusat
+  ['31.71', '2026-06-21', '04:40 05:58 11:58 15:19 17:51 19:05'],
+  ['31.71', '2026-12-25', '04:15 05:35 11:56 15:22 18:10 19:26'],
+  ['32.73', '2026-03-10', '04:39 05:47 12:03 15:08 18:12 19:17'], // Kota Bandung
+  ['32.73', '2026-06-21', '04:38 05:52 11:55 15:15 17:51 19:01'],
+  ['32.73', '2026-12-25', '04:10 05:26 11:53 15:19 18:13 19:24'],
+  ['32.71', '2026-12-25', '04:14 05:30 11:56 15:23 18:16 19:27'], // Kota Bogor
+  ['35.79', '2026-12-25', '03:49 05:05 11:33 15:00 17:55 19:07'], // Kota Batu
+  ['33.07', '2026-06-21', '04:30 05:44 11:46 15:06 17:41 18:51'], // Wonosobo
+  ['13.75', '2026-03-10', '05:11 06:18 12:32 15:38 18:39 19:43'], // Bukittinggi
+  ['73.71', '2026-06-21', '04:48 06:06 12:08 15:29 18:02 19:16'], // Makassar
+  ['73.71', '2026-12-25', '04:27 05:46 12:06 15:32 18:18 19:33'],
+  ['94.03', '2026-03-10', '04:42 05:53 12:08 15:08 18:16 19:25'], // Paniai
+  ['94.03', '2026-12-25', '04:17 05:36 11:58 15:24 18:13 19:28'],
 ] as const;
 
-test('metode Kemenag berselisih paling banyak 1 menit dari jadwal resmi', () => {
-  for (const [place, date, published] of PUBLISHED) {
-    const times = prayerTimesOn(date, place, DEFAULT_SETTINGS).filter((item) => item.key !== 'sunrise');
+test('metode Kemenag mengikuti jadwal resmi, selisih paling banyak 1 menit', () => {
+  let exact = 0;
+  for (const [code, date, published] of PUBLISHED) {
+    const { timeZone } = place(code);
+    const times = prayerTimesOn(date, place(code), DEFAULT_SETTINGS);
     published.split(' ').forEach((expected, index) => {
       const item = times[index];
       assert.ok(item?.time);
-      const difference = minutes(formatTime(item.time, place.timeZone)) - minutes(expected);
-      assert.ok(Math.abs(difference) <= 1, `${date} ${item.key}: selisih ${difference} menit`);
+      const difference = minutes(formatTime(item.time, timeZone)) - minutes(expected);
+      assert.ok(Math.abs(difference) <= 1, `${code} ${date} ${item.key}: selisih ${difference} menit`);
+      if (difference === 0) exact += 1;
     });
   }
+  assert.ok(exact >= PUBLISHED.length * 6 - 3, `hanya ${exact} yang tepat`);
 });
 
-test('waktu terbit sesuai jadwal resmi', () => {
-  const sunrise = (place: typeof JAKARTA, date: string) => formatTime(prayerTimesOn(date, place, DEFAULT_SETTINGS)[1]?.time ?? new Date(0), place.timeZone);
-  assert.ok(Math.abs(minutes(sunrise(SURABAYA, '2026-12-22')) - minutes('05:08')) <= 1);
-  assert.ok(Math.abs(minutes(sunrise(JAKARTA, '2026-09-30')) - minutes('05:35')) <= 1);
+test('titik acuan resmi hanya dipakai metode Kemenag', () => {
+  const far = { ...JAKARTA, latitude: 21.42, longitude: 39.83 };
+  assert.deepEqual(prayerTimesOn('2026-12-25', far, DEFAULT_SETTINGS), prayerTimesOn('2026-12-25', JAKARTA, DEFAULT_SETTINGS));
+  const mwl = { method: 'mwl', asr: 'shafi' } as const;
+  assert.notDeepEqual(prayerTimesOn('2026-12-25', far, mwl), prayerTimesOn('2026-12-25', JAKARTA, mwl));
 });
 
 test('shalat berikutnya, termasuk Subuh esok hari', () => {
@@ -55,8 +67,9 @@ test('Ashar Hanafi lebih akhir', () => {
 });
 
 test('dekat kutub tidak menghasilkan waktu rusak', () => {
-  for (const item of prayerTimesOn('2026-06-21', { latitude: 69.65, longitude: 18.96, timeZone: 'Europe/Oslo' }, { method: 'mwl', asr: 'shafi' }))
-    assert.ok(item.time === null || Number.isFinite(item.time.getTime()));
+  const tromso = { latitude: 69.65, longitude: 18.96, timeZone: 'Europe/Oslo' };
+  for (const method of ['mwl', 'kemenag'] as const)
+    for (const item of prayerTimesOn('2026-06-21', tromso, { method, asr: 'shafi' })) assert.ok(item.time === null || Number.isFinite(item.time.getTime()));
 });
 
 test('format', () => {

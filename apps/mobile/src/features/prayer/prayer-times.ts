@@ -5,18 +5,34 @@ export type PrayerSettings = { method: MethodKey; asr: 'shafi' | 'hanafi' };
 export const DEFAULT_SETTINGS: PrayerSettings = { method: 'kemenag', asr: 'shafi' };
 
 /**
- * Kriteria Kemenag RI: Subuh 20 derajat, Isya 18 derajat, ditambah ihtiyat (waktu hati-hati).
- * Besar ihtiyat dicocokkan dengan jadwal Bimas Islam 2026; lihat prayer-times.test.ts.
+ * Titik acuan jadwal Kemenag untuk satu kabupaten/kota. Tingkat ufuk: 1 = daerah biasa, 2 = dataran tinggi
+ * (matahari terbenam terlihat lebih lambat), 3 = pegunungan Papua (Subuh dan Isya juga disesuaikan).
  */
-function kemenag() {
-  const params = new CalculationParameters('Other', 20, 18);
-  params.adjustments = { fajr: 2, sunrise: -3, dhuhr: 3, asr: 2, maghrib: 3, isha: 2 };
+export type OfficialPoint = { latitude: number; longitude: number; horizon: 1 | 2 | 3 };
+
+/**
+ * Kriteria Kemenag RI: Subuh 20 derajat, Isya 18 derajat, Maghrib saat matahari 1 derajat di bawah ufuk
+ * (2 derajat di dataran tinggi), ditambah ihtiyat 2 menit, dan 3 menit untuk Dzuhur.
+ */
+function kemenag(horizon: OfficialPoint['horizon'] = 1) {
+  const mountain = horizon === 3 ? 1 : 0;
+  const params = new CalculationParameters('Other', 20 + mountain, 18 + mountain);
+  params.maghribAngle = Math.min(horizon, 2);
+  params.adjustments = { fajr: 2, sunrise: 0, dhuhr: 3, asr: 2, maghrib: 2, isha: 2 };
   params.rounding = Rounding.Up;
   return params;
 }
 
+/** Terbit memakai ufuk yang sama dengan Maghrib, lalu dimajukan 2 menit agar aman sebagai batas akhir Subuh. */
+function kemenagSunrise(coordinates: Coordinates, date: Date, horizon: OfficialPoint['horizon'] = 1) {
+  const params = new CalculationParameters('Other', Math.min(horizon, 2), 18);
+  params.adjustments.fajr = -3; // dibulatkan ke atas, sehingga sama dengan membulatkan ke bawah setelah dikurangi 2
+  params.rounding = Rounding.Up;
+  return new PrayerTimes(coordinates, date, params).fajr;
+}
+
 export const METHODS: Record<MethodKey, { label: string; params: () => CalculationParameters }> = {
-  kemenag: { label: 'Kemenag RI (Subuh 20°, Isya 18°)', params: kemenag },
+  kemenag: { label: 'Kemenag RI (Subuh 20°, Isya 18°)', params: () => kemenag() },
   singapore: { label: 'MUIS Singapura (20°, 18°)', params: CalculationMethod.Singapore },
   mwl: { label: 'Liga Muslim Dunia (18°, 17°)', params: CalculationMethod.MuslimWorldLeague },
   ummalqura: { label: 'Umm al-Qura, Makkah', params: CalculationMethod.UmmAlQura },
@@ -37,19 +53,24 @@ export const PRAYER_LABELS: Record<PrayerKey, string> = {
 };
 const KEYS = Object.keys(PRAYER_LABELS) as PrayerKey[];
 
-export type Place = { latitude: number; longitude: number; timeZone?: string };
+export type Place = { latitude: number; longitude: number; timeZone?: string; official?: OfficialPoint };
 /** `time` null bila matahari tidak mencapai sudut itu (dekat kutub). */
 export type PrayerTime = { key: PrayerKey; time: Date | null };
 
 /** Jadwal satu tanggal (TTTT-BB-HH) menurut kalender di lokasi tersebut. */
 export function prayerTimesOn(date: string, place: Place, settings: PrayerSettings): PrayerTime[] {
   const [year = 0, month = 1, day = 1] = date.split('-').map(Number);
-  const coordinates = new Coordinates(place.latitude, place.longitude);
-  const params = METHODS[settings.method].params();
+  const kemenagMethod = settings.method === 'kemenag';
+  // Kemenag menerbitkan satu jadwal per kabupaten/kota, dihitung dari satu titik acuan.
+  const point = kemenagMethod && place.official ? place.official : place;
+  const coordinates = new Coordinates(point.latitude, point.longitude);
+  const params = kemenagMethod ? kemenag(place.official?.horizon) : METHODS[settings.method].params();
   params.madhab = settings.asr === 'hanafi' ? Madhab.Hanafi : Madhab.Shafi;
   params.highLatitudeRule = HighLatitudeRule.recommended(coordinates);
   params.polarCircleResolution = PolarCircleResolution.AqrabBalad;
-  const times = new PrayerTimes(coordinates, new Date(year, month - 1, day), params);
+  const calendarDate = new Date(year, month - 1, day);
+  const times = new PrayerTimes(coordinates, calendarDate, params);
+  if (kemenagMethod) times.sunrise = kemenagSunrise(coordinates, calendarDate, place.official?.horizon);
   return KEYS.map((key) => ({ key, time: Number.isNaN(times[key].getTime()) ? null : times[key] }));
 }
 

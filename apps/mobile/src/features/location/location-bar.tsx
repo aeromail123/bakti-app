@@ -10,14 +10,16 @@ import type { SavedLocation } from './location-store';
 export const describeLocation = ({ source, accuracy }: SavedLocation) =>
   source === 'city' ? 'Dipilih manual' : accuracy === undefined ? 'Dari GPS' : `Dari GPS, ketelitian ±${accuracy >= 1000 ? `${Math.round(accuracy / 1000)} km` : `${Math.round(accuracy)} m`}`;
 
+export const placeName = ({ district, name }: SavedLocation) => (district ? `Kec. ${district}, ${name}` : name);
+
 /** Lokasi yang sedang dipakai; ditekan untuk menggantinya. */
 export function LocationBar({ location }: { location: SavedLocation }) {
   return (
     <Link href="/tools/location" asChild>
-      <Pressable aria-label={`Lokasi: ${location.name}. Ganti lokasi`} style={styles.bar}>
+      <Pressable aria-label={`Lokasi: ${placeName(location)}. Ganti lokasi`} style={styles.bar}>
         <Feather name="map-pin" size={20} color={colors.primary} />
         <View style={styles.text}>
-          <Text variant="label">{location.name}</Text>
+          <Text variant="label">{placeName(location)}</Text>
           <Text variant="caption">{describeLocation(location)}</Text>
         </View>
         <Feather name="chevron-down" size={20} color={colors.textSecondary} />

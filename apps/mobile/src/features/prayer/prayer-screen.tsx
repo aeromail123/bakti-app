@@ -43,6 +43,7 @@ function Schedule({ location }: { location: SavedLocation }) {
   const today = dateIn(now, timeZone);
   const date = addDays(today, offset);
   const next = nextPrayer(now, location, settings);
+  const official = settings.method === 'kemenag' && location.official;
 
   return (
     <>
@@ -74,7 +75,7 @@ function Schedule({ location }: { location: SavedLocation }) {
             </View>
           );
         })}
-        <Text variant="caption">Waktu {zoneLabel(timeZone)}. Terbit adalah batas akhir Subuh, bukan waktu shalat.</Text>
+        <Text variant="caption">{official ? `Mengikuti jadwal Kemenag untuk ${location.name}. ` : ''}Waktu {zoneLabel(timeZone)}. Terbit adalah batas akhir Subuh, bukan waktu shalat.</Text>
       </Card>
       <Card>
         <ListRow
@@ -85,7 +86,7 @@ function Schedule({ location }: { location: SavedLocation }) {
           onPress={() => router.navigate('/tools/prayer/settings')}
         />
       </Card>
-      <Text variant="helper">Jadwal dihitung di perangkatmu dan bisa berbeda beberapa menit dari jadwal setempat. Utamakan adzan dan jadwal masjid di daerahmu.</Text>
+      <Text variant="helper">Jadwal dihitung di perangkatmu dan bisa berbeda sekitar 1 menit dari jadwal resmi. Utamakan adzan dan jadwal masjid di daerahmu.</Text>
     </>
   );
 }

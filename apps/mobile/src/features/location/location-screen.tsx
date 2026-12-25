@@ -12,10 +12,11 @@ import { Text } from '@/components/ui/text';
 import { TextField } from '@/components/ui/text-field';
 import { spacing } from '@/constants/theme';
 
-import { searchCities, type City } from './cities';
-import { describeLocation } from './location-bar';
-import { detectLocation, PROBLEM_MESSAGES, saveCity, type LocationProblem } from './location-service';
+import { describeLocation, placeName } from './location-bar';
+import { detectLocation, PROBLEM_MESSAGES, ROUGH_ACCURACY_M, saveRegency } from './location-service';
 import { locationStore } from './location-store';
+import type { LocationProblem } from './position';
+import { searchRegencies, type Regency } from './regencies';
 
 export function LocationScreen() {
   const router = useRouter();
@@ -23,7 +24,8 @@ export function LocationScreen() {
   const [query, setQuery] = useState('');
   const [detecting, setDetecting] = useState(false);
   const [problem, setProblem] = useState<LocationProblem | null>(null);
-  const results = searchCities(query);
+  const results = searchRegencies(query);
+  const rough = current?.source === 'gps' && (current.accuracy ?? 0) > ROUGH_ACCURACY_M;
 
   const leave = () => (router.canGoBack() ? router.back() : router.replace('/tools'));
   const detect = async () => {
@@ -32,37 +34,27 @@ export function LocationScreen() {
     const result = await detectLocation({ ask: true });
     setDetecting(false);
     setProblem(result);
-    if (!result) leave();
   };
-  const choose = (city: City) => {
-    saveCity(city);
+  const choose = (regency: Regency) => {
+    saveRegency(regency);
     leave();
   };
 
   return (
     <Screen title="Lokasi" subtitle="Untuk menghitung waktu shalat dan arah kiblat." back="/tools" width="form">
-      <Card style={styles.card}>
-        <Text variant="subheading">Lokasi otomatis</Text>
-        <Text variant="helper">Browser atau perangkat akan meminta izinmu. Lokasi disimpan di perangkat ini saja, dibulatkan sekitar 1 km.</Text>
-        {problem && <Notice tone="error">{PROBLEM_MESSAGES[problem]}</Notice>}
-        <Button title="Gunakan lokasi saya" loading={detecting} onPress={() => void detect()} />
-      </Card>
-      <Card style={styles.card}>
-        <Text variant="subheading">Pilih kota di Indonesia</Text>
-        <TextField label="Cari nama kota" icon="search" value={query} onChangeText={setQuery} autoCorrect={false} />
-        {results.map((city) => (
-          <ListRow key={`${city.name}-${city.province}`} icon="map-pin" title={city.name} description={city.province} onPress={() => choose(city)} />
-        ))}
-        {query.trim() !== '' && results.length === 0 && (
-          <Text variant="helper">Kota tidak ditemukan. Coba nama kota terdekat, atau gunakan lokasi otomatis.</Text>
-        )}
-        <Text variant="caption">Untuk luar Indonesia, gunakan lokasi otomatis. Data kota: GeoNames (CC BY 4.0).</Text>
-      </Card>
       {current && (
         <Card style={styles.card}>
-          <Text variant="subheading">Tersimpan di perangkat ini</Text>
-          <Text>{current.name}</Text>
-          <Text variant="helper">{describeLocation(current)}</Text>
+          <Text variant="subheading">Lokasi yang dipakai</Text>
+          <Text variant="label">{[placeName(current), current.province].filter(Boolean).join(', ')}</Text>
+          <Text variant="helper">
+            {describeLocation(current)}. Koordinat {current.latitude.toLocaleString('id-ID')} dan {current.longitude.toLocaleString('id-ID')}.
+          </Text>
+          {rough && (
+            <Notice tone="info">
+              Perangkat hanya memberi perkiraan kasar. Nyalakan GPS dan izinkan lokasi yang tepat atau presisi, lalu coba lagi di dekat jendela atau di luar ruangan.
+            </Notice>
+          )}
+          <Button title="Pakai lokasi ini" onPress={leave} />
           <ConfirmButton
             title="Hapus lokasi"
             question="Hapus lokasi?"
@@ -76,6 +68,29 @@ export function LocationScreen() {
           />
         </Card>
       )}
+      <Card style={styles.card}>
+        <Text variant="subheading">Lokasi otomatis</Text>
+        <Text variant="helper">Browser atau perangkat akan meminta izinmu. Bisa perlu beberapa detik sampai GPS teliti. Lokasi disimpan di perangkat ini saja, dibulatkan sekitar 100 m.</Text>
+        {problem && <Notice tone="error">{PROBLEM_MESSAGES[problem]}</Notice>}
+        <Button title={current?.source === 'gps' ? 'Perbarui lokasi' : 'Gunakan lokasi saya'} loading={detecting} onPress={() => void detect()} />
+      </Card>
+      <Card style={styles.card}>
+        <Text variant="subheading">Pilih kabupaten atau kota</Text>
+        <TextField label="Cari kabupaten atau kota" icon="search" value={query} onChangeText={setQuery} autoCorrect={false} />
+        {results.map((regency) => (
+          <ListRow
+            key={regency.code}
+            icon="map-pin"
+            title={regency.name}
+            description={[regency.capital && `Ibu kota ${regency.capital}`, regency.province].filter(Boolean).join(', ')}
+            onPress={() => choose(regency)}
+          />
+        ))}
+        {query.trim() !== '' && results.length === 0 && (
+          <Text variant="helper">Tidak ditemukan. Coba nama kabupaten atau ibu kotanya, bukan nama kecamatan.</Text>
+        )}
+        <Text variant="caption">Untuk luar Indonesia, gunakan lokasi otomatis.</Text>
+      </Card>
     </Screen>
   );
 }
