@@ -55,10 +55,10 @@ begin
   delete from public.policy_consents where user_id = l;
   perform pg_temp.act_as(l);
   perform pg_temp.equals('akun lama diminta menyetujui ulang', public.my_account() -> 'pending_documents', '["terms", "privacy"]'::jsonb);
-  perform pg_temp.fails('akun lama wajib tanggal lahir', $q$select public.complete_onboarding(null, '{}', '0.3-draf', '0.4-draf')$q$, 'BIRTH_DATE_REQUIRED');
-  perform pg_temp.fails('akun lama di bawah umur ditolak', format('select public.complete_onboarding(%L, %L, %L, %L)', today - 5000, '{}', '0.3-draf', '0.4-draf'), 'UNDERAGE');
-  perform pg_temp.fails('persetujuan versi lama ditolak', $q$select public.complete_onboarding('1980-01-01', '{}', '0.1-draf', '0.4-draf')$q$, 'CONSENT_REQUIRED');
-  perform public.complete_onboarding('1980-01-01', '{}', '0.3-draf', '0.4-draf');
+  perform pg_temp.fails('akun lama wajib tanggal lahir', $q$select public.complete_onboarding(null, '{}', '0.3-draf', '0.5-draf')$q$, 'BIRTH_DATE_REQUIRED');
+  perform pg_temp.fails('akun lama di bawah umur ditolak', format('select public.complete_onboarding(%L, %L, %L, %L)', today - 5000, '{}', '0.3-draf', '0.5-draf'), 'UNDERAGE');
+  perform pg_temp.fails('persetujuan versi lama ditolak', $q$select public.complete_onboarding('1980-01-01', '{}', '0.1-draf', '0.5-draf')$q$, 'CONSENT_REQUIRED');
+  perform public.complete_onboarding('1980-01-01', '{}', '0.3-draf', '0.5-draf');
   perform pg_temp.equals('akun lama selesai', public.my_account(), '{"age_group": "adult", "onboarded": true, "is_parent": false, "access_paused": false, "suspended": false, "permissions": [], "pending_documents": []}'::jsonb);
 
   -- Role, permission, audit

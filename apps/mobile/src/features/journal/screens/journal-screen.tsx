@@ -31,7 +31,7 @@ export function JournalScreen() {
   const state = useAsync(useCallback(() => fetchEntries(kind, limit), [kind, limit]));
 
   return (
-    <Screen title="Jurnal Refleksi" subtitle="Tulisanmu privat. Orang tua dan admin tidak bisa membukanya di aplikasi." back="/activities" width="reading">
+    <Screen title="Jurnal Refleksi" subtitle="Tulisanmu privat. Orang tua dan admin tidak bisa membukanya di aplikasi." back="/growth" width="reading">
       <ChipTabs
         label="Jenis jurnal"
         options={KINDS}

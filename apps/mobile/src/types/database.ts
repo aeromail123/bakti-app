@@ -180,6 +180,7 @@ export type Reflection = ReflectionAnswers & { id: string; user_id: string; kind
 export type GoalPeriod = 'daily' | 'weekly' | 'monthly';
 export type Goal = { id: string; user_id: string; title: string; period: GoalPeriod; target: number; archived_at: string | null; created_at: string };
 type GoalProgress = { goal_id: string; user_id: string; period_start: string; amount: number };
+export type TasbihSession = { id: string; user_id: string; dhikr: string; count: number; target: number | null; performed_on: string; created_at: string };
 export type RoleKey = 'content_editor' | 'content_reviewer' | 'admin' | 'super_admin';
 export type RoleHolder = { id: string; full_name: string; roles: RoleKey[] };
 export type ContentAction = 'submit' | 'approve' | 'reject' | 'publish' | 'archive' | 'revise';
@@ -211,6 +212,7 @@ export type Database = {
       learning_contents: Table<LearningContent, ContentFields, Partial<ContentFields>>;
       content_reviews: Table<ContentReview, never, never>;
       learning_progress: Table<LearningProgress, Partial<Omit<LearningProgress, 'user_id'>> & { content_id: string }, Partial<LearningProgress>>;
+      tasbih_sessions: Table<TasbihSession, Omit<TasbihSession, 'user_id' | 'created_at'>, never>;
       habits: Table<Habit, HabitFields, Partial<HabitFields & { archived_at: string }>>;
       habit_records: Table<HabitRecord, { habit_id: string; done_on: string }, never>;
       reflections: Table<Reflection, ReflectionAnswers & { kind: ReflectionKind; entry_date: string }, ReflectionAnswers>;

@@ -9,6 +9,7 @@ import { ListRow } from '@/components/ui/list-row';
 import { ProgressRing } from '@/components/ui/progress';
 import { Screen } from '@/components/ui/screen';
 import { Text } from '@/components/ui/text';
+import { Tile, TileGrid } from '@/components/ui/tile';
 import { colors, radius, spacing } from '@/constants/theme';
 import { useAccount } from '@/features/account/hooks/use-account';
 import { fetchGoals } from '@/features/goals/goal-service';
@@ -17,6 +18,7 @@ import { ContentList } from '@/features/learning/content-list';
 import { fetchContents } from '@/features/learning/learning-service';
 import { fetchMissions } from '@/features/missions/mission-service';
 import { NotificationBell } from '@/features/notifications/notification-bell';
+import { NextPrayerCard } from '@/features/prayer/next-prayer-card';
 import { addDays, todayIso } from '@/lib/date';
 import { useAsync } from '@/lib/use-async';
 import { useBreakpoint } from '@/lib/use-breakpoint';
@@ -36,7 +38,7 @@ const fetchRecommended = () => fetchContents({ limit: 3 });
 /** Beranda: ringkasan dari data pengguna sendiri. */
 export function DashboardScreen() {
   const { profile } = useAccount();
-  const mobile = useBreakpoint() === 'mobile';
+  const wide = useBreakpoint() === 'desktop';
   const today = todayIso();
   const progress = useAsync(useCallback(() => fetchToday(today), [today]));
   const recommended = useAsync(fetchRecommended);
@@ -54,13 +56,19 @@ export function DashboardScreen() {
         </Text>
         <Text style={styles.heroText}>Mari terus bertumbuh dalam kebaikan, selangkah demi selangkah.</Text>
       </View>
-      <View style={mobile ? styles.stack : styles.columns}>
-        <View style={!mobile && styles.column}>
+      <NextPrayerCard />
+      <TileGrid>
+        <Tile compact href="/tools/prayer" icon="clock" title="Shalat" />
+        <Tile compact href="/tools/qibla" icon="compass" title="Kiblat" />
+        <Tile compact href="/tools/tasbih" icon="plus-circle" title="Tasbih" />
+      </TileGrid>
+      <View style={wide ? styles.columns : styles.stack}>
+        <View style={wide && styles.column}>
           <Card>
             <AsyncView state={progress}>{(data) => <TodaySummary {...data} />}</AsyncView>
           </Card>
         </View>
-        <View style={!mobile && styles.column}>
+        <View style={wide && styles.column}>
           <Card>
             <Text variant="subheading">Materi terbaru</Text>
             <AsyncView state={recommended}>
@@ -115,9 +123,9 @@ function TodaySummary({ habits, goals, missions }: Record<'habits' | 'goals' | '
         icon="target"
         title="Target pribadi"
         description={goals.total ? `${goals.done} dari ${goals.total} tercapai` : 'Tentukan targetmu sendiri'}
-        onPress={() => router.navigate('/growth')}
+        onPress={() => router.navigate('/growth/goals')}
       />
-      {summary.is_parent && <ListRow link icon="heart" title="Keluarga" description="Anak, kegiatan, dan apresiasi" onPress={() => router.navigate('/family')} />}
+      {(summary.is_parent || summary.age_group === 'teen') && <ListRow link icon="heart" title="Keluarga" description="Kegiatan dan apresiasi bersama" onPress={() => router.navigate('/family')} />}
       <ListRow
         link
         icon="edit-3"

@@ -6,7 +6,6 @@ import { AsyncView } from '@/components/ui/async-view';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { ChipTabs } from '@/components/ui/chip-tabs';
-import { ListRow } from '@/components/ui/list-row';
 import { Notice } from '@/components/ui/notice';
 import { ProgressBar } from '@/components/ui/progress';
 import { Screen } from '@/components/ui/screen';
@@ -22,7 +21,7 @@ import type { GoalPeriod } from '@/types/database';
 
 import { fetchGoals, PERIODS, setGoalAmount, type GoalWithProgress } from '../goal-service';
 
-export function GrowthScreen() {
+export function GoalsScreen() {
   const router = useRouter();
   const today = todayIso();
   const [period, setPeriod] = useState<GoalPeriod>('daily');
@@ -39,9 +38,8 @@ export function GrowthScreen() {
   };
 
   return (
-    <Screen title="Pengembangan Diri" subtitle="Kamu yang menentukan targetnya. Belum tercapai pun tidak apa-apa." width="reading">
+    <Screen title="Target Pribadi" subtitle="Kamu yang menentukan targetnya. Belum tercapai pun tidak apa-apa." back="/growth" width="reading">
       <Card style={styles.card}>
-        <Text variant="subheading">Target pribadi</Text>
         <ChipTabs label="Periode target" options={PERIODS} value={period} onChange={setPeriod} />
         {failure && <Notice tone="error">{failure.message}</Notice>}
         <AsyncView state={state}>
@@ -77,27 +75,6 @@ export function GrowthScreen() {
           }}
         </AsyncView>
         <Button title="Tambah target" onPress={() => router.navigate('/growth/goal/new')} />
-      </Card>
-      <Card>
-        <ListRow link icon="award" title="Pencapaian" onPress={() => router.navigate('/growth/achievements')} />
-        <ListRow link icon="activity" title="Statistik" onPress={() => router.navigate('/growth/statistics')} />
-        <ListRow link icon="map" title="Perjalanan diri" description="Momen yang ingin kamu ingat" onPress={() => router.navigate('/growth/journey')} />
-      </Card>
-      <Card>
-        <ListRow
-          link
-          icon="calendar"
-          title="Evaluasi pekan ini"
-          description="Tinjau perjalananmu selama sepekan"
-          onPress={() => router.navigate('/activities/journal/write?kind=weekly')}
-        />
-        <ListRow
-          link
-          icon="bar-chart-2"
-          title="Evaluasi bulan ini"
-          description="Lihat perubahan dan rencanakan bulan depan"
-          onPress={() => router.navigate('/activities/journal/write?kind=monthly')}
-        />
       </Card>
     </Screen>
   );

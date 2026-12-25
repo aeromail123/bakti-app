@@ -6,14 +6,14 @@ import { colors, radius, spacing } from '@/constants/theme';
 
 import { Text } from './text';
 
-type Props = PropsWithChildren<{ tone: 'error' | 'success' }>;
+type Props = PropsWithChildren<{ tone: 'error' | 'success' | 'info' }>;
 
 export function Notice({ tone, children }: Props) {
   const isError = tone === 'error';
-  const color = isError ? colors.error : colors.primaryDark;
+  const color = isError ? colors.error : tone === 'info' ? colors.goldText : colors.primaryDark;
   return (
-    <View role={isError ? 'alert' : 'status'} style={[styles.box, isError && styles.error]}>
-      <Feather name={isError ? 'alert-circle' : 'check-circle'} size={20} color={color} />
+    <View role={isError ? 'alert' : 'status'} style={[styles.box, isError && styles.error, tone === 'info' && styles.info]}>
+      <Feather name={isError ? 'alert-circle' : tone === 'info' ? 'info' : 'check-circle'} size={20} color={color} />
       <Text variant="label" style={[styles.text, { color }]}>
         {children}
       </Text>
@@ -30,5 +30,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.greenLight,
   },
   error: { backgroundColor: colors.errorBg },
+  info: { backgroundColor: colors.goldLight },
   text: { flex: 1 },
 });

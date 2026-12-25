@@ -66,3 +66,16 @@
 
 ### Migration
 Uji di komputer: `DATABASE_URL=postgres://... supabase/tests/run.sh` pada PostgreSQL kosong. Urutan rilis: pasang di dev, tinjau pratinjau, pasang di production, baru gabungkan ke `main`.
+
+## v2.0 Tahap A dan B: menu baru dan Tools Ibadah (25 Desember 2026)
+
+43. **Lima menu utama**: Beranda, Belajar, Growth, Tools, Profil. Keluarga ada di menu samping (tablet, laptop) serta di Beranda dan Profil. Alamat lama tetap berfungsi; daftar target pindah ke `/growth/goals`.
+44. **Lokasi tidak pernah dikirim ke server kita.** Disimpan di perangkat lewat `lib/device-store.ts`, dibulatkan dua angka desimal (sekitar 1 km). Nama kota dicari dari daftar di dalam aplikasi, tanpa layanan peta.
+45. **Waktu shalat dihitung di perangkat** dengan `adhan`. Metode bawaan memakai sudut Kemenag (20 dan 18 derajat) ditambah ihtiyat 2 menit, serta 3 menit untuk Dzuhur dan Maghrib. Angka ini dicocokkan dengan 11 jadwal Bimas Islam yang dimuat media (Jakarta, Surabaya, Jayapura): selisih paling banyak 1 menit, dijaga oleh `prayer-times.test.ts`.
+46. **Kiblat** memakai arah lingkaran besar dari utara sejati. Bacaan kompas dikoreksi dengan deklinasi magnetik (`geomagnetism`, World Magnetic Model). Model berlaku sampai akhir 2029; perbarui paketnya setelah itu.
+47. **Kompas jujur**: orientasi relatif diabaikan, akurasi hanya disebut bila perangkat melaporkannya, dan jarum tidak dianimasikan tanpa sensor.
+48. **Peta kiblat digambar sendiri** dengan proyeksi yang menjaga arah dari posisi pengguna (`map-projection.ts`), sehingga lokasi tidak dikirim ke penyedia peta.
+49. **Tasbih**: hitungan berjalan disimpan di perangkat per akun; riwayat disimpan di `tasbih_sessions` (hanya pemilik). Tulisan Arab dan arti bacaan menunggu modul Doa & Dzikir yang ditinjau.
+50. **Pengingat shalat belum dibuat.** Browser tidak bisa menjaminnya saat aplikasi tertutup; dikerjakan bersama aplikasi Android/iOS.
+
+Sumber data: kota dari GeoNames (CC BY 4.0), garis daratan dari Natural Earth (domain publik).
