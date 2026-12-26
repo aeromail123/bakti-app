@@ -25,7 +25,7 @@ type Values = { title: string; period: GoalPeriod; target: string };
 
 export function NewGoalScreen() {
   return (
-    <Screen title="Target Baru" back="/growth" width="form">
+    <Screen title="Target Baru" back="/growth/goals" width="form">
       <GoalForm id={null} initial={{ title: '', period: 'weekly', target: '1' }} />
     </Screen>
   );
@@ -38,7 +38,7 @@ export function EditGoalScreen() {
     useCallback(async () => unwrap(await supabase.from('goals').select('title, period, target').eq('id', id).maybeSingle()), [id]),
   );
   return (
-    <Screen title="Ubah Target" back="/growth" width="form">
+    <Screen title="Ubah Target" back="/growth/goals" width="form">
       <AsyncView state={state}>
         {(goal) => (
           <>
@@ -51,7 +51,7 @@ export function EditGoalScreen() {
               confirmLabel="Ya, hapus"
               onConfirm={async () => {
                 const result = await deleteGoal(id);
-                if (!result) router.replace('/growth');
+                if (!result) router.replace('/growth/goals');
                 return result;
               }}
             />
@@ -75,7 +75,7 @@ function GoalForm({ id, initial }: { id: string | null; initial: Values }) {
   const { values, errors, failure, submitting, set, handleSubmit } = useForm<Values>(initial, validate, async (v) => {
     const fields = { title: v.title.trim(), target: Number(v.target) };
     const result = id ? await updateGoal(id, fields) : await createGoal({ ...fields, period: v.period });
-    if (!result) router.replace('/growth');
+    if (!result) router.replace('/growth/goals');
     return result;
   });
   return (

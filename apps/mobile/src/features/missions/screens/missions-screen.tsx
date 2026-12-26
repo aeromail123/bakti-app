@@ -18,7 +18,7 @@ const TABS = [...MISSION_PERIODS, { value: 'history', label: 'Riwayat' }] as con
 export function MissionsScreen() {
   const [tab, setTab] = useState<(typeof TABS)[number]['value']>('daily');
   return (
-    <Screen title="Misi Kebaikan" subtitle="Pilih yang sesuai keadaanmu. Tidak perlu foto atau bukti." back="/activities" width="reading">
+    <Screen title="Misi Kebaikan" subtitle="Pilih yang sesuai keadaanmu. Tidak perlu foto atau bukti." back="/growth" width="reading">
       <ChipTabs label="Jenis misi" options={TABS} value={tab} onChange={setTab} />
       <Card>{tab === 'history' ? <History /> : <MissionList key={tab} period={tab} />}</Card>
     </Screen>

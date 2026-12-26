@@ -6,7 +6,6 @@ import { AsyncView } from '@/components/ui/async-view';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
-import { ListRow } from '@/components/ui/list-row';
 import { Notice } from '@/components/ui/notice';
 import { ProgressBar } from '@/components/ui/progress';
 import { Screen } from '@/components/ui/screen';
@@ -26,19 +25,8 @@ export function ActivitiesScreen() {
   const { state, isDone, toggle, failure } = useHabits(weekStart, addDays(weekStart, 7));
 
   return (
-    <Screen title="Aktivitas" subtitle="Langkah kecil yang dijaga lebih berarti daripada sempurna." width="reading">
-      <Card>
-        <ListRow link icon="flag" title="Misi kebaikan" description="Tantangan harian dan mingguan" onPress={() => router.navigate('/activities/missions')} />
-        <ListRow
-          link
-          icon="edit-3"
-          title="Jurnal refleksi"
-          description="Tidak bisa dibuka pengguna lain"
-          onPress={() => router.navigate('/activities/journal')}
-        />
-      </Card>
+    <Screen title="Kebiasaan" subtitle="Langkah kecil yang dijaga lebih berarti daripada sempurna." back="/growth" width="reading">
       <Card style={styles.card}>
-        <Text variant="subheading">Kebiasaan</Text>
         <WeekStrip start={weekStart} today={today} value={date} onChange={setDate} />
         {failure && <Notice tone="error">{failure.message}</Notice>}
         <AsyncView state={state}>

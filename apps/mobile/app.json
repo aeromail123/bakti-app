@@ -19,6 +19,10 @@
       "expo-router",
       "expo-secure-store",
       [
+        "expo-location",
+        { "locationWhenInUsePermission": "BAKTI-QU memakai lokasimu untuk menghitung waktu shalat dan arah kiblat di perangkat ini." }
+      ],
+      [
         "expo-splash-screen",
         { "backgroundColor": "#FFFDF5", "image": "./assets/images/splash-icon.png", "imageWidth": 160 }
       ]

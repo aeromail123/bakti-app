@@ -1,1 +1,1 @@
-export { GrowthScreen as default } from '@/features/goals/screens/growth-screen';
+export { GrowthScreen as default } from '@/features/growth/growth-screen';

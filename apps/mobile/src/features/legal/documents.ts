@@ -27,6 +27,8 @@ export const PRIVACY: LegalDocument = {
     'Kami menyimpan nama lengkap, email, tanggal lahir, dan minat yang kamu pilih, serta versi dan waktu persetujuan dokumen ini. Nomor handphone hanya disimpan bila kamu mengisinya.',
     'Tanggal lahir dipakai untuk memastikan batas usia dan menyesuaikan isi. Data lain dipakai untuk membuat akun, memverifikasi email, dan memulihkan akses.',
     'Kebiasaan, jurnal, target, dan riwayat belajar yang kamu isi disimpan untuk ditampilkan kembali kepadamu. Lewat aplikasi, tidak ada pengguna, orang tua, atau admin lain yang bisa membukanya. Data ini tersimpan di database kami, sehingga secara teknis tetap dapat dijangkau pengelola server; akses itu dibatasi dan tidak dipakai untuk membaca isi jurnal.',
+    'Lokasi hanya dipakai bila kamu mengizinkannya atau memilih kota, untuk menghitung waktu shalat dan arah kiblat. Perhitungannya dilakukan di perangkatmu. Lokasi disimpan di perangkat itu dengan ketelitian sekitar 100 m, tidak dikirim ke server kami, dan dapat kamu hapus lewat menu Tools Ibadah.',
+    'Riwayat tasbih yang kamu simpan hanya bisa dibuka olehmu lewat aplikasi, sama seperti jurnal.',
     'Password dikelola layanan autentikasi Supabase dalam bentuk teracak (hash), sehingga tidak dapat kami baca.',
     'Data anak yang kami simpan hanya nama, tanggal lahir, dan catatan misi, ditambahkan oleh orang tua. Setiap persetujuan dan pencabutannya kami catat beserta waktunya.',
     'Orang tua dari remaja yang memiliki akun hanya melihat jumlah materi, kuis, misi, kebiasaan, dan badge, itu pun bila remajanya membagikannya. Isi jurnal, target, momen, dan nama kebiasaan tidak pernah ditampilkan.',
