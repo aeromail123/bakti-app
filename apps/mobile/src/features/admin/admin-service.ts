@@ -120,6 +120,7 @@ export const AUDIT_ACTIONS: Record<string, string> = {
   'announcement.created': 'Pengumuman dibuat',
   'announcement.deleted': 'Pengumuman dihapus',
   'feature.changed': 'Fitur diubah',
+  'hijri.changed': 'Kalender Hijriah diubah',
   'family.created': 'Keluarga dibuat',
   'family.invited': 'Undangan keluarga dibuat',
   'family.joined': 'Orang tua bergabung',

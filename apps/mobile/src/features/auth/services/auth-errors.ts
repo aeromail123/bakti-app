@@ -13,6 +13,8 @@ const MESSAGES: Record<string, string> = {
   weak_password: 'Password terlalu mudah ditebak. Gunakan kombinasi lain.',
   same_password: 'Password baru harus berbeda dari password lama.',
   email_address_invalid: 'Alamat email ini tidak dapat digunakan.',
+  // Hanya dikirim Supabase bila verifikasi email dimatikan (dev). Di production keberadaan email tetap dirahasiakan.
+  user_already_exists: 'Email ini sudah terdaftar. Masuk dengan akun itu, atau pakai "Lupa password?" di halaman masuk.',
   signup_disabled: 'Pendaftaran sedang ditutup sementara.',
 };
 

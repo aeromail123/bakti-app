@@ -124,7 +124,7 @@ export type Family = {
 export type ChildSummary = Partial<Record<Metric | 'badges', number>>;
 export type EventFields = { title: string; note: string; kind: 'activity' | 'challenge' | 'event'; event_date: string };
 export type FamilyEvent = EventFields & { id: string; family_id: string; created_by: string | null; created_at: string };
-export type Appreciation = { id: string; family_id: string; from_user: string; to_user: string | null; to_child: string | null; message: string; created_at: string };
+export type Appreciation = { id: string; family_id: string; from_user: string; to_user: string | null; to_child: string | null; message: string; /** Pengirim memilih menampilkannya kepada seluruh keluarga. */ on_wall: boolean; created_at: string };
 export type ConsentRecord = {
   id: number;
   child_id: string | null;
@@ -171,8 +171,16 @@ export type LearningProgress = {
   completed_at: string | null;
   last_opened_at: string;
 };
-export type HabitFields = { name: string; kind: 'worship' | 'good'; target_per_week: number };
+export type HabitCategory = 'prayer' | 'quran' | 'dhikr' | 'fasting' | 'charity' | 'worship' | 'parents' | 'manners' | 'learning' | 'health' | 'other';
+export type HabitFields = { name: string; kind: 'worship' | 'good'; category: HabitCategory; target_per_week: number };
 export type Habit = HabitFields & { id: string; user_id: string; archived_at: string | null; created_at: string };
+export type PlannerSlot = 'fajr' | 'dhuhr' | 'asr' | 'maghrib' | 'isha' | 'anytime';
+export type PlannerFields = { title: string; plan_date: string; slot: PlannerSlot };
+export type PlannerItem = PlannerFields & { id: string; user_id: string; done: boolean; created_at: string };
+type Journey = { id: string; title: string; description: string; age_groups: ('teen' | 'adult')[]; status: 'draft' | 'published' | 'archived'; created_at: string };
+type JourneyStep = { id: string; journey_id: string; position: number; title: string; description: string };
+/** Awal bulan Hijriah menurut kalender Kemenag RI. */
+export type HijriMonth = { hijri_year: number; hijri_month: number; starts_on: string };
 type HabitRecord = { habit_id: string; user_id: string; done_on: string };
 export type ReflectionKind = 'daily' | 'weekly' | 'monthly' | 'gratitude';
 export type ReflectionAnswers = { good_deed: string; improve: string; grateful: string; plan: string };
@@ -203,7 +211,7 @@ export type Database = {
       child_activity_records: Table<{ child_id: string; activity_id: string; period_start: string }, { child_id: string; activity_id: string; period_start: string }, never>;
       family_events: Table<FamilyEvent, EventFields & { family_id: string }, EventFields>;
       family_event_participants: Table<{ event_id: string; user_id: string }, { event_id: string }, never>;
-      appreciations: Table<Appreciation, { family_id: string; to_user: string | null; to_child: string | null; message: string }, never>;
+      appreciations: Table<Appreciation, { family_id: string; to_user: string | null; to_child: string | null; message: string; on_wall: boolean }, { on_wall: boolean }>;
       notification_settings: Table<NotificationPreferences & { user_id: string }, NotificationPreferences & { user_id: string }, Partial<NotificationPreferences>>;
       announcements: Table<Announcement, AnnouncementFields, never>;
       role_permissions: Table<{ role_key: RoleKey; permission_key: string }, never, never>;
@@ -214,6 +222,11 @@ export type Database = {
       learning_progress: Table<LearningProgress, Partial<Omit<LearningProgress, 'user_id'>> & { content_id: string }, Partial<LearningProgress>>;
       tasbih_sessions: Table<TasbihSession, Omit<TasbihSession, 'user_id' | 'created_at'>, never>;
       habits: Table<Habit, HabitFields, Partial<HabitFields & { archived_at: string }>>;
+      planner_items: Table<PlannerItem, PlannerFields, Partial<PlannerFields & { done: boolean }>>;
+      journeys: Table<Journey, never, never>;
+      journey_steps: Table<JourneyStep, never, never>;
+      journey_completions: Table<{ user_id: string; step_id: string; created_at: string }, { step_id: string }, never>;
+      hijri_months: Table<HijriMonth & { updated_at: string }, HijriMonth, { starts_on: string }>;
       habit_records: Table<HabitRecord, { habit_id: string; done_on: string }, never>;
       reflections: Table<Reflection, ReflectionAnswers & { kind: ReflectionKind; entry_date: string }, ReflectionAnswers>;
       goals: Table<Goal, { title: string; period: GoalPeriod; target: number }, { title?: string; target?: number; archived_at?: string }>;

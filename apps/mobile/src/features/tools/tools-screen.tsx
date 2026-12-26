@@ -17,6 +17,7 @@ export function ToolsScreen() {
         <Tile href="/tools/prayer" icon="clock" title="Waktu Shalat" description="Jadwal dan hitung mundur" />
         <Tile href="/tools/qibla" icon="compass" title="Arah Kiblat" description="Kompas dan peta" />
         <Tile href="/tools/tasbih" icon="plus-circle" title="Tasbih Digital" description="Hitung dzikirmu" />
+        <Tile href="/tools/hijri" icon="calendar" title="Kalender Hijriah" description="Tanggal dan hari besar" />
       </TileGrid>
       <Card>
         <ListRow

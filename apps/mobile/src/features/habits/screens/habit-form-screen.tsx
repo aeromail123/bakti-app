@@ -18,17 +18,13 @@ import { supabase } from '@/lib/supabase';
 import { useAsync } from '@/lib/use-async';
 import type { HabitFields } from '@/types/database';
 
+import { categoryKind, HABIT_CATEGORIES } from '../habit-categories';
 import { saveHabit } from '../habit-service';
-
-const KINDS = [
-  { value: 'good', label: 'Kebaikan' },
-  { value: 'worship', label: 'Ibadah' },
-] as const;
 
 export function NewHabitScreen() {
   return (
     <Screen title="Kebiasaan Baru" back="/activities" width="form">
-      <HabitForm id={null} initial={{ name: '', kind: 'good', target_per_week: 7 }} />
+      <HabitForm id={null} initial={{ name: '', kind: 'good', category: 'other', target_per_week: 7 }} />
     </Screen>
   );
 }
@@ -36,7 +32,7 @@ export function NewHabitScreen() {
 export function EditHabitScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const state = useAsync(
-    useCallback(async () => unwrap(await supabase.from('habits').select('name, kind, target_per_week').eq('id', id).maybeSingle()), [id]),
+    useCallback(async () => unwrap(await supabase.from('habits').select('name, kind, category, target_per_week').eq('id', id).maybeSingle()), [id]),
   );
   return (
     <Screen title="Ubah Kebiasaan" back={`/activities/habit/${id}`} width="form">
@@ -51,7 +47,7 @@ function HabitForm({ id, initial }: { id: string | null; initial: HabitFields })
     initial,
     ({ name }) => (name.trim().length < 2 ? { name: 'Tulis nama kebiasaan, minimal 2 huruf.' } : {}),
     async (v) => {
-      const result = await saveHabit(id, { ...v, name: v.name.trim() });
+      const result = await saveHabit(id, { ...v, name: v.name.trim(), kind: categoryKind(v.category) });
       if (!result) router.replace(id ? `/activities/habit/${id}` : '/activities');
       return result;
     },
@@ -70,8 +66,8 @@ function HabitForm({ id, initial }: { id: string | null; initial: HabitFields })
         returnKeyType="done"
       />
       <View style={styles.group}>
-        <Text variant="label">Jenis</Text>
-        <ChipTabs label="Jenis kebiasaan" options={KINDS} value={values.kind} onChange={(kind) => set('kind', kind)} />
+        <Text variant="label">Kategori</Text>
+        <ChipTabs wrap label="Kategori kebiasaan" options={HABIT_CATEGORIES} value={values.category} onChange={(category) => set('category', category)} />
       </View>
       <View style={styles.group}>
         <Text variant="label">Target setiap pekan</Text>

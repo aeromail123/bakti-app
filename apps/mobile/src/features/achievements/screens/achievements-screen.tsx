@@ -10,6 +10,7 @@ import { spacing } from '@/constants/theme';
 import { formatDateLong, todayIso } from '@/lib/date';
 import { useAsync } from '@/lib/use-async';
 
+import { GrowthTree } from '../growth-tree';
 import { fetchAchievements, METRICS, type Achievements, type EarnedBadge } from '../achievement-service';
 
 export function AchievementsScreen() {
@@ -26,9 +27,10 @@ function Summary({ metrics, steps, badges, level, next }: Achievements) {
   return (
     <>
       <Card style={styles.card}>
+        <GrowthTree level={level?.level ?? 1} name={level?.name ?? ''} />
         <Text variant="helper">Level {level?.level ?? 1}</Text>
         <Text variant="title">{level?.name}</Text>
-        <Text>{steps} langkah tercatat</Text>
+        <Text>{steps} langkah tercatat. Pohonmu tidak layu saat kamu beristirahat.</Text>
         {next && (
           <>
             <ProgressBar value={steps - from} max={next.min_steps - from} label={`Menuju ${next.name}`} />
