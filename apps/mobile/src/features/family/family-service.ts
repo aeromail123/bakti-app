@@ -101,8 +101,9 @@ export async function setJoined(eventId: string, userId: string, joined: boolean
 
 export const fetchAppreciations = async () =>
   unwrap(await supabase.from('appreciations').select('*').order('created_at', { ascending: false }).limit(100));
-export const sendAppreciation = async (familyId: string, to: { user: string | null; child: string | null }, message: string) =>
-  writeFailure(await supabase.from('appreciations').insert({ family_id: familyId, to_user: to.user, to_child: to.child, message }));
+export const sendAppreciation = async (familyId: string, to: { user: string | null; child: string | null }, message: string, onWall: boolean) =>
+  writeFailure(await supabase.from('appreciations').insert({ family_id: familyId, to_user: to.user, to_child: to.child, message, on_wall: onWall }));
+export const setOnWall = async (id: string, onWall: boolean) => writeFailure(await supabase.from('appreciations').update({ on_wall: onWall }).eq('id', id));
 export const deleteAppreciation = async (id: string) => writeFailure(await supabase.from('appreciations').delete().eq('id', id));
 
 /** Nama anggota berdasarkan kode akun. */

@@ -15,6 +15,7 @@ import { Text } from '@/components/ui/text';
 import { colors, radius, spacing } from '@/constants/theme';
 import { addDays, addMonths, dateRange, dayName, formatDateLong, formatMonth, startOfMonth, startOfWeek, todayIso } from '@/lib/date';
 
+import { categoryLabel } from '../habit-categories';
 import { deleteHabit, type HabitWithRecords } from '../habit-service';
 import { useHabits } from '../use-habits';
 
@@ -43,6 +44,7 @@ export function HabitDetailScreen() {
             <>
               <Card style={styles.card}>
                 <Text variant="subheading">{habit.name}</Text>
+                <Text variant="helper">Kategori: {categoryLabel(habit.category)}</Text>
                 <Text variant="helper">
                   Pekan ini {week} dari {habit.target_per_week} hari
                 </Text>

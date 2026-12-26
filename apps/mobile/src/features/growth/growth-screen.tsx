@@ -13,10 +13,12 @@ export function GrowthScreen() {
     <Screen title="Pengembangan Diri" subtitle="Tumbuh pelan-pelan, dengan caramu sendiri.">
       <TileGrid>
         <Tile href="/activities" icon="check-square" title="Kebiasaan" description="Jaga langkah kecilmu" />
+        <Tile href="/growth/planner" icon="sun" title="Planner harian" description="Rencana di sela shalat" />
         <Tile href="/activities/missions" icon="flag" title="Misi kebaikan" description="Harian dan mingguan" />
+        <Tile href="/growth/kindness" icon="gift" title="Journey of Kindness" description="Kebaikan selangkah demi selangkah" />
         <Tile href="/activities/journal" icon="edit-3" title="Jurnal" description="Refleksi dan syukur" />
         <Tile href="/growth/goals" icon="target" title="Target pribadi" description="Kamu yang menentukan" />
-        <Tile href="/growth/achievements" icon="award" title="Pencapaian" description="Jejak langkahmu" />
+        <Tile href="/growth/achievements" icon="award" title="Pencapaian" description="Pohon pertumbuhanmu" />
         <Tile href="/growth/statistics" icon="activity" title="Statistik" description="Hanya untukmu" />
       </TileGrid>
       <Text variant="subheading">Melihat perjalananmu</Text>

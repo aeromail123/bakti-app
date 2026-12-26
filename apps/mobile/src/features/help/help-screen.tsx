@@ -17,6 +17,12 @@ const SECTIONS = [
     ],
   },
   {
+    title: 'Tanggal Hijriah berbeda sehari',
+    paragraphs: [
+      'Kalender mengikuti Kemenag RI. Awal Ramadan, Syawal, dan Zulhijah bisa bergeser setelah sidang isbat, dan sebagian ormas memakai kriteria berbeda. Tanggal Hijriah juga berganti saat Maghrib, sedangkan kalender ini menampilkannya per hari Masehi.',
+    ],
+  },
+  {
     title: 'Kompas kiblat tidak bergerak',
     paragraphs: ['Laptop dan sebagian tablet tidak punya sensor kompas. Buka di HP. Di iPhone, tekan "Aktifkan kompas" lalu izinkan akses gerak.'],
   },

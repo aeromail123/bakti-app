@@ -80,3 +80,12 @@ Uji di komputer: `DATABASE_URL=postgres://... supabase/tests/run.sh` pada Postgr
 50. **Pengingat shalat belum dibuat.** Browser tidak bisa menjaminnya saat aplikasi tertutup; dikerjakan bersama aplikasi Android/iOS.
 
 Sumber data: kabupaten/kota dan batas kecamatan dari `cahyadsn/wilayah` dan `cahyadsn/wilayah_boundaries` (MIT), titik acuan jadwal dari SIHAT Kemenag, garis daratan dari Natural Earth (domain publik).
+
+## v2.0 Tahap F: pertumbuhan dan kalender Hijriah (26 Desember 2026)
+
+51. **Kategori kebiasaan** ada di `habits.category`; `kind` (ibadah/kebaikan) mengikuti kategori dan tetap diisi. Pelacak puasa cukup lewat kategori Puasa, bukan modul sendiri.
+52. **Planner harian** (`planner_items`) dikelompokkan menurut waktu shalat, hanya bisa dibaca pemiliknya, dan tidak menambah poin.
+53. **Journey of Kindness** berisi kebaikan sehari-hari tanpa klaim keagamaan. Urutan langkah dijaga aplikasi, bukan database, karena bukan urusan keamanan. Belum ada halaman pengelola; isinya sementara diubah lewat migration. Usulan isi harus ditinjau bila nanti memuat dalil.
+54. **Pohon pertumbuhan** hanya gambar dari level pencapaian. Tidak layu karena waktu dan tidak dibandingkan antar pengguna.
+55. **Kalender Hijriah** memakai daftar awal bulan (`hijri_months`), bukan rumus. Data Desember 2025 sampai Januari 2028 disusun dari pemberitaan kalender Kemenag, bukan dari berkas resminya. Setelah sidang isbat, Super Admin menggesernya di Pengaturan Sistem; database menolak bulan yang bukan 29 atau 30 hari dan mencatat perubahan. Di luar daftar, aplikasi berkata belum tersedia.
+56. **Dinding apresiasi** adalah kolom `appreciations.on_wall`. Hanya pengirim yang bisa menampilkan pesan; penerima hanya bisa menurunkannya.

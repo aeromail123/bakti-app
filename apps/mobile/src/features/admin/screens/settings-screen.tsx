@@ -8,6 +8,7 @@ import { Text } from '@/components/ui/text';
 import { spacing } from '@/constants/theme';
 import { useAsync } from '@/lib/use-async';
 
+import { HijriSettings } from '../hijri-settings';
 import { fetchFeatures, fetchRolePermissions, ROLES, setFeature } from '../admin-service';
 
 const FEATURE_NAMES: Record<string, string> = { teen_accounts: 'Akun remaja' };
@@ -39,6 +40,7 @@ export function SettingsScreen() {
           ))
         }
       </AsyncView>
+      <HijriSettings />
       <Card style={styles.card}>
         <Text variant="subheading">Izin setiap role</Text>
         <Text variant="helper">Hanya bisa diubah lewat migration agar setiap perubahan ditinjau dan terlacak.</Text>

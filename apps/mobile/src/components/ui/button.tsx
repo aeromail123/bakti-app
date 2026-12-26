@@ -12,15 +12,17 @@ type Props = {
   loading?: boolean;
   disabled?: boolean;
   arrow?: boolean;
+  /** Untuk pembaca layar, bila judulnya kurang jelas tanpa melihat sekitarnya. */
+  'aria-label'?: string;
 };
 
-export function Button({ title, onPress, variant = 'primary', loading = false, disabled = false, arrow = false }: Props) {
+export function Button({ title, onPress, variant = 'primary', loading = false, disabled = false, arrow = false, 'aria-label': label = title }: Props) {
   const inactive = disabled || loading;
   const color = variant === 'secondary' ? colors.primaryDark : colors.white;
   return (
     <Pressable
       role="button"
-      aria-label={title}
+      aria-label={label}
       aria-busy={loading}
       aria-disabled={inactive}
       disabled={inactive}

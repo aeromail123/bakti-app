@@ -1,4 +1,4 @@
-import { Pressable, ScrollView, StyleSheet } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { colors, radius, spacing } from '@/constants/theme';
 
@@ -9,13 +9,13 @@ type Props<T extends string> = {
   options: readonly { value: T; label: string }[];
   value: T;
   onChange: (value: T) => void;
+  /** Turun ke baris berikutnya, bukan digeser. Untuk pilihan yang semuanya perlu terlihat. */
+  wrap?: boolean;
 };
 
 /** Pilihan tab/filter berbentuk kapsul, dapat digeser bila tidak muat. */
-export function ChipTabs<T extends string>({ label, options, value, onChange }: Props<T>) {
-  return (
-    <ScrollView horizontal role="tablist" aria-label={label} showsHorizontalScrollIndicator={false} contentContainerStyle={styles.list}>
-      {options.map((option) => {
+export function ChipTabs<T extends string>({ label, options, value, onChange, wrap = false }: Props<T>) {
+  const chips = options.map((option) => {
         const selected = option.value === value;
         return (
           <Pressable
@@ -29,13 +29,24 @@ export function ChipTabs<T extends string>({ label, options, value, onChange }: 
             </Text>
           </Pressable>
         );
-      })}
+  });
+  if (wrap) {
+    return (
+      <View role="tablist" aria-label={label} style={[styles.list, styles.wrap]}>
+        {chips}
+      </View>
+    );
+  }
+  return (
+    <ScrollView horizontal role="tablist" aria-label={label} showsHorizontalScrollIndicator={false} contentContainerStyle={styles.list}>
+      {chips}
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   list: { gap: spacing.sm, padding: spacing.xs },
+  wrap: { flexDirection: 'row', flexWrap: 'wrap' },
   chip: {
     minHeight: 44,
     justifyContent: 'center',
