@@ -33,7 +33,7 @@ export function MurottalScreen() {
   const queue = usePlayer((state) => state.queue);
   const playing = usePlayer((state) => state.current?.surah ?? null);
   return (
-    <Screen title="Murottal Al-Qur'an" subtitle="Pilih qari, lalu tekan surah untuk memutarnya." back="/tools" width="reading" footer={<MiniPlayer />}>
+    <Screen title="Murottal Al-Qur'an" subtitle="Tekan surah untuk memutarnya. Tekan tanda + agar surah itu diputar setelah yang sekarang selesai." back="/tools" width="reading" footer={<MiniPlayer />}>
       <Card style={styles.card}>
         <Text variant="label">Qari</Text>
         <ChipTabs wrap label="Pilihan qari" options={QARIS} value={qari.value} onChange={choose} />

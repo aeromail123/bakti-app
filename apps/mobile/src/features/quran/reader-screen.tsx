@@ -6,7 +6,6 @@ import { AsyncView } from '@/components/ui/async-view';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { ChipTabs } from '@/components/ui/chip-tabs';
-import { IconButton } from '@/components/ui/icon-button';
 import { Notice } from '@/components/ui/notice';
 import { Screen } from '@/components/ui/screen';
 import { StateView } from '@/components/ui/state-view';
@@ -22,9 +21,10 @@ import type { Failure } from '@/lib/db';
 import { useAsync } from '@/lib/use-async';
 
 import { ArabicText, useArabicFont } from './arabic-text';
+import { AyahAction, AyahGuide } from './ayah-actions';
 import { readerHref } from './quran-screen';
 import { fetchBookmarks, fetchLastRead, fetchTranslation, setBookmark, setLastRead } from './quran-service';
-import { useQuranSettings } from './quran-settings-store';
+import { translationStyle, useGuideOpen, useQuranSettings } from './quran-settings-store';
 import { QuranSourceNote } from './source-note';
 import { ayahMark, surahOf, type Surah } from './surahs';
 import { loadSurahText } from './text';
@@ -83,7 +83,8 @@ function Ayahs({ surah, start, mode, text }: { surah: Surah; start: number; mode
   const { userId } = useAccount();
   const { qari } = useQari();
   const settings = useQuranSettings();
-  const { fontSize, showTranslation } = settings;
+  const { fontSize, translationSize, showTranslation } = settings;
+  const guide = useGuideOpen();
   const translation = useAsync(useCallback(() => fetchTranslation(surah.number, surah.ayahs), [surah]));
   const personal = usePersonal(surah.number);
   const [range, setRange] = useState({ from: start, to: Math.min(surah.ayahs, start + PAGE - 1) });
@@ -109,6 +110,11 @@ function Ayahs({ surah, start, mode, text }: { surah: Surah; start: number; mode
 
   return (
     <>
+      <View style={styles.tools}>
+        {mode === 'ayah' && <Button title={guide.open ? 'Tutup panduan' : 'Panduan tombol'} variant="secondary" onPress={() => guide.setOpen(!guide.open)} />}
+        <Button title="Ukuran teks" variant="secondary" onPress={() => router.navigate('/tools/quran/settings')} />
+      </View>
+      {mode === 'ayah' && guide.open && <AyahGuide />}
       {failure && <Notice tone="error">{failure.message}</Notice>}
       {personal.failed && <Notice tone="error">Bookmark dan hafalanmu belum bisa dimuat. Teks tetap bisa dibaca.</Notice>}
       {mode === 'ayah' && showTranslation && translation.failed && (
@@ -141,31 +147,40 @@ function Ayahs({ surah, start, mode, text }: { surah: Surah; start: number; mode
                 else rows.current.delete(ayah);
               }}
               style={[styles.ayah, playing === ayah && styles.active]}>
+              <View style={styles.number}>
+                <Text variant="label" style={styles.numberText}>
+                  {ayah}
+                </Text>
+              </View>
+              <ArabicText size={fontSize}>{arabic}</ArabicText>
+              {showTranslation && translation.data && <Text style={translationStyle(translationSize)}>{translation.data[ayah - 1]}</Text>}
               <View style={styles.actions}>
-                <View style={styles.number}>
-                  <Text variant="label" style={styles.numberText}>
-                    {ayah}
-                  </Text>
-                </View>
-                <IconButton icon="play" label={`Putar ayat ${ayah}`} onPress={() => player.playAyah(ref, qari.value)} />
-                <IconButton
+                <AyahAction icon="play" caption="Putar" label={`Putar ayat ${ayah}`} onPress={() => player.playAyah(ref, qari.value)} />
+                <AyahAction
                   icon="bookmark"
+                  caption="Bookmark"
                   label={`Bookmark ayat ${ayah}`}
                   pressed={bookmarked}
                   disabled={!personal.data}
                   onPress={() => void save(setBookmark(userId, ref, !bookmarked))}
                 />
-                <IconButton icon="flag" label={`Tandai ayat ${ayah} terakhir dibaca`} pressed={lastRead} disabled={!personal.data} onPress={() => void save(setLastRead(ref))} />
-                <IconButton
+                <AyahAction
+                  icon="flag"
+                  caption="Terakhir dibaca"
+                  label={`Tandai ayat ${ayah} terakhir dibaca`}
+                  pressed={lastRead}
+                  disabled={!personal.data}
+                  onPress={() => void save(setLastRead(ref))}
+                />
+                <AyahAction
                   icon="check"
+                  caption="Sudah hafal"
                   label={`Tandai ayat ${ayah} sudah hafal`}
                   pressed={memorized}
                   disabled={!personal.data}
                   onPress={() => void save(memorized ? removeMemorized(userId, ref) : recordMemorization(surah.number, ayah, ayah, 'new', todayIso()))}
                 />
               </View>
-              <ArabicText size={fontSize}>{arabic}</ArabicText>
-              {showTranslation && translation.data && <Text>{translation.data[ayah - 1]}</Text>}
             </View>
           );
         })
@@ -178,7 +193,6 @@ function Ayahs({ surah, start, mode, text }: { surah: Surah; start: number; mode
       {from === 1 && surah.number > 1 && (
         <Button title={`Kembali ke ${surahOf(surah.number - 1)?.name}`} variant="secondary" onPress={() => router.replace(readerHref({ surah: surah.number - 1, ayah: 1 }))} />
       )}
-      <Text variant="helper">Ikon: putar, bookmark, tandai terakhir dibaca, dan sudah hafal.</Text>
       <QuranSourceNote />
     </>
   );
@@ -188,7 +202,8 @@ const styles = StyleSheet.create({
   card: { padding: spacing.xl },
   ayah: { gap: spacing.md, padding: spacing.lg, borderRadius: radius.card, borderWidth: 1.5, borderColor: colors.border, backgroundColor: colors.white },
   active: { borderColor: colors.secondary, backgroundColor: colors.greenLight },
-  actions: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  number: { minWidth: 40, height: 36, marginRight: 'auto', borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.greenLight },
+  tools: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
+  actions: { flexDirection: 'row', gap: spacing.xs, paddingTop: spacing.sm, borderTopWidth: 1, borderColor: colors.border },
+  number: { minWidth: 40, height: 36, alignSelf: 'flex-start', borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.greenLight },
   numberText: { color: colors.primaryDark },
 });

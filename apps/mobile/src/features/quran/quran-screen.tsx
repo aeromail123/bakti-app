@@ -64,7 +64,7 @@ export function QuranScreen() {
         )}
       </Card>
       <Card>
-        <ListRow link icon="sliders" title="Pengaturan bacaan" description="Ukuran teks dan terjemahan" onPress={() => router.navigate('/tools/quran/settings')} />
+        <ListRow link icon="sliders" title="Pengaturan bacaan" description="Ukuran teks Arab dan terjemahan" onPress={() => router.navigate('/tools/quran/settings')} />
       </Card>
       <QuranSourceNote />
     </Screen>
