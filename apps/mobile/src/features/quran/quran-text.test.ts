@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { fromGlobalAyah, globalAyah, hasBasmalah, JUZ, searchSurahs, SURAHS } from './surahs.ts';
 
 /** Checksum "surah|ayat|teks" seluruh 6.236 ayat. Bila gagal, teks telah berubah: JANGAN ganti angkanya, kembalikan teksnya. */
-const TANZIL_UTHMANI_1_1 = 'a0d9cd3755df1570c14a3a2c226b401ede4e4d12df44655f5873c0e1924bdd38';
+const TANZIL_UTHMANI_1_1 = '76781116345a687997d203ae154d64ceae9d06722139cd0e454c0d446f6da1d8';
 
 test('teks Al-Qur’an tidak berubah satu karakter pun', () => {
   const hash = createHash('sha256');

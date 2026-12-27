@@ -94,7 +94,7 @@ Sumber data: kabupaten/kota dan batas kecamatan dari `cahyadsn/wilayah` dan `cah
 
 Branch `tahap-cd-quran` **jangan digabung ke `main`** sebelum: LPMQ menjawab soal tashih dan terjemahan, guru peninjau memilih teks mushaf, izin audio jelas, dan kebijakan privasi menyebut bookmark, bacaan terakhir, serta hafalan (versinya dinaikkan).
 
-57. **Teks Arab** ikut di dalam aplikasi: Tanzil Uthmani 1.1, satu berkas per surah, dengan checksum yang diuji. Asal salinan dan cara memeriksanya ada di `features/quran/text/README.md`.
+57. **Teks Arab** ikut di dalam aplikasi: Tanzil Uthmani 1.1 (berkas resmi, dengan tanda waqaf dan sajdah), satu berkas per surah, dengan checksum yang diuji. Asal salinan dan cara memeriksanya ada di `features/quran/text/README.md`.
 58. **Terjemahan Kemenag tidak disimpan** di kode atau database karena izin menyebarkannya belum ada. Diambil dari AlQuran.cloud saat dibaca; bila jumlah ayatnya tidak cocok, terjemahan tidak ditampilkan.
 59. **Audio diputar langsung** dari `cdn.islamic.network`. Ketentuannya untuk pemakaian pribadi dan pendidikan, jadi sebelum rilis perlu izin atau pindah ke Quran Foundation. Cukup mengganti `features/murottal/qaris.ts`.
 60. **Satu elemen audio untuk semua ayat**, karena Safari di iPhone menolak elemen baru tanpa sentuhan. Belum ada pemutar untuk aplikasi Android/iOS.
