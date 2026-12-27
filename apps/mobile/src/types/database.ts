@@ -181,6 +181,12 @@ type Journey = { id: string; title: string; description: string; age_groups: ('t
 type JourneyStep = { id: string; journey_id: string; position: number; title: string; description: string };
 /** Awal bulan Hijriah menurut kalender Kemenag RI. */
 export type HijriMonth = { hijri_year: number; hijri_month: number; starts_on: string };
+type AyahKey = { surah: number; ayah: number };
+export type QuranLastRead = AyahKey & { user_id: string; updated_at: string };
+export type MemorizedAyah = AyahKey & { user_id: string; memorized_on: string; stage: number; next_review_on: string };
+export type QuranGoal = { user_id: string; surah: number; target_date: string; created_at: string };
+export type MemorizationKind = 'new' | 'good' | 'again';
+export type MemorizationLog = { id: number; user_id: string; surah: number; from_ayah: number; to_ayah: number; kind: MemorizationKind; logged_on: string; created_at: string };
 type HabitRecord = { habit_id: string; user_id: string; done_on: string };
 export type ReflectionKind = 'daily' | 'weekly' | 'monthly' | 'gratitude';
 export type ReflectionAnswers = { good_deed: string; improve: string; grateful: string; plan: string };
@@ -222,6 +228,11 @@ export type Database = {
       learning_progress: Table<LearningProgress, Partial<Omit<LearningProgress, 'user_id'>> & { content_id: string }, Partial<LearningProgress>>;
       tasbih_sessions: Table<TasbihSession, Omit<TasbihSession, 'user_id' | 'created_at'>, never>;
       habits: Table<Habit, HabitFields, Partial<HabitFields & { archived_at: string }>>;
+      quran_bookmarks: Table<AyahKey & { user_id: string; created_at: string }, AyahKey, never>;
+      quran_last_read: Table<QuranLastRead, AyahKey, never>;
+      quran_memorization: Table<MemorizedAyah, never, never>;
+      quran_goals: Table<QuranGoal, { surah: number; target_date: string }, never>;
+      quran_memorization_log: Table<MemorizationLog, never, never>;
       planner_items: Table<PlannerItem, PlannerFields, Partial<PlannerFields & { done: boolean }>>;
       journeys: Table<Journey, never, never>;
       journey_steps: Table<JourneyStep, never, never>;
@@ -235,6 +246,8 @@ export type Database = {
     };
     Views: Record<never, never>;
     Functions: {
+      record_memorization: { Args: { p_surah: number; p_from: number; p_to: number; p_kind: MemorizationKind; p_today: string }; Returns: number };
+      memorization_summary: { Args: Record<string, never>; Returns: { surah: number; memorized: number }[] };
       my_account: { Args: Record<never, never>; Returns: AccountSummary | null };
       complete_onboarding: {
         Args: { p_birth_date: string | null; p_focus_areas: string[]; p_terms_version: string | null; p_privacy_version: string | null };

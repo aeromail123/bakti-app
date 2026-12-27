@@ -89,3 +89,14 @@ Sumber data: kabupaten/kota dan batas kecamatan dari `cahyadsn/wilayah` dan `cah
 54. **Pohon pertumbuhan** hanya gambar dari level pencapaian. Tidak layu karena waktu dan tidak dibandingkan antar pengguna.
 55. **Kalender Hijriah** memakai daftar awal bulan (`hijri_months`), bukan rumus. Data Desember 2025 sampai Januari 2028 disusun dari pemberitaan kalender Kemenag, bukan dari berkas resminya. Setelah sidang isbat, Super Admin menggesernya di Pengaturan Sistem; database menolak bulan yang bukan 29 atau 30 hari dan mencatat perubahan. Di luar daftar, aplikasi berkata belum tersedia.
 56. **Dinding apresiasi** adalah kolom `appreciations.on_wall`. Hanya pengirim yang bisa menampilkan pesan; penerima hanya bisa menurunkannya.
+
+## v2.0 Tahap C dan D: Al-Qur'an, murottal, hafalan (PRATINJAU, 26 Desember 2026)
+
+Branch `tahap-cd-quran` **jangan digabung ke `main`** sebelum: LPMQ menjawab soal tashih dan terjemahan, guru peninjau memilih teks mushaf, izin audio jelas, dan kebijakan privasi menyebut bookmark, bacaan terakhir, serta hafalan (versinya dinaikkan).
+
+57. **Teks Arab** ikut di dalam aplikasi: Tanzil Uthmani 1.1 (berkas resmi, dengan tanda waqaf dan sajdah), satu berkas per surah, dengan checksum yang diuji. Asal salinan dan cara memeriksanya ada di `features/quran/text/README.md`.
+58. **Terjemahan Kemenag tidak disimpan** di kode atau database karena izin menyebarkannya belum ada. Diambil dari AlQuran.cloud saat dibaca; bila jumlah ayatnya tidak cocok, terjemahan tidak ditampilkan.
+59. **Audio diputar langsung** dari `cdn.islamic.network`. Ketentuannya untuk pemakaian pribadi dan pendidikan, jadi sebelum rilis perlu izin atau pindah ke Quran Foundation. Cukup mengganti `features/murottal/qaris.ts`.
+60. **Satu elemen audio untuk semua ayat**, karena Safari di iPhone menolak elemen baru tanpa sentuhan. Belum ada pemutar untuk aplikasi Android/iOS.
+61. **Murajaah** berjarak 1, 3, 7, 14, 30 hari. Ini pilihan aplikasi, bukan ketentuan agama, dan dikatakan begitu di layar.
+62. Halaman "Ayat Detail" digabung ke pembaca (tombol di tiap ayat). Tempat turunnya surah tidak ditampilkan karena sumbernya berbeda-beda.
