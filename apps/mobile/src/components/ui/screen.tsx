@@ -15,13 +15,11 @@ type Props = {
   /** Menampilkan tombol kembali; nilainya adalah halaman tujuan bila tidak ada riwayat. */
   back?: Href;
   width?: keyof typeof contentWidth;
-  /** Tetap terlihat di bawah saat halaman digulir. */
-  footer?: ReactNode;
   children: ReactNode;
 };
 
 /** Kerangka halaman setelah masuk: judul, batas lebar, area aman, dan gulir. */
-export function Screen({ title, subtitle, back, width = 'page', footer, children }: Props) {
+export function Screen({ title, subtitle, back, width = 'page', children }: Props) {
   const insets = useSafeAreaInsets();
   const mobile = useBreakpoint() === 'mobile';
   return (
@@ -40,7 +38,6 @@ export function Screen({ title, subtitle, back, width = 'page', footer, children
           {children}
         </View>
       </ScrollView>
-      {footer}
     </KeyboardAvoidingView>
   );
 }
