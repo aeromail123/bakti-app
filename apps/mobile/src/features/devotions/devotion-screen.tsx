@@ -10,15 +10,23 @@ import { Screen } from '@/components/ui/screen';
 import { StateView } from '@/components/ui/state-view';
 import { Text } from '@/components/ui/text';
 import { TextArea } from '@/components/ui/text-area';
+import { TextLink } from '@/components/ui/text-link';
 import { spacing } from '@/constants/theme';
 import { useAccount } from '@/features/account/hooks/use-account';
 import { ArabicText, useArabicFont } from '@/features/quran/arabic-text';
+import { readerHref } from '@/features/quran/quran-screen';
 import type { Failure } from '@/lib/db';
 
 import { AyahMeaning, reviewLabel, ReviewTag } from './devotion-parts';
 import { reviewDevotion, setFavorite, type ReviewedDevotion } from './devotion-service';
 import type { Decision } from './rules';
 import { useDevotions } from './use-devotions';
+
+/** "17:24" menjadi alamat pembaca Al-Qur'an pada ayat itu. */
+function ayahHref(ref: string) {
+  const [surah = 1, ayah = 1] = ref.split(':').map(Number);
+  return readerHref({ surah, ayah });
+}
 
 export function DevotionScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -75,6 +83,7 @@ function Reading({ item, favorite, reload }: { item: ReviewedDevotion; favorite:
           <View>
             <Text variant="label">{item.meaning ? 'Arti' : 'Arti ayat lengkap'}</Text>
             {item.meaning ? <Text>{item.meaning}</Text> : item.ayah && <AyahMeaning ayah={item.ayah} />}
+            {item.ayah && <TextLink href={ayahHref(item.ayah)}>Buka di Al-Qur&apos;an</TextLink>}
           </View>
         )}
         <View>

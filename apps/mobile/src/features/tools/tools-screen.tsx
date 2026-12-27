@@ -14,7 +14,10 @@ export function ToolsScreen() {
     <Screen title="Tools Ibadah" subtitle="Pendamping ibadahmu sehari-hari.">
       <NextPrayerCard />
       <TileGrid>
-        <Tile href="/tools/doa" icon="book-open" title="Doa & Dzikir" description="Lengkap dengan rujukan" />
+        <Tile href="/tools/quran" icon="book-open" title="Al-Qur'an" description="Baca dan tandai ayat" />
+        <Tile href="/tools/murottal" icon="headphones" title="Murottal" description="Dengarkan per surah" />
+        <Tile href="/tools/memorization" icon="bookmark" title="Hafalan" description="Catat dan murajaah" />
+        <Tile href="/tools/doa" icon="message-circle" title="Doa & Dzikir" description="Lengkap dengan rujukan" />
         <Tile href="/tools/prayer" icon="clock" title="Waktu Shalat" description="Jadwal dan hitung mundur" />
         <Tile href="/tools/qibla" icon="compass" title="Arah Kiblat" description="Kompas dan peta" />
         <Tile href="/tools/tasbih" icon="plus-circle" title="Tasbih Digital" description="Hitung dzikirmu" />

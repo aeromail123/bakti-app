@@ -181,6 +181,12 @@ type Journey = { id: string; title: string; description: string; age_groups: ('t
 type JourneyStep = { id: string; journey_id: string; position: number; title: string; description: string };
 /** Awal bulan Hijriah menurut kalender Kemenag RI. */
 export type HijriMonth = { hijri_year: number; hijri_month: number; starts_on: string };
+type AyahKey = { surah: number; ayah: number };
+export type QuranLastRead = AyahKey & { user_id: string; updated_at: string };
+export type MemorizedAyah = AyahKey & { user_id: string; memorized_on: string; stage: number; next_review_on: string };
+export type QuranGoal = { user_id: string; surah: number; target_date: string; created_at: string };
+export type MemorizationKind = 'new' | 'good' | 'again';
+export type MemorizationLog = { id: number; user_id: string; surah: number; from_ayah: number; to_ayah: number; kind: MemorizationKind; logged_on: string; created_at: string };
 export type LearningPathFields = { title: string; description: string; age_groups: ('teen' | 'adult')[] };
 export type LearningPath = LearningPathFields & { id: string; published: boolean; created_at: string };
 type DevotionReview = { item_id: string; decision: 'approved' | 'rejected'; note: string; reviewed_at: string };
@@ -225,6 +231,11 @@ export type Database = {
       learning_progress: Table<LearningProgress, Partial<Omit<LearningProgress, 'user_id'>> & { content_id: string }, Partial<LearningProgress>>;
       tasbih_sessions: Table<TasbihSession, Omit<TasbihSession, 'user_id' | 'created_at'>, never>;
       habits: Table<Habit, HabitFields, Partial<HabitFields & { archived_at: string }>>;
+      quran_bookmarks: Table<AyahKey & { user_id: string; created_at: string }, AyahKey, never>;
+      quran_last_read: Table<QuranLastRead, AyahKey, never>;
+      quran_memorization: Table<MemorizedAyah, never, never>;
+      quran_goals: Table<QuranGoal, { surah: number; target_date: string }, never>;
+      quran_memorization_log: Table<MemorizationLog, never, never>;
       devotion_reviews: Table<DevotionReview, never, never>;
       devotion_favorites: Table<{ user_id: string; item_id: string; created_at: string }, { item_id: string }, never>;
       learning_paths: Table<LearningPath, never, never>;
@@ -242,6 +253,8 @@ export type Database = {
     };
     Views: Record<never, never>;
     Functions: {
+      record_memorization: { Args: { p_surah: number; p_from: number; p_to: number; p_kind: MemorizationKind; p_today: string }; Returns: number };
+      memorization_summary: { Args: Record<string, never>; Returns: { surah: number; memorized: number }[] };
       review_devotion: { Args: { p_item_id: string; p_decision: 'approved' | 'rejected'; p_note: string }; Returns: undefined };
       save_learning_path: {
         Args: { p_id: string | null; p_title: string; p_description: string; p_age_groups: string[]; p_content_ids: string[] };
