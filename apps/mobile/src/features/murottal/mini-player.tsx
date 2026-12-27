@@ -4,10 +4,11 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { IconButton } from '@/components/ui/icon-button';
 import { Text } from '@/components/ui/text';
 import { colors, spacing } from '@/constants/theme';
+import { surahOf } from '@/features/quran/surahs';
 
 import { player, usePlayer } from './player';
 import { findQari } from './qaris';
-import { ayahTitle, PlayButton } from './player-controls';
+import { ayahLabel, ayahTitle, PlayButton } from './player-controls';
 
 /** Bilah pemutar di bawah semua halaman; hanya tampil saat ada bacaan. */
 export function MiniPlayer() {
@@ -20,10 +21,10 @@ export function MiniPlayer() {
       <Link href="/tools/murottal/player" asChild>
         <Pressable aria-label={`Buka pemutar, ${ayahTitle(current)}`} style={styles.text}>
           <Text variant="label" numberOfLines={1}>
-            {ayahTitle(current)}
+            {surahOf(current.surah)?.name}
           </Text>
           <Text variant="caption" numberOfLines={1}>
-            {status === 'error' ? 'Audio gagal dimuat. Tekan putar untuk mencoba lagi.' : findQari(qari).label}
+            {status === 'error' ? 'Audio gagal dimuat. Tekan putar untuk mencoba lagi.' : `${ayahLabel(current)} · ${findQari(qari).label}`}
           </Text>
         </Pressable>
       </Link>

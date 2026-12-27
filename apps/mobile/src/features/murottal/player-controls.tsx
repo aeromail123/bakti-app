@@ -6,7 +6,8 @@ import { surahOf, type AyahRef } from '@/features/quran/surahs';
 
 import { player, usePlayer } from './player';
 
-export const ayahTitle = ({ surah, ayah }: AyahRef) => `${surahOf(surah)?.name ?? ''} · ${ayah === 0 ? 'Basmalah' : `Ayat ${ayah}`}`;
+export const ayahLabel = ({ ayah }: AyahRef) => (ayah === 0 ? 'Basmalah' : `Ayat ${ayah}`);
+export const ayahTitle = (ref: AyahRef) => `${surahOf(ref.surah)?.name ?? ''} · ${ayahLabel(ref)}`;
 
 export function PlayButton({ size }: { size: number }) {
   const status = usePlayer((state) => state.status);
