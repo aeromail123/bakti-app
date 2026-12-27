@@ -13,7 +13,6 @@ import { Text } from '@/components/ui/text';
 import { colors, radius, spacing } from '@/constants/theme';
 import { useAccount } from '@/features/account/hooks/use-account';
 import { fetchMemorized, recordMemorization, removeMemorized } from '@/features/memorization/memorization-service';
-import { MiniPlayer } from '@/features/murottal/mini-player';
 import { useQari } from '@/features/murottal/murottal-screen';
 import { player, usePlayer } from '@/features/murottal/player';
 import { todayIso } from '@/lib/date';
@@ -58,7 +57,7 @@ function Reader({ surah, start }: { surah: Surah; start: number }) {
   const [mode, setMode] = useState<Mode>('ayah');
   const text = useAsync(useCallback(() => loadSurahText(surah.number), [surah.number]));
   return (
-    <Screen title={surah.name} subtitle={`Surah ke-${surah.number} · ${surah.ayahs} ayat`} back="/tools/quran" width="reading" footer={<MiniPlayer />}>
+    <Screen title={surah.name} subtitle={`Surah ke-${surah.number} · ${surah.ayahs} ayat`} back="/tools/quran" width="reading">
       <ChipTabs label="Cara membaca" options={MODES} value={mode} onChange={setMode} />
       <AsyncView state={fontReady ? text : { ...text, data: null }}>{(data) => <Ayahs surah={surah} start={start} mode={mode} text={data} />}</AsyncView>
     </Screen>

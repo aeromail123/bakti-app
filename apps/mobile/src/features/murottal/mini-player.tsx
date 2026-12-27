@@ -9,14 +9,14 @@ import { player, usePlayer } from './player';
 import { findQari } from './qaris';
 import { ayahTitle, PlayButton } from './player-controls';
 
-/** Bilah pemutar di bawah halaman; hanya tampil saat ada bacaan. */
+/** Bilah pemutar di bawah semua halaman; hanya tampil saat ada bacaan. */
 export function MiniPlayer() {
   const current = usePlayer((state) => state.current);
   const status = usePlayer((state) => state.status);
   const qari = usePlayer((state) => state.qari);
   if (!current) return null;
   return (
-    <View style={styles.bar}>
+    <View role="region" aria-label="Pemutar murottal" style={styles.bar}>
       <Link href="/tools/murottal/player" asChild>
         <Pressable aria-label={`Buka pemutar, ${ayahTitle(current)}`} style={styles.text}>
           <Text variant="label" numberOfLines={1}>
@@ -27,6 +27,7 @@ export function MiniPlayer() {
           </Text>
         </Pressable>
       </Link>
+      <IconButton icon="skip-back" label="Ayat sebelumnya" onPress={() => player.skip(-1)} />
       <PlayButton size={44} />
       <IconButton icon="skip-forward" label="Ayat berikutnya" onPress={() => player.skip(1)} />
       <IconButton icon="x" label="Tutup pemutar" onPress={player.stop} />
