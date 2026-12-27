@@ -14,6 +14,7 @@ export function ToolsScreen() {
     <Screen title="Tools Ibadah" subtitle="Pendamping ibadahmu sehari-hari.">
       <NextPrayerCard />
       <TileGrid>
+        <Tile href="/tools/doa" icon="book-open" title="Doa & Dzikir" description="Lengkap dengan rujukan" />
         <Tile href="/tools/prayer" icon="clock" title="Waktu Shalat" description="Jadwal dan hitung mundur" />
         <Tile href="/tools/qibla" icon="compass" title="Arah Kiblat" description="Kompas dan peta" />
         <Tile href="/tools/tasbih" icon="plus-circle" title="Tasbih Digital" description="Hitung dzikirmu" />

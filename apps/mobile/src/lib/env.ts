@@ -12,5 +12,7 @@ export const env = {
   supabaseUrl: url,
   supabasePublishableKey: publishableKey,
   /** Halaman contoh komponen; hanya dinyalakan di lingkungan pratinjau, tidak di production. */
+  /** Menampilkan doa yang belum diperiksa guru, dengan tanda. Memakai penanda pratinjau yang sama. */
+  showUnreviewed: process.env.EXPO_PUBLIC_SHOW_DESIGN_SYSTEM === '1',
   showDesignSystem: process.env.EXPO_PUBLIC_SHOW_DESIGN_SYSTEM === '1',
 };

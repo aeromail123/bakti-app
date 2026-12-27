@@ -12,6 +12,7 @@ import { Text } from '@/components/ui/text';
 import { Tile, TileGrid } from '@/components/ui/tile';
 import { colors, radius, spacing } from '@/constants/theme';
 import { useAccount } from '@/features/account/hooks/use-account';
+import { DailyWisdom } from '@/features/devotions/daily-wisdom';
 import { fetchGoals } from '@/features/goals/goal-service';
 import { fetchHabits } from '@/features/habits/habit-service';
 import { ContentList } from '@/features/learning/content-list';
@@ -61,7 +62,11 @@ export function DashboardScreen() {
         <Tile compact href="/tools/prayer" icon="clock" title="Shalat" />
         <Tile compact href="/tools/qibla" icon="compass" title="Kiblat" />
         <Tile compact href="/tools/tasbih" icon="plus-circle" title="Tasbih" />
+        <Tile compact href="/tools/doa" icon="book-open" title="Doa" />
+        <Tile compact href="/tools/hijri" icon="calendar" title="Hijriah" />
+        <Tile compact href="/growth/planner" icon="sun" title="Planner" />
       </TileGrid>
+      <DailyWisdom />
       <View style={wide ? styles.columns : styles.stack}>
         <View style={wide && styles.column}>
           <Card>

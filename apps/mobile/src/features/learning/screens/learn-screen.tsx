@@ -27,6 +27,7 @@ export function LearnScreen() {
       <ChipTabs label="Rak materi" options={COLLECTIONS} value={collection} onChange={setCollection} />
       <ContentBrowser key={collection} collection={collection} />
       <Card>
+        <ListRow link icon="map" title="Jalur belajar" description="Belajar berurutan dari dasar" onPress={() => router.navigate('/learn/path')} />
         <ListRow link icon="help-circle" title="Kuis" description="Uji pemahaman dan lihat hasilmu" onPress={() => router.navigate('/learn/quiz')} />
         <ListRow link icon="bookmark" title="Tersimpan dan riwayat" onPress={() => router.navigate('/learn/saved')} />
       </Card>

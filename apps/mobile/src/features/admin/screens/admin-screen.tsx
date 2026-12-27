@@ -45,6 +45,12 @@ export function AdminScreen() {
           )}
         </Card>
       )}
+      {permissions.some((permission) => permission.startsWith('content.')) && (
+        <Card>
+          <ListRow link icon="book-open" title="Periksa doa dan dzikir" onPress={() => router.navigate('/admin/devotions')} />
+          <ListRow link icon="map" title="Jalur belajar" onPress={() => router.navigate('/admin/path')} />
+        </Card>
+      )}
       <ChipTabs label="Status materi" options={STATUSES} value={status} onChange={setStatus} />
       {permissions.includes('content.write') && <Button title="Tulis materi baru" onPress={() => router.navigate('/admin/content/new')} />}
       <StatusList key={status} status={status} />
