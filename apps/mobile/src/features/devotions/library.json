@@ -1,0 +1,1194 @@
+{
+ "categories": [
+  {
+   "key": "orang-tua",
+   "kind": "dua",
+   "name": "Doa untuk Orang Tua",
+   "items": [
+    "2a5f77e01e45",
+    "be1c94cebb7f",
+    "9f069ad6bbfd",
+    "310249e76ea3"
+   ]
+  },
+  {
+   "key": "harian",
+   "kind": "dua",
+   "name": "Doa Harian",
+   "items": [
+    "bde057658b90",
+    "0f1649468d66",
+    "c05c99a46af4",
+    "9231bbe29885",
+    "8f404b86202e",
+    "06f7f50d06bf",
+    "80f9f3ae5795",
+    "7b161f97caa4",
+    "953717c181d9",
+    "fb8f6d000637",
+    "54cbaa5cf86f",
+    "545ec04695fb",
+    "4d41a132d5b0",
+    "921d69a02019",
+    "bd138f2c510e",
+    "6847ce9abcd9"
+   ]
+  },
+  {
+   "key": "ibadah",
+   "kind": "dua",
+   "name": "Doa Seputar Ibadah",
+   "items": [
+    "5d8be1b0c504",
+    "d7069f3417f4",
+    "f16bc84a593f",
+    "2b52385f974c",
+    "8b8e16207e0f",
+    "69aa975cb59a"
+   ]
+  },
+  {
+   "key": "perjalanan",
+   "kind": "dua",
+   "name": "Doa Perjalanan dan Cuaca",
+   "items": [
+    "d93c40624b9f",
+    "8f31338f13bd",
+    "9436b4f6838c",
+    "db8a3a9165e9",
+    "535f79b0f297",
+    "62165f79dfa9",
+    "9f3bb4406666",
+    "b3143fa97854"
+   ]
+  },
+  {
+   "key": "kesulitan",
+   "kind": "dua",
+   "name": "Doa Saat Kesulitan",
+   "items": [
+    "0bdb748ec20f",
+    "652c2c83aed4",
+    "7beaa4628a07",
+    "9af032c734ae",
+    "8f5d9289bca7",
+    "7835945f698a"
+   ]
+  },
+  {
+   "key": "pilihan",
+   "kind": "dua",
+   "name": "Doa Pilihan",
+   "items": [
+    "c093a68cac9a",
+    "fea733b99ffd",
+    "6c31ce029bcf",
+    "ed55f11e75b1",
+    "191581e4662a",
+    "3e57d2f4e736",
+    "c55df886a55f",
+    "783db962f751"
+   ]
+  },
+  {
+   "key": "pagi",
+   "kind": "dhikr",
+   "name": "Dzikir Pagi",
+   "items": [
+    "cac895e99437",
+    "e6499db43394",
+    "a0206203d20d",
+    "bcf252ff4660",
+    "3bc4a752e905",
+    "40af2297d9ab",
+    "8e4d2275c5e6",
+    "5bf8eceef315",
+    "046cfc70ef7b",
+    "72da48abbe76",
+    "c471d8f09b26",
+    "e115988e29ba",
+    "e30371a69027",
+    "fcb0ff9d2425",
+    "66a0c294a5b3",
+    "23562274efb5",
+    "34ebc88478ad",
+    "d94610b82084",
+    "65edfee6454d"
+   ]
+  },
+  {
+   "key": "petang",
+   "kind": "dhikr",
+   "name": "Dzikir Petang",
+   "items": [
+    "cac895e99437",
+    "e6499db43394",
+    "a0206203d20d",
+    "bcf252ff4660",
+    "a53fa40224be",
+    "e4dd582266a1",
+    "8e4d2275c5e6",
+    "5bf8eceef315",
+    "046cfc70ef7b",
+    "72da48abbe76",
+    "c471d8f09b26",
+    "e115988e29ba",
+    "e30371a69027",
+    "58f789f9a9c7",
+    "2f004375b058",
+    "23562274efb5",
+    "c0cce90525bc",
+    "ea54ffc41bfd",
+    "9de4a8c771ab"
+   ]
+  },
+  {
+   "key": "setelah-shalat",
+   "kind": "dhikr",
+   "name": "Dzikir Setelah Shalat",
+   "items": [
+    "4baa178b4248",
+    "34065b619957",
+    "ad9b8163abad",
+    "2a799ac4c74a",
+    "82400c153b1b",
+    "2b1b34246006",
+    "542418aae3f1",
+    "f259b1d33d12",
+    "02bbaa0b3a55",
+    "a7a9143fdc1d",
+    "3988957d5fd1",
+    "17d075dbb4e0",
+    "827cfa35d18b"
+   ]
+  }
+ ],
+ "wisdom": [
+  "1c7e86c30044",
+  "649807761988",
+  "6f8608560a1d",
+  "f4d5076a14b6",
+  "3584d380643f",
+  "590e2f0eefd3",
+  "6e5ba6f2cc67",
+  "30945bb13fe0",
+  "4e0ad62a29fd",
+  "65619d575bf7",
+  "46dd8eb0f1e9",
+  "40356a4bb480",
+  "8f11d6e932d0",
+  "9d7d0b78f60e"
+ ],
+ "items": [
+  {
+   "id": "2a5f77e01e45",
+   "title": "Doa Memohon Kasih Sayang Allah untuk Orang Tua",
+   "arabic": "رَّبِّ ٱرْحَمْهُمَا كَمَا رَبَّيَانِى صَغِيرًا",
+   "latin": null,
+   "meaning": null,
+   "note": null,
+   "source": "QS. Al-Isra': 24",
+   "ayah": "17:24"
+  },
+  {
+   "id": "be1c94cebb7f",
+   "title": "Doa Memohon Ampunan untuk Kedua Orang Tua",
+   "arabic": "رَبَّنَا ٱغْفِرْ لِى وَلِوَٰلِدَىَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ ٱلْحِسَابُ",
+   "latin": "Rabbanagfir lī wa liwālidayya wa lil mu'minīna yauma yaqūmul hīsāb",
+   "meaning": "Ya Tuhan kami, beri ampunilah aku dan kedua ibu bapaku dan sekalian orang-orang mukmin pada hari terjadinya hisab (hari kiamat)",
+   "note": null,
+   "source": "QS. Ibrahim: 41",
+   "ayah": null
+  },
+  {
+   "id": "9f069ad6bbfd",
+   "title": "Doa Nabi Nuh untuk Orang Tua dan Orang Beriman",
+   "arabic": "رَّبِّ ٱغْفِرْ لِى وَلِوَٰلِدَىَّ وَلِمَن دَخَلَ بَيْتِىَ مُؤْمِنًا وَلِلْمُؤْمِنِينَ وَٱلْمُؤْمِنَٰتِ",
+   "latin": null,
+   "meaning": null,
+   "note": null,
+   "source": "QS. Nuh: 28",
+   "ayah": "71:28"
+  },
+  {
+   "id": "310249e76ea3",
+   "title": "Doa Mensyukuri Nikmat untuk Diri dan Orang Tua",
+   "arabic": "رَبِّ أَوْزِعْنِىٓ أَنْ أَشْكُرَ نِعْمَتَكَ ٱلَّتِىٓ أَنْعَمْتَ عَلَىَّ وَعَلَىٰ وَٰلِدَىَّ وَأَنْ أَعْمَلَ صَٰلِحًا تَرْضَىٰهُ وَأَصْلِحْ لِى فِى ذُرِّيَّتِىٓ إِنِّى تُبْتُ إِلَيْكَ وَإِنِّى مِنَ ٱلْمُسْلِمِينَ",
+   "latin": null,
+   "meaning": null,
+   "note": null,
+   "source": "QS. Al-Ahqaf: 15",
+   "ayah": "46:15"
+  },
+  {
+   "id": "bde057658b90",
+   "title": "Doa Sebelum Tidur",
+   "arabic": "بِاسْمِكَ اللَّهُمَّ أَمُوْتُ وَأَحْيَا",
+   "latin": "Bismika Allāhumma amūtu wa aḥyā",
+   "meaning": "Dengan menyebut nama-Mu, ya Allah! Aku mati dan dan hidup.",
+   "note": null,
+   "source": "HR. al-Bukhari",
+   "ayah": null
+  },
+  {
+   "id": "0f1649468d66",
+   "title": "Doa Bangun Tidur",
+   "arabic": "الحَمْدُ للهِ الَّذِي أَحْيَانَا بعْدَ مَا أماتَنَا وإِلَيْهِ النُّشُورُ",
+   "latin": "Alhamdulillāhillażī aḥyānā ba'da mā amātanā wa ilaihin nusyūr",
+   "meaning": "Segala puji bagi Allah, yang telah membangunkan kami setelah menidurkan kami dan kepada-Nya lah kami dibangkitkan.",
+   "note": null,
+   "source": "HR. Bukhari: 6327",
+   "ayah": null
+  },
+  {
+   "id": "c05c99a46af4",
+   "title": "Doa Masuk Kamar Mandi",
+   "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",
+   "latin": "Allāhumma innī a'ūżu bika minal khubutsi wal khabāits",
+   "meaning": "Ya Allah, aku berlindung pada-Mu dari (godaan) syaitan laki-laki dan perempuan.",
+   "note": null,
+   "source": "HR. al-Bukhari dan Muslim",
+   "ayah": null
+  },
+  {
+   "id": "9231bbe29885",
+   "title": "Doa Keluar Kamar Mandi",
+   "arabic": "غُفْرَانَكَ",
+   "latin": "Ghufrānaka",
+   "meaning": "Aku mohon ampunan-Mu (ya Allah).",
+   "note": null,
+   "source": "HR. at-Tirmidzi",
+   "ayah": null
+  },
+  {
+   "id": "8f404b86202e",
+   "title": "Doa Sebelum Makan",
+   "arabic": "بِسْمِ اللَّهِ",
+   "latin": "Bismillāh",
+   "meaning": "Dengan nama Allah (aku mulai makan).",
+   "note": null,
+   "source": "HR. al-Bukari No. 5376 dan Muslim No. 2022",
+   "ayah": null
+  },
+  {
+   "id": "06f7f50d06bf",
+   "title": "Doa Jika Terlupa Basmallah Diawal Makan",
+   "arabic": "بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ",
+   "latin": "Bismillāhi awwalahu wa ākhirahu",
+   "meaning": "Dengan menyebut nama Allah, untuk awal dan akhir (makan).",
+   "note": null,
+   "source": "HR. Abu Dawud",
+   "ayah": null
+  },
+  {
+   "id": "80f9f3ae5795",
+   "title": "Doa Sesudah Makan",
+   "arabic": "الْحَمْدُ لِلَّهِ الَّذِى أَطْعَمَنِى هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّى وَلاَ قُوَّةٍ",
+   "latin": "Alhamdulillāhillażī aṭ‘amanī hāżā wa razaqanīhi min ghayri ḥawlin minnī wa lā quwwatin",
+   "meaning": "Segala puji bagi Allah yang telah memberiku makanan ini, dan memberikan rezeki kepadaku tanpa daya serta kekuatan dariku.",
+   "note": null,
+   "source": "Shahih at-Tirmidzi",
+   "ayah": null
+  },
+  {
+   "id": "7b161f97caa4",
+   "title": "Doa Masuk Rumah #1",
+   "arabic": "اَلسَّلَامُ عَلَيْكُمْ",
+   "latin": "Assalāmu 'alaykum",
+   "meaning": "Semoga keselamatan terlimpah untukmu.",
+   "note": null,
+   "source": "HR. at-Tirmidzi",
+   "ayah": null
+  },
+  {
+   "id": "953717c181d9",
+   "title": "Doa Masuk Rumah #2",
+   "arabic": "اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَا تُهُ",
+   "latin": "Assalāmu 'alaykum warahmatullāhi wabarakātuh",
+   "meaning": "Semoga keselamatan, rahmat dan keberkahan terlimpah untukmu.",
+   "note": null,
+   "source": "HR. at-Tirmidzi",
+   "ayah": null
+  },
+  {
+   "id": "fb8f6d000637",
+   "title": "Doa Keluar Rumah",
+   "arabic": "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+   "latin": "Bismillāh, tawakkaltu 'alallāh, lā haula wa lā quwwata illā billāh",
+   "meaning": "Dengan nama Allah, aku bertawakkal kepada Allah, tiada daya dan kekuatan kecuali dengan pertolongan Allah.",
+   "note": null,
+   "source": "HR. Abu Dawud dan at-Tirmidzi",
+   "ayah": null
+  },
+  {
+   "id": "54cbaa5cf86f",
+   "title": "Doa Agar Tidak Menyebabkan Keburukan atau Terkena Keburukan Di luar Rumah",
+   "arabic": "اللَّهُمَّ إِنِّى أَعُوذُ بِكَ أَنْ أَضِلَّ أَوْ أُضَلَّ أَوْ أَزِلَّ أَوْ أُزَلَّ أَوْ أَظْلِمَ أَوْ أُظْلَمَ أَوْ أَجْهَلَ أَوْ يُجْهَلَ عَلَىَّ",
+   "latin": "Allāhumma innī a'ūżu bika an adhilla au udholla, au azilla au azulla, au azhlima au uzhlama, au ajhala au yujhala 'alayya",
+   "meaning": "Ya Allah, aku berlindung kepada-Mu, jangan sampai aku sesat atau disesatkan (setan atau orang yang berwatak setan), berbuat kesalahan atau disalahi, menganiaya atau dianiaya (orang), dan berbuat bodoh atau dibodohi.",
+   "note": null,
+   "source": "HR. Abu Dawud, at-Tirmidzi, Ibnu Majah dan an-Nasa'i",
+   "ayah": null
+  },
+  {
+   "id": "545ec04695fb",
+   "title": "Doa Memakai Pakaian Baru",
+   "arabic": "اللَّهُمَّ لَكَ الْحَمْدُ أَنْتَ كَسَوْتَنِيهِ أَسْأَلُكَ مِنْ خَيْرِهِ وَخَيْرِ مَا صُنِعَ لَهُ وَأَعُوذُ بِكَ مِنْ شَرِّهِ وَشَرِّ مَا صُنِعَ لَهُ",
+   "latin": "Allāhumma lakal ḥamdu anta kasautanīh, as'aluka min khairihī wa khairi mā ṣuni'a lah, wa a'ūdzu bika min syarrihī wa syarri mā ṣuni'a lah",
+   "meaning": "Ya Allah, hanya milik-Mu lah segala pujian. Engkaulah yang memberi pakaian ini kepadaku. Aku memohon kepada-Mu agar memperoleh kebaikan dari pakaian ini dan kebaikan yang ia diciptakan karenanya. Aku berlindung kepada-Mu dari kejahatannya dan kejahatan yang diciptakan karenanya.",
+   "note": null,
+   "source": "HR. Ahmad, Abu Dawud, at-Tirmidzi dan Al-Hakim",
+   "ayah": null
+  },
+  {
+   "id": "4d41a132d5b0",
+   "title": "Doa Memakai Pakaian",
+   "arabic": "الْحَمْدُ لِلَّهِ الَّذِى كَسَانِى هَذَا الثَّوْبَ وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّى وَلاَ قُوَّةٍ",
+   "latin": "Alhamdulillāhillażī kasānī hāżā wa razaqanīhi min ghayri ḥawlin minnī wa lā quwwatin",
+   "meaning": "Segala puji bagi Allah yang memberi pakaian ini kepadaku sebagai rezeki dari-Nya tanpa daya dan kekuatan dariku.",
+   "note": null,
+   "source": "HR. seluruh penyusun kitab Sunan, kecuali Nasa'i",
+   "ayah": null
+  },
+  {
+   "id": "921d69a02019",
+   "title": "Doa Setelah Bersin",
+   "arabic": "الحَمْدُ للهِ",
+   "latin": "Alḥamdulillāh",
+   "meaning": "Segala puji bagi Allah.",
+   "note": null,
+   "source": "HR. al-Bukhari",
+   "ayah": null
+  },
+  {
+   "id": "bd138f2c510e",
+   "title": "Doa Saat Mendengar Orang Bersin",
+   "arabic": "يَرْحَمُكَ اللهُ",
+   "latin": "Yarhamukallah",
+   "meaning": "Semoga Allah merahmatimu.",
+   "note": null,
+   "source": "HR. al-Bukhari",
+   "ayah": null
+  },
+  {
+   "id": "6847ce9abcd9",
+   "title": "Doa Balasan Kepada yang Mendoakan Kamu Bersin",
+   "arabic": "يَهْدِيكُمُ اللهُ وَيُصْلِحُ بَالَكُمْ",
+   "latin": "Yahdikumullah wa yushlihu bālakum",
+   "meaning": "Semoga Allah memberikan petunjuk, dan memperbaiki keadaan kalian.",
+   "note": null,
+   "source": "HR. al-Bukhari",
+   "ayah": null
+  },
+  {
+   "id": "5d8be1b0c504",
+   "title": "Doa Masuk Masjid",
+   "arabic": "اَللَّهُمَّ افْتَحْ لِيْ أَبْوَابَ رَحْمَتِكَ",
+   "latin": "Allāhummaftaḥ lī abwāba raḥmatik",
+   "meaning": "Ya Allah, bukalah pintu-pintu rahmat-Mu untukku.",
+   "note": null,
+   "source": "HR. Muslim",
+   "ayah": null
+  },
+  {
+   "id": "d7069f3417f4",
+   "title": "Doa Keluar Masjid",
+   "arabic": "اَللَّهُمَّ إِنِّيْ أَسْأَلُكَ مِنْ فَضْلِكَ",
+   "latin": "Allāhumma innī as'aluka min faḍlik",
+   "meaning": "Ya Allah, sesungguhnya aku memohon karunia-Mu.",
+   "note": null,
+   "source": "HR. Muslim No. 713",
+   "ayah": null
+  },
+  {
+   "id": "f16bc84a593f",
+   "title": "Doa Sebelum Berwudhu",
+   "arabic": "بِسْمِ اللَّهِ",
+   "latin": "Bismillāh",
+   "meaning": "Dengan nama Allah (aku mulai berwudhu).",
+   "note": null,
+   "source": "HR. at-Tirmidzi dan al-Baihaqi",
+   "ayah": null
+  },
+  {
+   "id": "2b52385f974c",
+   "title": "Doa Sesudah Berwudhu",
+   "arabic": "أشْهَدُ أنْ لا إله إِلاَّ اللَّهُ وَحْدَهُ لا شَرِيك لَهُ ، وأشْهَدُ أنَّ مُحَمَّداً عَبْدُهُ وَرَسُولُهُ ، اللَّهُمَّ اجْعَلْنِي مِنَ التَوَّابِينَ ، واجْعَلْني مِنَ المُتَطَهِّرِينَ ، سُبْحانَكَ اللَّهُمَّ وبِحَمْدِكَ ، أشْهَدُ أنْ لا إلهَ إِلاَّ أنْتَ ، أسْتَغْفِرُكَ وأتُوبُ إِلَيْكَ",
+   "latin": "Asyhadu an lā ilāha illāllāh waḥdahu lā syarīka lahu, wa asyhadu anna muḥammadan 'abduhu wa rasūluh. Allāhummaj'alnī minat tawwābīna waj'alnī minal mutaṭahhirīna. Subḥānakallāhumma wa biḥamdika asyhadu an lā ilāha illā anta astaghfiruka wa atūbu ilaik",
+   "meaning": "Aku bersaksi bahwa tidak ada tuhan selain Allah semata yang tidak ada sekutu bagi-Nya dan aku pun bersaksi bahwa Muhammad adalah hamba sekaligus Rasul utusan-Nya. Ya Allah, jadikanlah aku termasuk orang-orang yang bertaubat dan jadikanlah aku termasuk orang-orang yang bersuci. Maha Suci Engkau wahai tuhan kami dan segala puji bagi-Mu. Aku bersaksi bahwa tiada tuhan selain Engkau. Aku memohon ampunan dan bertaubat kepada-Mu.",
+   "note": null,
+   "source": "HR. Muslim, at-Tirmidzi dan an-Nasa'i",
+   "ayah": null
+  },
+  {
+   "id": "8b8e16207e0f",
+   "title": "Doa Buka Puasa",
+   "arabic": "ذَهَبَ الظَّمَأُ وابْتَلَّتِ الْعُرُوقُ وثَبَتَ اْلأَجْرُ إِنْ شَاءَاللهُ",
+   "latin": "Żahabaẓẓama'u wabtallatil 'urūq wa ṡabatal ajru in syā'a Allāh",
+   "meaning": "Rasa haus telah hilang, urat-urat telah basah, dan pahala telah ditetapkan insya Allah.",
+   "note": null,
+   "source": "HR. Abu Daud, As-Sunan Al-Kubra Lil Baihaqi, Juz 4, Hal. 239, al-Hakim dalam Mustadrak 'alas Shahihain No. 1484",
+   "ayah": null
+  },
+  {
+   "id": "69aa975cb59a",
+   "title": "Doa Sesudah Adzan",
+   "arabic": "اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ",
+   "latin": "Allahumma rabba hāżihid da'watit tāmmah, wasshalātil qāaimah, āti muhammadanil wasīlata wal fadhīilah, wab'aṡhu maqāman mahmūda allażī wa'adtah",
+   "meaning": "Ya Allah, pemilik seruan yang sempurna ini dan sholat yang ditegakkan, anugerahkanlah kepada Nabi Muhammad; wasilah (kedudukan yang tinggi di surga) dan keutamaan (melebihi seluruh makhluk), dan bangkitkanlah beliau dalam kedudukan terpuji (memberi syafa'at) yang telah Engkau janjikan.",
+   "note": null,
+   "source": "HR. Abu Dawud (529), at-Tirmidzi (211), an-Nasa'i (2:26), Ibnu Majah (722)",
+   "ayah": null
+  },
+  {
+   "id": "d93c40624b9f",
+   "title": "Doa Safar",
+   "arabic": "الله أَكْبَرُ،الله أَكْبَرُ،الله أَكْبَرُ،سُبْحَانَ الَّذِى سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ اللَّهُمَّ إِنَّا نَسْأَلُكَ فِى سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى وَمِنَ الْعَمَلِ مَا تَرْضَى اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ اللَّهُمَّ أَنْتَ الصَّاحِبُ فِى السَّفَرِ وَالْخَلِيفَةُ فِى الأَهْلِ اللَّهُمَّ إِنِّى أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ وَكَآبَةِ الْمَنْظَرِ وَسُوءِ الْمُنْقَلَبِ فِى الْمَالِ وَالأَهْلِ",
+   "latin": "Allāhu akbar, Allāhu akbar, Allāhu akbar. Subḥānallażī sakhkhara lanā hāżā wa mā kunnā lahū muqrinīn wa innā ilā rabbina lamunqalibūn. Allāhumma innā nas'aluka fī safarina hażāl birra wat taqwā wa minal 'amali mā tarḍā. Allāhumma hawwin 'alainā safaranā hāżā waṭwi 'annā bu'dah. Allāhumma anta ṣāḥibu fis safar wal khalīfatu fil ahli. Allāhumma innī a'ūżubika min wa'ṡā issafari wa kābatil manżari wa sū'il munqalabi fil māli wal ahli",
+   "meaning": "Allah Maha Besar, Allah Maha Besar, Allah Maha Besar. Maha Suci Allah yang telah menundukkan untuk kami kendaraan ini, padahal kami sebelumnya tidak mempunyai kemampuan untuk melakukannya, dan sesungguhnya hanya kepada Rabb kami, kami akan kembali. Ya Allah, sesungguhnya kami memohon kepada-Mu kebaikan, ketakwaan, dan amal yang Engkau ridhai dalam perjalanan kami ini. Ya Allah, mudahkanlah perjalanan kami ini, dekatkanlah bagi kami jarak yang jauh. Ya Allah, Engkau adalah rekan dalam perjalanan dan pengganti di tengah keluarga. Ya Allah, sesungguhnya aku berlindung kepada-Mu dari kesukaran perjalanan, tempat kembali yang menyedihkan, dan pemandangan yang buruk pada harta, keluarga, dan anak.",
+   "note": null,
+   "source": "HR. Muslim",
+   "ayah": null
+  },
+  {
+   "id": "8f31338f13bd",
+   "title": "Doa Orang Mukim Kepada Orang yang Hendak Bersafar",
+   "arabic": "أَسْتَوْدِعُ اللَّهَ دِينَكَ وَأَمَانَتَكَ وَخَوَاتِيمَ عَمَلِكَ",
+   "latin": "Astawdi'ullaha dīnaka, wa amānataka, wa khawātīma a'mālik",
+   "meaning": "Aku menetipkan agamamu, amanahmu, dan amal terakhir kepada Allah.",
+   "note": null,
+   "source": "HR. Abu Dawud: 2601",
+   "ayah": null
+  },
+  {
+   "id": "9436b4f6838c",
+   "title": "Doa Bekal Takwa dari Orang Mukim Kepada yang Hendak Bersafar",
+   "arabic": "زَوَّدَكَ اللَّهُ التَّقْوَى وَغَفَرَ ذَنْبَكَ  وَيَسَّرَ لَكَ الْخَيْرَ حَيْثُمَا كُنْتَ",
+   "latin": "Zawwadakallāhut taqwā wa ghafara żanbaka wa yassara lakal khaira ḥayṡumā kunta",
+   "meaning": "Semoga Allah membekalimu ketakwaan, mengampuni dosamu, dan memudahkan kebaikan untukmu dimanapun kamu berada.",
+   "note": null,
+   "source": "HR. at-Tirmidzi",
+   "ayah": null
+  },
+  {
+   "id": "db8a3a9165e9",
+   "title": "Doa Menaiki Kendaraan",
+   "arabic": "بِسْمِ اللَّهِ، بِسْمِ اللَّهِ، بِسْمِ اللَّهِ، الحَمْدُ للِه، سُبْحَانَ الَّذِى سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ، سُبْحَانَكَ إِنِّى قَدْ ظَلَمْتُ نَفْسِى فَاغْفِرْ لِى فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ",
+   "latin": "Bismillāh, bismillāh, bismillāh. Alḥamdulillāh. Subḥānallażī sakhkhara lanā hāżā wa mā kunnā lahu muqrinīn wa innā ilā rabbinā lamunqalibūn. Subḥānaka innī qad ẓalamtu nafsī faghfir lī fa innahu lā yaghfiru aẓ ẓunūba illā anta",
+   "meaning": "Dengan menyebut nama Allah (3x). Segala puji bagi Allah. Maha Suci Allah yang telah menundukkan semua ini bagi kami padahal kami sebelumnya tidak mampu menguasainya, dan sesungguhnya kami akan kembali kepada Rabb kami. Maha Suci Engkau, sesungguhnya aku telah mendzalimi diriku sendiri maka ampunilah aku, karena tidak ada yang mengampuni dosa-dosa selain Engkau.",
+   "note": null,
+   "source": "HR. Abu Dawud dan at-Tirmidzi",
+   "ayah": null
+  },
+  {
+   "id": "535f79b0f297",
+   "title": "Doa Ketika Turun Hujan",
+   "arabic": "اللَّهُمَّ صَيِّبًا نَافِعًا",
+   "latin": "Allahumma shayyiban nāfi'ā",
+   "meaning": "Ya Allah turunkanlah pada kami hujan yang bermanfaat.",
+   "note": null,
+   "source": "HR. al-Bukhari No. 1032",
+   "ayah": null
+  },
+  {
+   "id": "62165f79dfa9",
+   "title": "Doa Ketika Hujan Lebat",
+   "arabic": "اللَّهُمَّ حَوَالَيْنَا وَلاَ عَلَيْنَا ، اللَّهُمَّ عَلَى الآكَامِ وَالظِّرَابِ وَبُطُونِ الأَوْدِيَةِ وَمَنَابِتِ الشَّجَرِ",
+   "latin": "Allahumma hāwalaina wa lā 'alaina. Allahumma 'alal ākami wal jibāli, wazh zhiroobi, wa buthunil awdiyati, wa manābitisy syajari",
+   "meaning": "Ya Allah, turunkanlah hujan di sekitar kami, bukan untuk merusak kami. Ya Allah, turunkanlah hujan ke dataran tinggi, gunung-gunung, bukit-bukit, perut lembah dan tempat tumbuhnya pepohonan.",
+   "note": null,
+   "source": "HR. al-Bukhari No. 1014",
+   "ayah": null
+  },
+  {
+   "id": "9f3bb4406666",
+   "title": "Doa Setelah Turun Hujan",
+   "arabic": "مُطِرْنا بفَضْلِ اللهِ ورَحْمَتِهِ",
+   "latin": "Muthirna bi fadhlillahi wa rohmatih",
+   "meaning": "Kita diberi hujan karena karunia dan rahmat Allah.",
+   "note": null,
+   "source": "HR. al-Bukhari No. 846 dan Muslim No. 71",
+   "ayah": null
+  },
+  {
+   "id": "b3143fa97854",
+   "title": "Doa Ketika Angin Kencang",
+   "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا، وَأَعُوْذُ بِكَ مِنْ شَرِّهَا",
+   "latin": "Allāhumma innī as'aluka khoirohā wa a'ūżubika min syarrihā",
+   "meaning": "Ya Allah, sesungguhnya aku memohon kepada-Mu kebaikan angin ini dan aku berlindung kepada-Mu dari keburukannya.",
+   "note": null,
+   "source": "HR. Abu Dawud dan Ibnu Majah",
+   "ayah": null
+  },
+  {
+   "id": "0bdb748ec20f",
+   "title": "Doa Meminta Kemudahan Dalam Segala Urusan",
+   "arabic": "اللَّهُمَّ لاَ سَهْلَ إِلاَّ مَا جَعَلْتَهُ سَهْلاً وَأَنْتَ تَجْعَلُ الحَزْنَ إِذَا شِئْتَ سَهْلاً",
+   "latin": "Allahumma lā sahla illa mā ja'altahu sahlā, wa anta taj'alul hazna iża syi'ta sahlā",
+   "meaning": "Ya Allah, tidak ada kemudahan kecuali Engkau buat mudah. Dan engkau menjadikan kesedihan (kesulitan), jika Engkau kehendaki pasti akan menjadi mudah.",
+   "note": null,
+   "source": "HR. Ibnu Hibban",
+   "ayah": null
+  },
+  {
+   "id": "652c2c83aed4",
+   "title": "Doa Tertimpa Musibah",
+   "arabic": "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ اللَّهُمَّ أْجُرْنِى فِى مُصِيبَتِى وَأَخْلِفْ لِى خَيْرًا مِنْهَا",
+   "latin": "Inna lillahi wa inna ilaihi rooj'un. Allahumma'jurnī fī mushibatī wa akhlif lī khoiron minhā",
+   "meaning": "Segala sesuatu adalah milik Allah dan akan kembali pada-Nya. Ya Allah, berilah ganjaran terhadap musibah yang menimpaku dan berilah ganti dengan yang lebih baik.",
+   "note": null,
+   "source": "HR. Muslim",
+   "ayah": null
+  },
+  {
+   "id": "7beaa4628a07",
+   "title": "Doa Ketika Terlilit Hutang",
+   "arabic": "اللَّهُمَّ اكْفِنِى بِحَلاَلِكَ عَنْ حَرَامِكَ وَأَغْنِنِى بِفَضْلِكَ عَمَّنْ سِوَاكَ",
+   "latin": "Allahumak finī bi halālika 'an haroomik, wa agh niniy bi fadhlika 'amman siwāk",
+   "meaning": "Ya Allah cukupkanlah aku dengan yang halal dan jauhkanlah aku dari yang haram, dan cukupkanlah aku dengan karunia-Mu dari bergantung pada selain-Mu.",
+   "note": null,
+   "source": "HR. at-Tirmidzi No. 2563",
+   "ayah": null
+  },
+  {
+   "id": "9af032c734ae",
+   "title": "Doa Memohon Perlindungan Dari Sifat Malas, Kesedihan, dan Lilitan Hutang",
+   "arabic": "اَللّٰهُمَّ إِنِّى أَعُوْذُبِكَ مِنَ الْهَمِّ وَالْحَزْنِ وَأَعُوْذُبِكَ مِنَ الْعَجْزِ وَالْكَسَلِ وَأَعُوْذُبِكَ مِنَ الْجُبْنِ وَالْبُخْلِ وَأَعُوْذُبِكَ مِنْ غَلَبَتِ الدَّيْنِ وَقَهْرِ الرجال",
+   "latin": "Allahumma innī a'ūżu bika minal hammi wal hazan. Wa a'użu bika minal 'ajzi wal kasal. Wa a'ūżu bika minal jubni wal bukhl. Wa a'ūżu bika min ghalabatiddayni wa qahrirrijāl",
+   "meaning": "Ya Allah, aku berlindung kepada-Mu dari kebingungan dan kesedihan, aku berlindung kepada-Mu dari kelemahan dan kemalasan, aku berlindung kepada-Mu dari ketakutan dan kekikiran, aku berlindung kepada-Mu dari lilitan hutang dan tekanan orang-orang.",
+   "note": null,
+   "source": "HR. Abu Dawud No. 1555",
+   "ayah": null
+  },
+  {
+   "id": "8f5d9289bca7",
+   "title": "Doa Berlindung dari Hilangnya Kenikmatan",
+   "arabic": "اللَّهُمَّ إِنِّى أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ وَتَحَوُّلِ عَافِيَتِكَ وَفُجَاءَةِ نِقْمَتِكَ وَجَمِيعِ سَخَطِكَ",
+   "latin": "Allāhumma innī a'ūżu bika min zawāli ni'matika, wa taḥawwuli 'āfiyatika, wa fujā'ati niqmatik, wa jamī'i sakhaṭik",
+   "meaning": "Ya Allah, sesungguhnya aku berlindung kepada-Mu dari hilangnya kenikmatan yang telah Engkau berikan, dari berubahnya kesehatan yang telah Engkau anugerahkan, dari siksa-Mu yang datang secara tiba-tiba, dan dari segala kemurkaan-Mu.",
+   "note": null,
+   "source": "HR. Muslim No. 2739",
+   "ayah": null
+  },
+  {
+   "id": "7835945f698a",
+   "title": "Doa Tolak Bala' (Cobaan yang Berat)",
+   "arabic": "اللَّهُمَّ إِنِّي أَعُوْذُ بِكَ مِنْ جَهْدِ البَلاَءِ ، وَدَرَكِ الشَّقَاءِ ، وَسُوءِ القَضَاءِ ، وَشَمَاتَةِ الأَعْدَاء",
+   "latin": "Allāhumma innī a'ūżu bika min jahdil balā', wa darakisy syaqā', wa sū'il qaḍā', wa syamātatil a'dā'",
+   "meaning": "Ya Allah, aku berlindung kepada-Mu dari bencana yang sangat berat, kesengsaraan, dan segala faktor penyebabnya, dari buruknya akibat apa yang telah ditakdirkan, serta bahagianya musuh atas musibah yang menimpa diriku.",
+   "note": null,
+   "source": "HR. al-Bukhari: 6616, Muslim: 2707",
+   "ayah": null
+  },
+  {
+   "id": "c093a68cac9a",
+   "title": "Sayyid al-Istighfar",
+   "arabic": "اَللَّهُمَّ أَنْتَ رَبِّيْ ، لَا إِلٰـهَ إِلاَّ أَنْتَ خَلَقْتَنِيْ وَأَنَا عَبْدُكَ ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ ، أَعُوْذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ ، أَبُوْءُ لَكَ بِنِعْمتِكَ عَلَيَّ ، وَأَبُوْءُ بِذَنْبِيْ فَاغْفِرْ لِيْ ، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ",
+   "latin": "Allahumma anta rabbī lā ilāha illā anta khalaqtanī wa anna 'abduka wa anā 'alā 'ahdika wa wa'dika mastatha'tu a'ūżu bika min syarri mā shana'tu abū u laka bini' matika 'alayya wa abū u biżanbī faghfir lī fa innahu lā yaghfiruż żunūba illa anta",
+   "meaning": "Ya Allah, Engkau adalah Rabb-ku, tidak ada Ilah (yang berhak diibadahi dengan benar) kecuali Engkau, Engkau-lah yang menciptakanku. Aku adalah hamba-Mu. Aku akan setia pada perjanjianku dengan-Mu semampuku. Aku berlindung kepada-Mu dari kejelekan (apa) yang kuperbuat. Aku mengakui nikmat-Mu (yang diberikan) kepadaku dan aku mengakui dosaku, oleh karena itu, ampunilah aku. Sesungguhnya tidak ada yang dapat mengampuni dosa kecuali Engkau.",
+   "note": null,
+   "source": "HR. al-Bukhari No. 6306, 6323, Ahmad IV/122-125, an-Nasa'i VIII/279-280",
+   "ayah": null
+  },
+  {
+   "id": "fea733b99ffd",
+   "title": "Doa Meminta Akhlak yang Baik",
+   "arabic": "اللَّهُمَّ كَمَا حَسَّنْتَ خَلْقِي فَحَسِّنْ خُلُقِي",
+   "latin": "Allahumma kamā hassanta kholqī fahassin khuluqī",
+   "meaning": "Ya Allah, sebagaimana Engkau memperbagus badanku maka perbaguslah akhlaku.",
+   "note": null,
+   "source": "HR. Ahmad, dishahihkan al-Albani dalam al-Irwa', 1/115",
+   "ayah": null
+  },
+  {
+   "id": "6c31ce029bcf",
+   "title": "Doa Berlindung dari Syaitan",
+   "arabic": "رَّبِّ أَعُوذُ بِكَ مِنْ هَمَزَٰتِ ٱلشَّيَٰطِينِ وَأَعُوذُ بِكَ رَبِّ أَن يَحْضُرُونِ",
+   "latin": "Rabbi a'ūżu bika min hamazātisy syayāthīn wa a'ūżu bika rabbi ay yahdhurūn",
+   "meaning": "Ya Tuhanku aku berlindung kepada Engkau dari bisikan-bisikan syaitan dan aku berlindung (pula) kepada Engkau ya Tuhanku, dari kedatangan mereka kepadaku.",
+   "note": null,
+   "source": "QS. Al-Mu'minun: 97-98",
+   "ayah": null
+  },
+  {
+   "id": "ed55f11e75b1",
+   "title": "Doa Sapu Jagat",
+   "arabic": "رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةً وَفِى ٱلْـَٔاخِرَةِ حَسَنَةً وَقِنَا عَذَابَ ٱلنَّارِ",
+   "latin": "Rabbanā ātinā fīddunyā ḥasanah wa fīlākhirati ḥasanah waqinā 'ażābannār",
+   "meaning": "Ya Allah, berikanlah kepada kami kebaikan di dunia, berikan pula kebaikan di akhirat dan lindungilah kami dari siksa neraka.",
+   "note": null,
+   "source": "QS. Al-Baqarah: 201, al-Bukhari: 6389, HR. Muslim: 2690",
+   "ayah": null
+  },
+  {
+   "id": "191581e4662a",
+   "title": "Doa Memohon Ketetapan Hati #1",
+   "arabic": "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِى عَلَى دِينِكَ",
+   "latin": "Yā muqallibal qulūb ṡabbit qalbī 'alā dīnik",
+   "meaning": "Wahai Dzat yang Maha membolak-balikkan hati, teguhkanlah hatiku di atas agama-Mu.",
+   "note": null,
+   "source": "HR. at-Tirmidzi, No. 3522 dan Ahmad, 6: 315",
+   "ayah": null
+  },
+  {
+   "id": "3e57d2f4e736",
+   "title": "Doa Memohon Ketetapan Hati #2",
+   "arabic": "اللَّهُمَّ مُصَرِّفَ الْقُلُوبِ صَرِّفْ قُلُوبَنَا عَلَى طَاعَتِكَ",
+   "latin": "Allāhumma muṣarrifal qulūb ṣarrif qulūbanā 'alā ṭā'ātika",
+   "meaning": "Ya Allah, Dzat yang memalingkan hati, palingkanlah hati kami kepada ketaatan beribadah kepada-Mu.",
+   "note": null,
+   "source": "HR. Muslim No. 2654",
+   "ayah": null
+  },
+  {
+   "id": "c55df886a55f",
+   "title": "Doa Memohon Ketetapan Hati #3",
+   "arabic": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا",
+   "latin": "Rabbanā lā tuzigh qulūbanā ba'da iż hadaytanā",
+   "meaning": "Ya Tuhan kami, janganlah Engkau jadikan hati kami condong kepada kesesatan sesudah Engkau beri petunjuk kepada kami.",
+   "note": null,
+   "source": "QS. Ali Imran: 8",
+   "ayah": null
+  },
+  {
+   "id": "783db962f751",
+   "title": "Doa Ketika Mendapatkan Sesuatu yang Menyenangkan",
+   "arabic": "الْحَمْدُ لِلَّهِ الَّذِى بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ",
+   "latin": "Alhamdulillāhillażī bini'matihī tatimmuṣṣāliḥāt",
+   "meaning": "Segala puji bagi Allah, dimana dengan nikmatnya kebaikan menjadi sempurna.",
+   "note": null,
+   "source": "HR. Ibnu Majah dalam Sunannya, No. 3803 dan al-Hakim dalam al-Mustadrak (1/499)",
+   "ayah": null
+  },
+  {
+   "id": "cac895e99437",
+   "title": "Ayat al-Kursi",
+   "arabic": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ",
+   "latin": "Allāhu lā ilāha illā huwalḥayyul qayyụm, lā ta`khużuhụ sinatuw wa lā na`ụm, lahụ mā fis samāwāti wa mā fil arḍ, man żallażī yasyfa'u 'indahū illā bi`iżnih, ya'lamu mā baina aidīhim wa mā khalfahum, wa lā yuḥīṭụna bisyai`im min 'ilmihī illā bimā syā`, wasi'a kursiyyuhus samāwāti wal arḍ, wa lā ya`ụduhụ ḥifẓuhumā, wa huwal 'aliyyul 'aẓīm",
+   "meaning": "Allah, tidak ada Tuhan (yang berhak disembah) melainkan Dia Yang Hidup kekal lagi terus menerus mengurus (makhluk-Nya); tidak mengantuk dan tidak tidur. Kepunyaan-Nya apa yang di langit dan di bumi. Tiada yang dapat memberi syafa'at di sisi Allah tanpa izin-Nya? Allah mengetahui apa-apa yang di hadapan mereka dan di belakang mereka, dan mereka tidak mengetahui apa-apa dari ilmu Allah melainkan apa yang dikehendaki-Nya. Kursi Allah meliputi langit dan bumi. Dan Allah tidak merasa berat memelihara keduanya, dan Allah Maha Tinggi lagi Maha Besar.",
+   "note": "Dibaca 1x",
+   "source": "HR. at-Tirmidzi: 2879",
+   "ayah": null
+  },
+  {
+   "id": "e6499db43394",
+   "title": "Al-Ikhlas",
+   "arabic": "قُلْ هُوَ ٱللَّهُ أَحَدٌ ۝١ ٱللَّهُ ٱلصَّمَدُ ۝٢ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝٣ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ ۝٤",
+   "latin": "Qul huwallāhu aḥad (1) Allāhuṣ ṣamad (2) lam yalid wa lam yụlad (3) wa lam yakul lahụ kufuwan aḥad (4)",
+   "meaning": "Katakanlah: \"Dialah Allah, Yang Maha Esa. Allah adalah Tuhan yang bergantung kepada-Nya segala sesuatu. Dia tiada beranak dan tidak pula diperanakkan, dan tidak ada seorangpun yang setara dengan Dia\".",
+   "note": "Dibaca 3x",
+   "source": "HR. Abu Dawud No. 5082 dan at-Tirmidzi No. 3575",
+   "ayah": null
+  },
+  {
+   "id": "a0206203d20d",
+   "title": "Al-Falaq",
+   "arabic": "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ ۝١ مِن شَرِّ مَا خَلَقَ ۝٢ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝٣ وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ ۝٤ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ۝٥",
+   "latin": "Qul a'ụżu birabbil falaq (1) min syarri mā khalaq (2) wa min syarri gāsiqin iżā waqab (3) wa min syarrin naffāṡāti fil 'uqad (4) wa min syarri ḥāsidin iżā ḥasad (5)",
+   "meaning": "Katakanlah: \"Aku berlindung kepada Tuhan Yang Menguasai subuh, dari kejahatan makhluk-Nya, dan dari kejahatan malam apabila telah gelap gulita, dan dari kejahatan wanita-wanita tukang sihir yang menghembus pada buhul-buhul, dan dari kejahatan pendengki bila ia dengki\".",
+   "note": "Dibaca 3x",
+   "source": "HR. Abu Dawud No. 5082 dan at-Tirmidzi No. 3575",
+   "ayah": null
+  },
+  {
+   "id": "bcf252ff4660",
+   "title": "An-Naas",
+   "arabic": "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ ۝١ مَلِكِ ٱلنَّاسِ ۝٢ إِلَٰهِ ٱلنَّاسِ ۝٣ مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ۝٤ ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ ۝٥ مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ ۝٦",
+   "latin": "Qul a'ụżu birabbin nās (1) malikin nās (2) ilāhin nās (3) min syarril waswāsil khannās (4) allażī yuwaswisu fī ṣudụrin nās (5) minal jinnati wan nās (6)",
+   "meaning": "Katakanlah: “Aku berlindung kepada Tuhan (yang memelihara dan menguasai) manusia. (1) Raja manusia. (2) Sembahan manusia. (3) Dari kejahatan (bisikan) syaitan yang biasa bersembunyi, (4) yang membisikkan (kejahatan) ke dalam dada manusia, (5) dari (golongan) jin dan manusia. (6)",
+   "note": "Dibaca 3x",
+   "source": "HR. Abu Dawud No. 5082 dan at-Tirmidzi No. 3575",
+   "ayah": null
+  },
+  {
+   "id": "3bc4a752e905",
+   "title": "Memasuki Pagi dalam Kerajaan Allah dan Memohon Perlindungan dari-Nya",
+   "arabic": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَـهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرُ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِيْ هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوْذُ بِكَ مِنْ شَرِّ مَا فِيْ هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوْذُ بِكَ مِنَ الْكَسَلِ وَسُوْءِ الْكِبَرِ، رَبِّ أَعُوْذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
+   "latin": "Aṣbaḥnā wa aṣbaḥal mulku lillāh walḥamdu lillāh, lā ilāha illāllāh waḥdahu lā syarīka lah, lahul mulku walahul ḥamdu wa huwa 'alā kulli syai'in qadīr. Rabbī as'aluka khaira mā fī hāżal yaum wa khaira mā ba'dahu, wa a'ūżu bika min syarri mā fī hāżal yaum wa syarri mā ba'dahu. Rabbī a'ūżu bika minal kasali wa sū'il kibar. Rabbī a'ūżu bika min 'ażābin fin nāri wa 'ażābin fil qobri",
+   "meaning": "Kami telah memasuki waktu pagi dan kerajaan hanya milik Allah, segala puji bagi Allah. Tidak ada ilah (yang berhak disembah) kecuali Allah semata, tiada sekutu bagi-Nya. Milik Allah kerajaan dan bagi-Nya pujian. Dia-lah Yang Mahakuasa atas segala sesuatu. Wahai Rabbku, aku mohon kepada-Mu kebaikan di hari ini dan kebaikan sesudahnya. Aku berlindung kepada-Mu dari kejahatan hari ini dan kejahatan sesudahnya. Wahai Rabbku, aku berlindung kepada-Mu dari kemalasan dan kejelekan di hari tua. Wahai Rabbku, aku berlindung kepada-Mu dari siksaan di neraka dan siksaan di alam kubur.",
+   "note": "Dibaca 1x",
+   "source": "HR. Muslim No. 2723 (75), Abu Dawud No. 5071, dan at-Tirmidzi 3390, shahih dari Abdullah Ibnu Mas'ud",
+   "ayah": null
+  },
+  {
+   "id": "40af2297d9ab",
+   "title": "Memasuki Pagi dengan Memohon Rahmat Allah",
+   "arabic": "اَللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوْتُ وَإِلَيْكَ النُّشُوْرُ",
+   "latin": "Allahumma bika ash bahnā wa bika amsaynā wa bika nahyā wa bika namūtu wa ilaikan nusyūr",
+   "meaning": "Ya Allah, dengan rahmat dan pertolongan-Mu kami memasuki waktu pagi, dan dengan rahmat dan pertolongan-Mu kami memasuki waktu petang. Dengan rahmat dan pertolongan-Mu kami hidup dan dengan kehendak-Mu kami mati. Dan kepada-Mu kebangkitan (bagi semua makhluk).",
+   "note": "Dibaca 1x",
+   "source": "HR. al-Bukhari dalam al-Abadul Mufrad No. 1199, lafadz ini adalah lafadz al-Bukhari, at-Tirmidzi No. 3391, Abu Dawud No. 5068, Ahmad 11/354, Ibnu Majah No. 3868",
+   "ayah": null
+  },
+  {
+   "id": "8e4d2275c5e6",
+   "title": "Sayyid al-Istighfar",
+   "arabic": "اَللَّهُمَّ أَنْتَ رَبِّيْ ، لَا إِلٰـهَ إِلاَّ أَنْتَ خَلَقْتَنِيْ وَأَنَا عَبْدُكَ ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ ، أَعُوْذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ ، أَبُوْءُ لَكَ بِنِعْمتِكَ عَلَيَّ ، وَأَبُوْءُ بِذَنْبِيْ فَاغْفِرْ لِيْ ، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ",
+   "latin": "Allahumma anta rabbī lā ilāha illā anta khalaqtanī wa anna 'abduka wa anā 'alā 'ahdika wa wa'dika mastatha'tu a'ūżu bika min syarri mā shana'tu abū u laka bini' matika 'alayya wa abū u biżanbī faghfir lī fa innahu lā yaghfiruż żunūba illa anta",
+   "meaning": "Ya Allah, Engkau adalah Rabb-ku, tidak ada Ilah (yang berhak diibadahi dengan benar) kecuali Engkau, Engkau-lah yang menciptakanku. Aku adalah hamba-Mu. Aku akan setia pada perjanjianku dengan-Mu semampuku. Aku berlindung kepada-Mu dari kejelekan (apa) yang kuperbuat. Aku mengakui nikmat-Mu (yang diberikan) kepadaku dan aku mengakui dosaku, oleh karena itu, ampunilah aku. Sesungguhnya tidak ada yang dapat mengampuni dosa kecuali Engkau.",
+   "note": "Dibaca 1x",
+   "source": "HR. al-Bukhari No. 6306, 6323, Ahmad IV/122-125, an-Nasa'i VIII/279-280",
+   "ayah": null
+  },
+  {
+   "id": "5bf8eceef315",
+   "title": "Doa Memohon Kesehatan dan Perlindungan",
+   "arabic": "اَللَّهُمَّ عَافِنِيْ فِيْ بَدَنِيْ ، اَللَّهُمَّ عَافِنِيْ فِيْ سَمْعِيْ ، اَللَّهُمَّ عَافِنِيْ فِيْ بَصَرِيْ ، لَا إِلَـهَ إِلَّا أَنْتَ ، اَللَّهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنَ الْكُفْرِوَالْفَقْرِ ، وَأَعُوْذُ بِكَ مِنْ عَذَابِ الْقَبْرِ ، لَا إِلَـهَ إِلَّا أَنْتَ",
+   "latin": "Allāhumma 'āfinī fī badanī, Allāhumma 'āfinī fī sam'ī, Allāhumma 'āfinī fī bashorī, lā ilāha illā anta. Allāhumma inni a'ūżu bika minal kufri wal faqr, Allāhumma inni a'ūżu bika min 'ażābil qobr, lā ilāha illā anta",
+   "meaning": "Ya Allah, selamatkanlah tubuhku (dari penyakit dan dari apa yang tidak aku inginkan). Ya Allah, selamatkanlah pendengaranku (dari penyakit dan maksiat atau dari apa yang tidak aku inginkan). Ya Allah, selamatkanlah penglihatanku, tidak ada Ilah yang berhak diibadahi dengan benar kecuali Engkau. Ya Allah, sesungguhnya aku berlindung kepada-Mu dari kekufuran dan kefakiran. Aku berlindung kepada-Mu dari siksa kubur, tidak ada Ilah yang berhak diibadahi dengan benar kecuali Engkau.",
+   "note": "Dibaca 1x",
+   "source": "HR. al-Bukhari dalam Shahiib al-Adabil Mufrad No. 701, Abu Dawud No. 5090, Ahmad V/42, hasan",
+   "ayah": null
+  },
+  {
+   "id": "046cfc70ef7b",
+   "title": "Doa Memohon Keselamatan di Dunia dan Akhirat",
+   "arabic": "اَللَّهُمَّ إِنِّيْ أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَاْلآخِرَةِ، اَللَّهُمَّ إِنِّيْ أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِيْنِيْ وَدُنْيَايَ وَأَهْلِيْ وَمَالِيْ اللَّهُمَّ اسْتُرْ عَوْرَاتِى وَآمِنْ رَوْعَاتِى. اَللَّهُمَّ احْفَظْنِيْ مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِيْ، وَعَنْ يَمِيْنِيْ وَعَنْ شِمَالِيْ، وَمِنْ فَوْقِيْ، وَأَعُوْذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِيْ",
+   "latin": "Allahumma innī as'alukal 'afwa wal 'āfiyah fid dunyā wal ākhiroh. Allahumma innī as'alukal 'afwa wal 'āfiyah fī dīnī wa dun yāya wa ahlī wa mālī. Allahumas tur 'awrootī wa āmin row'ātī. Allahummahfazh nī mim bayni yadayya wa min kholfī wa 'an yamīnī wa 'an syimālī wa min fawqī wa a'użu bi 'azhomatik an ugh tāla min tahtī",
+   "meaning": "Ya Allah, sesungguhnya aku memohon kebajikan dan keselamatan di dunia dan akhirat. Ya Allah, sesungguhnya aku memohon kebajikan dan keselamatan dalam agama, dunia, keluarga dan hartaku. Ya Allah, tutupilah auratku (aib dan sesuatu yang tidak layak dilihat orang) dan tenteramkanlah aku dari rasa takut. Ya Allah, peliharalah aku dari muka, belakang, kanan, kiri dan atasku. Aku berlindung dengan kebesaran-Mu, agar aku tidak disambar dari bawahku (oleh ular atau tenggelam dalam bumi dan lain-lain yang membuat aku jatuh).",
+   "note": "Dibaca 1x",
+   "source": "HR. al-Bukhari dalam al-Abadul Mufrad No. 1200, Abu Dawud No. 5074, an-Nasa'i VII/282, Ibnu Majah No. 3871, al-Hakim 1/517-518, dan lainnya dari Ibnu Umar radhiyallahu 'anhumaa",
+   "ayah": null
+  },
+  {
+   "id": "72da48abbe76",
+   "title": "Doa Memohon Perlindungan dari Bisikan Syaitan",
+   "arabic": "اَللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَاْلأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيْكَهُ، أَشْهَدُ أَنْ لاَ إِلَـهَ إِلاَّ أَنْتَ، أَعُوْذُ بِكَ مِنْ شَرِّ نَفْسِيْ، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِيْ سُوْءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ",
+   "latin": "Allahumma 'ālimal ghoybi wasy syahādah fāthiros samāwāti wal ardh. Robba kulli syai in wa malīkah. Asyhadu alla ilaha illa anta. A'użu bika min syarri nafsī wa min syarrisy syaythooni wa syirkihi, wa an aqtarifa 'alā nafsī sū an aw ajurrohu ilā muslim",
+   "meaning": "Ya Allah, Yang Maha Mengetahui yang ghaib dan yang nyata, wahai Rabb pencipta langit dan bumi, Rabb segala sesuatu dan yang merajainya. Aku bersaksi bahwa tidak ada ilah yang berhak disembah kecuali Engkau. Aku berlindung kepada-Mu dari kejahatan diriku, setan dan balatentaranya (godaan untuk berbuat syirik pada Allah), dan aku (berlindung kepada-Mu) dari berbuat kejelekan terhadap diriku atau menyeretnya kepada seorang muslim.",
+   "note": "Dibaca 1x",
+   "source": "HR. al-Bukhari dalam al-Abadul Mufrad No. 1202, at-Tirmidzi No. 3392 dan Abu Dawud No. 5067",
+   "ayah": null
+  },
+  {
+   "id": "c471d8f09b26",
+   "title": "Dzikir Agar Terhindar dari Semua Bahaya",
+   "arabic": "بِسْمِ اللَّهِ الَّذِى لاَ يَضُرُّ مَعَ اسْمِهِ شَىْءٌ فِى الأَرْضِ وَلاَ فِى السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+   "latin": "Bismillahillażi lā yadhurru ma'asmihi syai un fil ardhi wa lā fis samā' wa huwas samī'ul 'alīm",
+   "meaning": "Dengan nama Allah yang bila disebut, segala sesuatu di bumi dan langit tidak akan berbahaya, Dia-lah Yang Maha Mendengar lagi Maha Mengetahui.",
+   "note": "Dibaca 3x",
+   "source": "HR. at-Tirmidzi No. 3388, Abu Dawud No. 5088, Ibnu Majah No. 3869, al-Hakim 1/514, dan Ahmad No. 446 dan 474",
+   "ayah": null
+  },
+  {
+   "id": "e115988e29ba",
+   "title": "Pernyataan Keridhaan dengan Allah, Islam, dan Nabi Muhammad Shallallaahu 'Alaihi Wa Sallam",
+   "arabic": "رَضِيْتُ بِاللهِ رَبًّا، وَبِاْلإِسْلاَمِ دِيْنًا، وَبِمُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا",
+   "latin": "Rodhītu billāhi robbā wa bil islāmi dīnā, wa bi muhammadin shallallāhu 'alaihi wa sallama nabiyyā",
+   "meaning": "Aku ridha Allah sebagai Rabb, Islam sebagai agama dan Muhammad shallallahu 'alaihi wa sallam sebagai nabi.",
+   "note": "Dibaca 3x",
+   "source": "HR. Ahmad IV/337, Abu Dawud No. 5072, at-Tirmidzi No. 3389, Ibnu Majah No. 3870, an-Nasa'i dalam 'Amalul Yaum wal Lailah No. 4 dan Ibnus Sunni No. 68",
+   "ayah": null
+  },
+  {
+   "id": "e30371a69027",
+   "title": "Meminta Petunjuk Kepada Allah",
+   "arabic": "يَا حَيُّ يَا قَيُّوْمُ بِرَحْمَتِكَ أَسْتَغِيْثُ، وَأَصْلِحْ لِيْ شَأْنِيْ كُلَّهُ وَلاَ تَكِلْنِيْ إِلَى نَفْسِيْ طَرْفَةَ عَيْنٍ أَبَدًا",
+   "latin": "Yā hayyu yā qoyyum, bi rohmatika as taghīṡ, wa ash lih lī sya'nī kullahu wa lā takilnī ilā nafsī thorfata 'ainin abadan",
+   "meaning": "Wahai Rabb Yang Maha Hidup, wahai Rabb Yang Berdiri Sendiri (tidak butuh segala sesuatu), dengan rahmat-Mu aku minta pertolongan, perbaikilah segala urusanku dan jangan diserahkan kepadaku sekali pun sekejap mata (tanpa mendapat pertolongan dari-Mu).",
+   "note": "Dibaca 1x",
+   "source": "HR. an-Nasa'i dalam 'Amalul Yaum wal Lailah No. 575, dan al-Hakim 1/545, lihat Shahiih at-Targhiib wat Tarhiib 1/417 No. 661, Ash-shahiihah No. 227, hasan",
+   "ayah": null
+  },
+  {
+   "id": "fcb0ff9d2425",
+   "title": "Memasuki Pagi di atas Fitrah Islam",
+   "arabic": "أَصْبَحْنَا عَلَى فِطْرَةِ اْلإِسْلاَمِ وَعَلَى كَلِمَةِ اْلإِخْلاَصِ، وَعَلَى دِيْنِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِيْنَا إِبْرَاهِيْمَ، حَنِيْفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِيْنَ",
+   "latin": "Ash bahnā 'ala fithrotil islām wa 'alā kalimatil ikhlāsh, wa 'alā dīni nabiyyinā Muhammadin shallallahu 'alaihi wa sallam, wa 'alā millati abīna Ibrāhīma hanīfam muslimāw wa mā kāna minal musyrikin",
+   "meaning": "Di waktu pagi kami memegang agama Islam, kalimat ikhlas (kalimat syahadat), agama Nabi kami Muhammad shallallahu 'alaihi wa sallam, dan agama bapak kami Ibrahim, yang berdiri di atas jalan yang lurus, muslim dan tidak tergolong orang-orang musyrik.",
+   "note": "Dibaca 1x",
+   "source": "HR. Ahmad III/406, 407, ad-Darimi II/292 dan Ibnus Sunni dalam Amalul Yaum wal Lailah No. 34, Misykaatul Mashaabiih No. 2415, Shahiihal-Jaami'ish Shaghiir No. 4674, shahih",
+   "ayah": null
+  },
+  {
+   "id": "66a0c294a5b3",
+   "title": "Dzikir Tauhid",
+   "arabic": "لاَ إِلَـهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرُ",
+   "latin": "Lā ilāha illāllāh waḥdahu lā syarīka lah, lahul mulku walahul ḥamdu wa huwa 'alā kulli syai'in qadīr",
+   "meaning": "Tidak ada ilah yang berhak disembah selain Allah semata, tidak ada sekutu bagiNya. Bagi-Nya kerajaan dan segala pujian. Dia-lah yang berkuasa atas segala sesuatu.",
+   "note": "Dibaca 1x atau 10x di pagi hari, Dibaca 100x dalam sehari",
+   "source": "HR al-Bukhari No. 3293 dan 6403, Muslim IV/2071 No. 2691 (28), at-Tirmidzi No. 3468, Ibnu Majah No. 3798",
+   "ayah": null
+  },
+  {
+   "id": "23562274efb5",
+   "title": "Membaca Tasbih kepada Allah",
+   "arabic": "سُبْحَانَ اللهِ وَبِحَمْدِهِ عَدَدَ خَلْقَهِ وَرِضَى نَفْسِهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ",
+   "latin": "Subhanallahi wa bihamdihi 'adada khalqihi wa ridha nafsihi wa zinata 'arsyihi wa midada kalimatihi",
+   "meaning": "Maha Suci Allah, sebanyak makhluk-Nya, Maha Suci Allah sejauh kerelaan-Nya, Maha Suci Allah seberat timbangan 'Arsy-Nya, dan sebanyak tinta tulisan kalimat-Nya.",
+   "note": "Dibaca 3x",
+   "source": "HR. Muslim No. 2726. Syarah Muslim XVII/44. Dari Juwairiyah binti al-Harits radhiyallahu 'anhuma",
+   "ayah": null
+  },
+  {
+   "id": "34ebc88478ad",
+   "title": "Doa Memohon Ilmu yang Bermanfaat, Rezeki yang Baik, dan Amal yang Diterima",
+   "arabic": "اللَّهُمَّ إِنِّى أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلاً مُتَقَبَّلاً",
+   "latin": "Allahumma innī as'aluka 'ilman nāfi'a, wa rizqan thayyiba, wa 'amalan mutaqabbala",
+   "meaning": "Ya Allah, sungguh aku memohon kepada-Mu ilmu yang bermanfaat (bagi diriku dan orang lain), rizki yang halal dan amal yang diterima (di sisi-Mu dan mendapatkan ganjaran yang baik).",
+   "note": "Dibaca 1x",
+   "source": "HR. Ibnu Majah No. 925, Shahiih Ibni Majah 1/152 No. 753 Ibnus Sunni dalam 'Amalul Yaum wal Lailah No. 54, 110, dan Ahmad VI/294, 305, 318, 322. Dari Ummu Salamah, shahih",
+   "ayah": null
+  },
+  {
+   "id": "d94610b82084",
+   "title": "Tasbih dan Tahmid Harian",
+   "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+   "latin": "Subhānallahi wa bihamdihi",
+   "meaning": "Maha Suci Allah, aku memuji-Nya.",
+   "note": "Dibaca 100x",
+   "source": "HR. Muslim No. 2691 dan No. 2692, dari Abu Hurairah radhiyallahu 'anhu Syarah Muslim XVII/17-18, Shahiih at-Targhiib wat Tarhiib 1/413 No. 653",
+   "ayah": null
+  },
+  {
+   "id": "65edfee6454d",
+   "title": "Istighfar 100x Sehari",
+   "arabic": "أَسْتَغْفِرُ الله وَأَتُوْبُ إِلَيْهِ",
+   "latin": "Astaghfirullah wa atūbu ilaih",
+   "meaning": "Aku memohon ampunan kepada Allah dan bertaubat kepada-Nya.",
+   "note": "Dibaca 100x sehari",
+   "source": "HR. al-Bukhari/Fat-hul Baari XI/101 dan Muslim No. 2702",
+   "ayah": null
+  },
+  {
+   "id": "a53fa40224be",
+   "title": "Memasuki Sore dalam Kerajaan Allah dan Memohon Perlindungan dari-Nya",
+   "arabic": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ للهِ، وَالْحَمْدُ للهِ، لَا إِلَهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُبِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُبِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُبِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
+   "latin": "Amsaynā wa amsal mulku lillāh walḥamdu lillāh, lā ilāha illāllāh waḥdahu lā syarīka lah, lahul mulku walahul ḥamdu wa huwa 'alā kulli syai'in qadīr. Rabbī as'aluka khaira mā fī hażihil lailah wa khaira mā ba'dahā, wa a'ūżu bika min syarri mā fī hażihil lailah wa syarri mā ba'dahā. Rabbī a'ūżu bika minal kasali wa sū'il kibar. Rabbī a'ūżu bika min 'ażābin fin nāri wa 'ażābin fil qobri",
+   "meaning": "Kami telah memasuki waktu petang dan kerajaan hanya milik Allah, segala puji bagi Allah. Tidak ada ilah (yang berhak disembah) kecuali Allah semata, tiada sekutu bagi-Nya. Milik Allah kerajaan dan bagi-Nya pujian. Dia-lah Yang Mahakuasa atas segala sesuatu. Wahai Rabbku, aku mohon kepada-Mu kebaikan di malam ini dan kebaikan sesudahnya. Aku berlindung kepada-Mu dari kejahatan malam ini dan kejahatan sesudahnya. Wahai Rabbku, aku berlindung kepada-Mu dari kemalasan dan kejelekan di hari tua. Wahai Rabbku, aku berlindung kepada-Mu dari siksaan di neraka dan siksaan di kubur.",
+   "note": "Dibaca 1x",
+   "source": "HR. Muslim No. 2723 (75), Abu Dawud No. 5071, dan at-Tirmidzi 3390, shahih dari Abdullah Ibnu Mas'ud",
+   "ayah": null
+  },
+  {
+   "id": "e4dd582266a1",
+   "title": "Memasuki Sore dengan Memohon Rahmat Allah",
+   "arabic": "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا،وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيْرُ",
+   "latin": "Allahumma bika amsaynā wa bika ash bahnā wa bika nahyā wa bika namūtu wa ilaikal mashīr",
+   "meaning": "Ya Allah, dengan rahmat dan pertolongan-Mu kami memasuki waktu petang, dan dengan rahmat dan pertolongan-Mu kami memasuki waktu pagi. Dengan rahmat dan pertolongan-Mu kami hidup dan dengan kehendak-Mu kami mati. Dan kepada-Mu tempat kembali (bagi semua makhluk).",
+   "note": "Dibaca 1x",
+   "source": "HR. al-Bukhari dalam al-Abadul Mufrad No. 1199, lafadz ini adalah lafadz al-Bukhari at-Tirmidzi No. 3391, Abu Dawud No. 5068, Ahmad 11/354, Ibnu Majah No. 3868",
+   "ayah": null
+  },
+  {
+   "id": "58f789f9a9c7",
+   "title": "Memasuki Sore di atas Fitrah Islam",
+   "arabic": "أَمْسَيْنَا عَلَى فِطْرَةِ اْلإِسْلاَمِ وَعَلَى كَلِمَةِ اْلإِخْلاَصِ، وَعَلَى دِيْنِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِيْنَا إِبْرَاهِيْمَ، حَنِيْفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِيْنَ",
+   "latin": "Amsaynā 'ala fithrotil islām wa 'alā kalimatil ikhlāsh, wa 'alā dīni nabiyyinā Muhammadin shallallahu 'alaihi wa sallam, wa 'alā millati abīna Ibrāhīma hanīfam muslimāw wa mā kāna minal musyrikin",
+   "meaning": "Di waktu sore kami di atas fithrah agama Islam, kalimat ikhlas (kalimat syahadat), agama Nabi kami Muhammad shallallahu 'alaihi wa sallam, dan agama bapak kami Ibrahim, yang berdiri di atas jalan yang lurus, muslim dan tidak tergolong orang-orang musyrik.",
+   "note": "Dibaca 1x",
+   "source": "HR. Ahmad III/406, 407, ad-Darimi II/292 dan Ibnus Sunni dalam Amalul Yaum wal Lailah No. 34, Misykaatul Mashaabiih No. 2415, Shahiihal-Jaami'ish Shaghiir No. 4674, shahih",
+   "ayah": null
+  },
+  {
+   "id": "2f004375b058",
+   "title": "Dzikir Tauhid",
+   "arabic": "لاَ إِلَـهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرُ",
+   "latin": "Lā ilāha illāllāh waḥdahu lā syarīka lah, lahul mulku walahul ḥamdu wa huwa 'alā kulli syai'in qadīr",
+   "meaning": "Tidak ada ilah yang berhak disembah selain Allah semata, tidak ada sekutu bagiNya. Bagi-Nya kerajaan dan segala pujian. Dia-lah yang berkuasa atas segala sesuatu",
+   "note": "Dibaca 1x atau 10x di pagi hari, Dibaca 100x dalam sehari",
+   "source": "HR al-Bukhari No. 3293 dan 6403, Muslim IV/2071 No. 2691 (28), at-Tirmidzi No. 3468, Ibnu Majah No. 3798",
+   "ayah": null
+  },
+  {
+   "id": "c0cce90525bc",
+   "title": "Tasbih dan Tahmid Harian",
+   "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+   "latin": "Subhānallahi wa bihamdihi",
+   "meaning": "Maha Suci Allah, aku memuji-Nya",
+   "note": "Dibaca 100x",
+   "source": "HR. Muslim No. 2691 dan No. 2692, dari Abu Hurairah radhiyallahu 'anhu Syarah Muslim XVII/17-18, Shahiih at-Targhiib wat Tarhiib 1/413 No. 653",
+   "ayah": null
+  },
+  {
+   "id": "ea54ffc41bfd",
+   "title": "Istighfar 100x Sehari",
+   "arabic": "أَسْتَغْفِرُ الله وَأَتُوْبُ إِلَيْهِ",
+   "latin": "Astaghfirullah wa atūbu ilaih",
+   "meaning": "Aku memohon ampunan kepada Allah dan bertaubat kepada-Nya",
+   "note": "Dibaca 100x sehari",
+   "source": "HR. al-Bukhari/Fat-hul Baari XI/101 dan Muslim No. 2702",
+   "ayah": null
+  },
+  {
+   "id": "9de4a8c771ab",
+   "title": "Doa Memohon Perlindungan dari Keburukan Ciptaan Allah",
+   "arabic": "أَعُوْذُ بِكَلِمَاتِ اللهِ التَّآمَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+   "latin": "'aużu bi kalimātillahittāmāti min syarri ma khalaq",
+   "meaning": "Aku berlindung dengan kalimat-kalimat Allah yang sempurna, dari kejahatan sesuatu yang diciptakan-Nya.",
+   "note": "Dibaca 3x",
+   "source": "HR. Ahmad 11/290, an-Nasa'i dalam 'Amalul Yaum wal Lailah No. 596, Shahiih at-Targhiib wat Tarhiib 1/412 No. 652, Shahiih al-Jaami 'ish Shaghiir No. 6427",
+   "ayah": null
+  },
+  {
+   "id": "4baa178b4248",
+   "title": "Istighfar",
+   "arabic": "أَسْتَغْفِرُ اللَّهَ",
+   "latin": "Astaghfirullāh",
+   "meaning": "Aku minta ampun kepada Allah.",
+   "note": "Dibaca 3x",
+   "source": "HR. Muslim No. 591",
+   "ayah": null
+  },
+  {
+   "id": "34065b619957",
+   "title": "Allah yang Memberi Keselamatan",
+   "arabic": "اَللَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَاْلإِكْرَامِ",
+   "latin": "Allāhumma antas salām wa minkas salām tabārakta yā żal jalāli wal ikrām",
+   "meaning": "Ya Allah, Engkau pemberi keselamatan, dan dari-Mu keselaatan, Maha Suci Engkau, wahai tuhan yang pemilik keagungan dan kemuliaan.",
+   "note": "Dibaca 1x",
+   "source": "HR. Muslim No. 591",
+   "ayah": null
+  },
+  {
+   "id": "ad9b8163abad",
+   "title": "Allah yang Menghalangi dan yang Memberikan Segala Sesuatu",
+   "arabic": "لاَ إِلَـهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرُ، اَللَّهُمَّ لاَ مَانِعَ لِمَا أَعْطَيْتَ، وَلاَ مُعْطِيَ لِمَا مَنَعْتَ، وَلاَ يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",
+   "latin": "Lā ilāha illāllāh waḥdahu lā syarīka lah, lahul mulku wa lahul ḥamdu wa huwa 'alā kulli syai'in qadīr. Allāhumma lā māni'a limā a'thaita wa lā mu'ṭiya limā mana'ta wa lā yanfa'u żal jaddi minkaljaddu",
+   "meaning": "Tiada Rabb yang berhak disembah selain Allah yang Maha Esa, tidak ada sekutu bagi-Nya. Bagi-Nya puji dan bagi-Nya kerajaan. Dia Maha Kuasa atas segala sesuatu. Ya Allah, tidak ada yang mencegah apa yang Engkau berikan dan tidak ada yang memberi apa yang Engkau cegah. Tidak berguna kekayaan dan kemuliaan itu bagi pemiliknya (selain iman dan amal shalihnya yang menyelamatkan dari siksaan). Hanya dari-Mu kekayaan dan kemuliaan.",
+   "note": "Dibaca 1x",
+   "source": "HR. Bukhari No. 844 dan Muslim No. 593",
+   "ayah": null
+  },
+  {
+   "id": "2a799ac4c74a",
+   "title": "Allah yang Memiliki Segalanya dan yang Berhak Diibadahi",
+   "arabic": "لاَ إِلَـهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرُ. لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللهِ، لاَ إِلَـهَ إِلاَّ اللهُ، وَلاَ نَعْبُدُ إِلاَّ إِيَّاهُ، لَهُ النِّعْمَةُ وَلَهُ الْفَضْلُ وَلَهُ الثَّنَاءُ الْحَسَنُ، لاَ إِلَـهَ إِلاَّ اللهُ مُخْلِصِيْنَ لَهُ الدِّيْنَ وَلَوْ كَرِهَ الْكَافِرُوْنَ",
+   "latin": "Lā ilāha illāllāh waḥdahu lā syarīka lah. Lahul mulku wa lahul ḥamdu wa huwa 'alā kulli syai'in qadīr. Lā ḥawla wa lā quwwata illā billāh. Lā ilāha illāllāh wa lā na'budu illā iyyāh. Lahun ni'mah wa lahul faḍl wa lahuṡ ṡanāul ḥasan. Lā ilāha illāllāh mukhlishīna lahud dīn wa law karihal kāfirūn",
+   "meaning": "Tiada Rabb (yang berhak disembah) kecuali Allah, Yang Maha Esa, tidak ada sekutu bagi-Nya. Bagi-Nya kerajaan dan pujaan. Dia Mahakuasa atas segala sesuatu. Tidak ada daya dan kekuatan kecuali (dengan pertolongan) Allah. Tiada Rabb (yang hak disembah) kecuali Allah. Kami tidak menyembah kecuali kepada-Nya. Bagi-Nya nikmat, anugerah dan pujaan yang baik. Tiada Rabb (yang hak disembah) kecuali Allah, dengan memurnikan ibadah kepada-Nya, sekalipun orang-orang kafir sama benci.",
+   "note": "Dibaca 1x",
+   "source": "HR. Muslim No. 594",
+   "ayah": null
+  },
+  {
+   "id": "82400c153b1b",
+   "title": "Tasbih",
+   "arabic": "سُبْحَانَ اللهِ",
+   "latin": "Subḥānallāh",
+   "meaning": "Maha Suci Allah",
+   "note": "Dibaca 33x",
+   "source": null,
+   "ayah": null
+  },
+  {
+   "id": "2b1b34246006",
+   "title": "Tahmid",
+   "arabic": "الْحَمْدُ لِلَّهِ",
+   "latin": "Alhamdulillāh",
+   "meaning": "Segala puji bagi Allah",
+   "note": "Dibaca 33x",
+   "source": null,
+   "ayah": null
+  },
+  {
+   "id": "542418aae3f1",
+   "title": "Takbir",
+   "arabic": "اللهُ أَكْبَرُ",
+   "latin": "Allāhu akbar",
+   "meaning": "Allah Maha Besar",
+   "note": "Dibaca 33x",
+   "source": null,
+   "ayah": null
+  },
+  {
+   "id": "f259b1d33d12",
+   "title": "Tidak Ada Sekutu Bagi Allah dan Baginyalah Segala Sesuatu",
+   "arabic": "لاَ إِلَـهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرُ",
+   "latin": "Lā ilāha illāllāh waḥda, lā syarīka lah. Lahul mulku wa lahul ḥamdu wa huwa 'alā kulli syai'in qadīr",
+   "meaning": "Tidak ada Rabb (yang berhak disembah) kecuali Allah Yang Maha Esa, tidak ada sekutu bagi-Nya. Bagi-Nya kerajaan. Bagi-Nya pujaan. Dia-lah Yang Mahakuasa atas segala sesuatu.",
+   "note": "Dibaca 1x",
+   "source": "Syarh Shahih Muslim, 5: 84",
+   "ayah": null
+  },
+  {
+   "id": "02bbaa0b3a55",
+   "title": "Ayat al-Kursi",
+   "arabic": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ",
+   "latin": "Allāhu lā ilāha illā huwalḥayyul qayyụm, lā ta`khużuhụ sinatuw wa lā na`ụm, lahụ mā fis samāwāti wa mā fil arḍ, man żallażī yasyfa'u 'indahū illā bi`iżnih, ya'lamu mā baina aidīhim wa mā khalfahum, wa lā yuḥīṭụna bisyai`im min 'ilmihī illā bimā syā`, wasi'a kursiyyuhus samāwāti wal arḍ, wa lā ya`ụduhụ ḥifẓuhumā, wa huwal 'aliyyul 'aẓīm",
+   "meaning": "Allah, tidak ada Tuhan (yang berhak disembah) melainkan Dia Yang Hidup kekal lagi terus menerus mengurus (makhluk-Nya); tidak mengantuk dan tidak tidur. Kepunyaan-Nya apa yang di langit dan di bumi. Tiada yang dapat memberi syafa'at di sisi Allah tanpa izin-Nya? Allah mengetahui apa-apa yang di hadapan mereka dan di belakang mereka, dan mereka tidak mengetahui apa-apa dari ilmu Allah melainkan apa yang dikehendaki-Nya. Kursi Allah meliputi langit dan bumi. Dan Allah tidak merasa berat memelihara keduanya, dan Allah Maha Tinggi lagi Maha Besar.",
+   "note": "Dibaca 1x",
+   "source": "HR. an-Nasai dalam Al-Kubro 9: 44. Hadits ini dinyatakan shahih oleh Ibnu Hibban, sebagaimana disebut oleh Ibnu Hajar dalam Bulughul Maram",
+   "ayah": null
+  },
+  {
+   "id": "a7a9143fdc1d",
+   "title": "Al-Ikhlas",
+   "arabic": "قُلْ هُوَ ٱللَّهُ أَحَدٌ ۝١ ٱللَّهُ ٱلصَّمَدُ ۝٢ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝٣ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ ۝٤",
+   "latin": "Qul huwallāhu aḥad (1) Allāhuṣ ṣamad (2) lam yalid wa lam yụlad (3) wa lam yakul lahụ kufuwan aḥad (4)",
+   "meaning": "Katakanlah: \"Dialah Allah, Yang Maha Esa. Allah adalah Tuhan yang bergantung kepada-Nya segala sesuatu. Dia tiada beranak dan tidak pula diperanakkan, dan tidak ada seorangpun yang setara dengan Dia\".",
+   "note": "Dibaca 3x",
+   "source": "HR. Abu Dawud No. 1523 dan an-Nasa'i No. 1337. Al Hafizh Abu Thohir mengatakan bahwa sanad hadits ini hasan",
+   "ayah": null
+  },
+  {
+   "id": "3988957d5fd1",
+   "title": "Al-Falaq",
+   "arabic": "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ ۝١ مِن شَرِّ مَا خَلَقَ ۝٢ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝٣ وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ ۝٤ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ۝٥",
+   "latin": "Qul a'ụżu birabbil falaq (1) min syarri mā khalaq (2) wa min syarri gāsiqin iżā waqab (3) wa min syarrin naffāṡāti fil 'uqad (4) wa min syarri ḥāsidin iżā ḥasad (5)",
+   "meaning": "Katakanlah: \"Aku berlindung kepada Tuhan Yang Menguasai subuh, dari kejahatan makhluk-Nya, dan dari kejahatan malam apabila telah gelap gulita, dan dari kejahatan wanita-wanita tukang sihir yang menghembus pada buhul-buhul, dan dari kejahatan pendengki bila ia dengki\".",
+   "note": "Dibaca 3x",
+   "source": "HR. Abu Dawud No. 1523 dan an-Nasa'i No. 1337. Al Hafizh Abu Thohir mengatakan bahwa sanad hadits ini hasan",
+   "ayah": null
+  },
+  {
+   "id": "17d075dbb4e0",
+   "title": "An-Naas",
+   "arabic": "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ ۝١ مَلِكِ ٱلنَّاسِ ۝٢ إِلَٰهِ ٱلنَّاسِ ۝٣ مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ۝٤ ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ ۝٥ مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ ۝٦",
+   "latin": "Qul a'ụżu birabbin nās (1) malikin nās (2) ilāhin nās (3) min syarril waswāsil khannās (4) allażī yuwaswisu fī ṣudụrin nās (5) minal jinnati wan nās (6)",
+   "meaning": "Katakanlah: “Aku berlindung kepada Tuhan (yang memelihara dan menguasai) manusia. (1) Raja manusia. (2) Sembahan manusia. (3) Dari kejahatan (bisikan) syaitan yang biasa bersembunyi, (4) yang membisikkan (kejahatan) ke dalam dada manusia, (5) dari (golongan) jin dan manusia. (6)",
+   "note": "Dibaca 3x",
+   "source": "HR. Abu Dawud No. 1523 dan an-Nasa'i No. 1337. Al Hafizh Abu Thohir mengatakan bahwa sanad hadits ini hasan",
+   "ayah": null
+  },
+  {
+   "id": "827cfa35d18b",
+   "title": "Doa Meminta Ilmu Yang Bermanfaat, Rezeki yang Baik, dan Amal yang Diterima",
+   "arabic": "اللَّهُمَّ إِنِّى أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلاً مُتَقَبَّلاً",
+   "latin": "Allahumma innī as'aluka 'ilman nāfi'a, wa rizqan thayyiba, wa 'amalan mutaqabbala",
+   "meaning": "Ya Allah, sungguh aku memohon kepada-Mu ilmu yang bermanfaat (bagi diriku dan orang lain), rizki yang halal dan amal yang diterima (di sisi-Mu dan mendapatkan ganjaran yang baik).",
+   "note": "Dibaca 1x setelah salam dari shalat Shubuh",
+   "source": "HR. Ibnu Majah No. 925 dan Ahmad 6: 305, 322. Al-Hafizh Abu Thohir mengatakan bahwa hadits ini shahih",
+   "ayah": null
+  },
+  {
+   "id": "1c7e86c30044",
+   "title": "QS. Al-Isra': 23",
+   "arabic": "وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوٓا۟ إِلَّآ إِيَّاهُ وَبِٱلْوَٰلِدَيْنِ إِحْسَٰنًا إِمَّا يَبْلُغَنَّ عِندَكَ ٱلْكِبَرَ أَحَدُهُمَآ أَوْ كِلَاهُمَا فَلَا تَقُل لَّهُمَآ أُفٍّ وَلَا تَنْهَرْهُمَا وَقُل لَّهُمَا قَوْلًا كَرِيمًا",
+   "latin": null,
+   "meaning": null,
+   "note": null,
+   "source": "QS. Al-Isra': 23",
+   "ayah": "17:23"
+  },
+  {
+   "id": "649807761988",
+   "title": "QS. Ali 'Imran: 134",
+   "arabic": "ٱلَّذِينَ يُنفِقُونَ فِى ٱلسَّرَّآءِ وَٱلضَّرَّآءِ وَٱلْكَٰظِمِينَ ٱلْغَيْظَ وَٱلْعَافِينَ عَنِ ٱلنَّاسِ وَٱللَّهُ يُحِبُّ ٱلْمُحْسِنِينَ",
+   "latin": null,
+   "meaning": null,
+   "note": null,
+   "source": "QS. Ali 'Imran: 134",
+   "ayah": "3:134"
+  },
+  {
+   "id": "6f8608560a1d",
+   "title": "QS. Luqman: 14",
+   "arabic": "وَوَصَّيْنَا ٱلْإِنسَٰنَ بِوَٰلِدَيْهِ حَمَلَتْهُ أُمُّهُۥ وَهْنًا عَلَىٰ وَهْنٍ وَفِصَٰلُهُۥ فِى عَامَيْنِ أَنِ ٱشْكُرْ لِى وَلِوَٰلِدَيْكَ إِلَىَّ ٱلْمَصِيرُ",
+   "latin": null,
+   "meaning": null,
+   "note": null,
+   "source": "QS. Luqman: 14",
+   "ayah": "31:14"
+  },
+  {
+   "id": "f4d5076a14b6",
+   "title": "QS. Al-Hujurat: 11",
+   "arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا يَسْخَرْ قَوْمٌ مِّن قَوْمٍ عَسَىٰٓ أَن يَكُونُوا۟ خَيْرًا مِّنْهُمْ وَلَا نِسَآءٌ مِّن نِّسَآءٍ عَسَىٰٓ أَن يَكُنَّ خَيْرًا مِّنْهُنَّ وَلَا تَلْمِزُوٓا۟ أَنفُسَكُمْ وَلَا تَنَابَزُوا۟ بِٱلْأَلْقَٰبِ بِئْسَ ٱلِٱسْمُ ٱلْفُسُوقُ بَعْدَ ٱلْإِيمَٰنِ وَمَن لَّمْ يَتُبْ فَأُو۟لَٰٓئِكَ هُمُ ٱلظَّٰلِمُونَ",
+   "latin": null,
+   "meaning": null,
+   "note": null,
+   "source": "QS. Al-Hujurat: 11",
+   "ayah": "49:11"
+  },
+  {
+   "id": "3584d380643f",
+   "title": "QS. Al-Baqarah: 263",
+   "arabic": "قَوْلٌ مَّعْرُوفٌ وَمَغْفِرَةٌ خَيْرٌ مِّن صَدَقَةٍ يَتْبَعُهَآ أَذًى وَٱللَّهُ غَنِىٌّ حَلِيمٌ",
+   "latin": null,
+   "meaning": null,
+   "note": null,
+   "source": "QS. Al-Baqarah: 263",
+   "ayah": "2:263"
+  },
+  {
+   "id": "590e2f0eefd3",
+   "title": "QS. Al-'Ankabut: 8",
+   "arabic": "وَوَصَّيْنَا ٱلْإِنسَٰنَ بِوَٰلِدَيْهِ حُسْنًا وَإِن جَٰهَدَاكَ لِتُشْرِكَ بِى مَا لَيْسَ لَكَ بِهِۦ عِلْمٌ فَلَا تُطِعْهُمَآ إِلَىَّ مَرْجِعُكُمْ فَأُنَبِّئُكُم بِمَا كُنتُمْ تَعْمَلُونَ",
+   "latin": null,
+   "meaning": null,
+   "note": null,
+   "source": "QS. Al-'Ankabut: 8",
+   "ayah": "29:8"
+  },
+  {
+   "id": "6e5ba6f2cc67",
+   "title": "QS. Al-Hujurat: 12",
+   "arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱجْتَنِبُوا۟ كَثِيرًا مِّنَ ٱلظَّنِّ إِنَّ بَعْضَ ٱلظَّنِّ إِثْمٌ وَلَا تَجَسَّسُوا۟ وَلَا يَغْتَب بَّعْضُكُم بَعْضًا أَيُحِبُّ أَحَدُكُمْ أَن يَأْكُلَ لَحْمَ أَخِيهِ مَيْتًا فَكَرِهْتُمُوهُ وَٱتَّقُوا۟ ٱللَّهَ إِنَّ ٱللَّهَ تَوَّابٌ رَّحِيمٌ",
+   "latin": null,
+   "meaning": null,
+   "note": null,
+   "source": "QS. Al-Hujurat: 12",
+   "ayah": "49:12"
+  },
+  {
+   "id": "30945bb13fe0",
+   "title": "QS. Luqman: 18",
+   "arabic": "وَلَا تُصَعِّرْ خَدَّكَ لِلنَّاسِ وَلَا تَمْشِ فِى ٱلْأَرْضِ مَرَحًا إِنَّ ٱللَّهَ لَا يُحِبُّ كُلَّ مُخْتَالٍ فَخُورٍ",
+   "latin": null,
+   "meaning": null,
+   "note": null,
+   "source": "QS. Luqman: 18",
+   "ayah": "31:18"
+  },
+  {
+   "id": "4e0ad62a29fd",
+   "title": "QS. An-Nisa': 36",
+   "arabic": "وَٱعْبُدُوا۟ ٱللَّهَ وَلَا تُشْرِكُوا۟ بِهِۦ شَيْـًٔا وَبِٱلْوَٰلِدَيْنِ إِحْسَٰنًا وَبِذِى ٱلْقُرْبَىٰ وَٱلْيَتَٰمَىٰ وَٱلْمَسَٰكِينِ وَٱلْجَارِ ذِى ٱلْقُرْبَىٰ وَٱلْجَارِ ٱلْجُنُبِ وَٱلصَّاحِبِ بِٱلْجَنۢبِ وَٱبْنِ ٱلسَّبِيلِ وَمَا مَلَكَتْ أَيْمَٰنُكُمْ إِنَّ ٱللَّهَ لَا يُحِبُّ مَن كَانَ مُخْتَالًا فَخُورًا",
+   "latin": null,
+   "meaning": null,
+   "note": null,
+   "source": "QS. An-Nisa': 36",
+   "ayah": "4:36"
+  },
+  {
+   "id": "65619d575bf7",
+   "title": "QS. Fussilat: 34",
+   "arabic": "وَلَا تَسْتَوِى ٱلْحَسَنَةُ وَلَا ٱلسَّيِّئَةُ ٱدْفَعْ بِٱلَّتِى هِىَ أَحْسَنُ فَإِذَا ٱلَّذِى بَيْنَكَ وَبَيْنَهُۥ عَدَٰوَةٌ كَأَنَّهُۥ وَلِىٌّ حَمِيمٌ",
+   "latin": null,
+   "meaning": null,
+   "note": null,
+   "source": "QS. Fussilat: 34",
+   "ayah": "41:34"
+  },
+  {
+   "id": "46dd8eb0f1e9",
+   "title": "QS. Al-Hujurat: 13",
+   "arabic": "يَٰٓأَيُّهَا ٱلنَّاسُ إِنَّا خَلَقْنَٰكُم مِّن ذَكَرٍ وَأُنثَىٰ وَجَعَلْنَٰكُمْ شُعُوبًا وَقَبَآئِلَ لِتَعَارَفُوٓا۟ إِنَّ أَكْرَمَكُمْ عِندَ ٱللَّهِ أَتْقَىٰكُمْ إِنَّ ٱللَّهَ عَلِيمٌ خَبِيرٌ",
+   "latin": null,
+   "meaning": null,
+   "note": null,
+   "source": "QS. Al-Hujurat: 13",
+   "ayah": "49:13"
+  },
+  {
+   "id": "40356a4bb480",
+   "title": "QS. An-Nahl: 90",
+   "arabic": "إِنَّ ٱللَّهَ يَأْمُرُ بِٱلْعَدْلِ وَٱلْإِحْسَٰنِ وَإِيتَآئِ ذِى ٱلْقُرْبَىٰ وَيَنْهَىٰ عَنِ ٱلْفَحْشَآءِ وَٱلْمُنكَرِ وَٱلْبَغْىِ يَعِظُكُمْ لَعَلَّكُمْ تَذَكَّرُونَ",
+   "latin": null,
+   "meaning": null,
+   "note": null,
+   "source": "QS. An-Nahl: 90",
+   "ayah": "16:90"
+  },
+  {
+   "id": "8f11d6e932d0",
+   "title": "QS. Al-Baqarah: 83",
+   "arabic": "وَإِذْ أَخَذْنَا مِيثَٰقَ بَنِىٓ إِسْرَٰٓءِيلَ لَا تَعْبُدُونَ إِلَّا ٱللَّهَ وَبِٱلْوَٰلِدَيْنِ إِحْسَانًا وَذِى ٱلْقُرْبَىٰ وَٱلْيَتَٰمَىٰ وَٱلْمَسَٰكِينِ وَقُولُوا۟ لِلنَّاسِ حُسْنًا وَأَقِيمُوا۟ ٱلصَّلَوٰةَ وَءَاتُوا۟ ٱلزَّكَوٰةَ ثُمَّ تَوَلَّيْتُمْ إِلَّا قَلِيلًا مِّنكُمْ وَأَنتُم مُّعْرِضُونَ",
+   "latin": null,
+   "meaning": null,
+   "note": null,
+   "source": "QS. Al-Baqarah: 83",
+   "ayah": "2:83"
+  },
+  {
+   "id": "9d7d0b78f60e",
+   "title": "QS. Luqman: 17",
+   "arabic": "يَٰبُنَىَّ أَقِمِ ٱلصَّلَوٰةَ وَأْمُرْ بِٱلْمَعْرُوفِ وَٱنْهَ عَنِ ٱلْمُنكَرِ وَٱصْبِرْ عَلَىٰ مَآ أَصَابَكَ إِنَّ ذَٰلِكَ مِنْ عَزْمِ ٱلْأُمُورِ",
+   "latin": null,
+   "meaning": null,
+   "note": null,
+   "source": "QS. Luqman: 17",
+   "ayah": "31:17"
+  }
+ ]
+}
