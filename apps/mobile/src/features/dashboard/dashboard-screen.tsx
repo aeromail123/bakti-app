@@ -59,11 +59,11 @@ export function DashboardScreen() {
       </View>
       <NextPrayerCard />
       <TileGrid>
+        <Tile compact href="/tools/quran" icon="book-open" title="Al-Qur'an" />
         <Tile compact href="/tools/prayer" icon="clock" title="Shalat" />
         <Tile compact href="/tools/qibla" icon="compass" title="Kiblat" />
         <Tile compact href="/tools/tasbih" icon="plus-circle" title="Tasbih" />
-        <Tile compact href="/tools/doa" icon="book-open" title="Doa" />
-        <Tile compact href="/tools/hijri" icon="calendar" title="Hijriah" />
+        <Tile compact href="/tools/doa" icon="message-circle" title="Doa" />
         <Tile compact href="/growth/planner" icon="sun" title="Planner" />
       </TileGrid>
       <DailyWisdom />
