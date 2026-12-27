@@ -8,18 +8,24 @@ import { pickOfDay, searchDevotions, type Devotion, type DevotionCategory } from
 const library = JSON.parse(readFileSync(new URL('./library.json', import.meta.url), 'utf8')) as { categories: DevotionCategory[]; wisdom: string[]; items: Devotion[] };
 
 test('id sama dengan sidik jari isinya, jadi teks yang berubah kehilangan persetujuan', () => {
-  for (const { id, title, arabic, latin, meaning, note, source, ayah } of library.items) {
-    assert.equal(id, createHash('sha256').update(JSON.stringify([title, arabic, latin, meaning, note, source, ayah])).digest('hex').slice(0, 12), title);
+  for (const { id, title, arabic, latin, meaning, note, source, ayah, quote } of library.items) {
+    assert.equal(id, createHash('sha256').update(JSON.stringify([title, arabic, latin, meaning, note, source, ayah, quote])).digest('hex').slice(0, 12), title);
   }
 });
 
-test('setiap teks punya kategori, teks Arab, dan arti atau rujukan ayat', () => {
+test('setiap teks punya kategori serta isi yang lengkap', () => {
   const used = new Set([...library.categories.flatMap((category) => category.items), ...library.wisdom]);
   assert.equal(new Set(library.items.map((item) => item.id)).size, library.items.length);
   assert.deepEqual(used, new Set(library.items.map((item) => item.id)));
   for (const item of library.items) {
-    assert.match(item.arabic, /[\u0621-\u064a]/, item.title);
-    assert.ok(item.meaning ?? item.ayah, item.title);
+    if (library.wisdom.includes(item.id)) {
+      // Singkat agar intinya langsung tertangkap di Beranda.
+      assert.ok(item.quote && item.quote.length <= 120, item.title);
+      assert.equal(item.arabic === null, item.ayah === null, item.title);
+    } else {
+      assert.match(item.arabic ?? '', /[\u0621-\u064a]/, item.title);
+      assert.ok(item.meaning ?? item.ayah, item.title);
+    }
   }
 });
 

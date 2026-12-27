@@ -1,7 +1,8 @@
 export type Devotion = {
   id: string;
   title: string;
-  arabic: string;
+  /** Null hanya untuk kata penyemangat. */
+  arabic: string | null;
   latin: string | null;
   /** Null berarti artinya dimuat dari terjemahan ayat di `ayah`. */
   meaning: string | null;
@@ -10,6 +11,8 @@ export type Devotion = {
   source: string | null;
   /** Mis. "17:24"; seluruh ayat atau sebagiannya. */
   ayah: string | null;
+  /** Kalimat singkat untuk Hikmah hari ini: intisari ayat, atau kata penyemangat bila `ayah` kosong. */
+  quote: string | null;
 };
 export type DevotionCategory = { key: string; kind: 'dua' | 'dhikr'; name: string; items: string[] };
 export type Decision = 'approved' | 'rejected';

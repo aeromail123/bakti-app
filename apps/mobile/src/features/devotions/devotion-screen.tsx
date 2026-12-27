@@ -26,7 +26,7 @@ export function DevotionScreen() {
   const router = useRouter();
   const state = useDevotions();
   return (
-    <Screen title="Bacaan" back="/tools/doa" width="reading">
+    <Screen title={state.data?.wisdom.some((wisdom) => wisdom.id === id) ? 'Hikmah' : 'Bacaan'} back="/tools/doa" width="reading">
       <AsyncView state={state}>
         {({ all, favorites, categories }) => {
           const item = all.find((devotion) => devotion.id === id);
@@ -61,16 +61,25 @@ function Reading({ item, favorite, reload }: { item: ReviewedDevotion; favorite:
         <View style={styles.tags}>
           <ReviewTag decision={item.decision} />
         </View>
+        {item.quote && item.ayah && (
+          <View>
+            <Text variant="label">Intisari</Text>
+            <Text>{item.quote}</Text>
+            <Text variant="helper">Ringkasan makna, bukan terjemahan ayat.</Text>
+          </View>
+        )}
         {item.note && <Text variant="label">{item.note}</Text>}
-        <ArabicText size={30}>{item.arabic}</ArabicText>
+        {item.arabic && <ArabicText size={30}>{item.arabic}</ArabicText>}
         {item.latin && <Text style={styles.latin}>{item.latin}</Text>}
-        <View>
-          <Text variant="label">{item.meaning ? 'Arti' : 'Arti ayat lengkap'}</Text>
-          {item.meaning ? <Text>{item.meaning}</Text> : item.ayah && <AyahMeaning ayah={item.ayah} />}
-        </View>
+        {(item.meaning || item.ayah) && (
+          <View>
+            <Text variant="label">{item.meaning ? 'Arti' : 'Arti ayat lengkap'}</Text>
+            {item.meaning ? <Text>{item.meaning}</Text> : item.ayah && <AyahMeaning ayah={item.ayah} />}
+          </View>
+        )}
         <View>
           <Text variant="label">Rujukan</Text>
-          <Text>{item.source ?? 'Belum dicantumkan di sumbernya.'}</Text>
+          <Text>{item.source ?? (item.arabic ? 'Belum dicantumkan di sumbernya.' : 'Ditulis untuk BAKTI-QU. Bukan kutipan ayat, hadis, atau perkataan tokoh.')}</Text>
         </View>
         {failure && <Notice tone="error">{failure.message}</Notice>}
         <Button title={favorite ? 'Hapus dari favorit' : 'Simpan ke favorit'} variant="secondary" onPress={() => void toggleFavorite()} />
@@ -96,7 +105,7 @@ function ReviewPanel({ item, reload }: { item: ReviewedDevotion; reload: () => P
     <Card style={styles.card}>
       <Text variant="subheading">Pemeriksaan guru</Text>
       <Text variant="helper">
-        Status: {reviewLabel(item.decision)}. Periksa teks Arab dan harakatnya, bacaan latin, arti, jumlah bacaan, dan rujukannya. Setelah disetujui, bacaan ini tampil
+        Status: {reviewLabel(item.decision)}. {item.quote ? 'Periksa apakah kalimatnya sesuai dengan makna ayat dan pantas disampaikan.' : 'Periksa teks Arab dan harakatnya, bacaan latin, arti, jumlah bacaan, dan rujukannya.'} Setelah disetujui, bacaan ini tampil
         untuk semua pengguna.
       </Text>
       {failure && <Notice tone="error">{failure.message}</Notice>}

@@ -3,17 +3,15 @@ import { StyleSheet, View } from 'react-native';
 import { Card } from '@/components/ui/card';
 import { Text } from '@/components/ui/text';
 import { TextLink } from '@/components/ui/text-link';
-import { spacing } from '@/constants/theme';
-import { ArabicText, useArabicFont } from '@/features/quran/arabic-text';
+import { colors, fonts, spacing } from '@/constants/theme';
 import { todayIso } from '@/lib/date';
 
-import { AyahMeaning, ReviewTag } from './devotion-parts';
+import { ReviewTag } from './devotion-parts';
 import { pickOfDay } from './rules';
 import { useDevotions } from './use-devotions';
 
 /** Hikmah harian di Beranda. Tidak tampil bila belum ada yang disetujui atau gagal dimuat. */
 export function DailyWisdom() {
-  useArabicFont();
   const item = pickOfDay(useDevotions().data?.wisdom ?? [], todayIso());
   if (!item) return null;
   return (
@@ -22,16 +20,20 @@ export function DailyWisdom() {
         <Text variant="subheading">Hikmah hari ini</Text>
         <ReviewTag decision={item.decision} />
       </View>
-      <ArabicText size={24}>{item.arabic}</ArabicText>
-      {item.meaning ? <Text>{item.meaning}</Text> : item.ayah && <AyahMeaning ayah={item.ayah} />}
-      <TextLink href={`/tools/doa/${item.id}`} aria-label={`Buka ${item.title}`}>
-        {item.source}
-      </TextLink>
+      <Text style={styles.quote}>{item.quote}</Text>
+      {item.ayah ? (
+        <TextLink href={`/tools/doa/${item.id}`} aria-label={`Baca ayat ${item.source}`}>
+          Intisari {item.source} · Baca ayatnya
+        </TextLink>
+      ) : (
+        <Text variant="helper">Kata penyemangat BAKTI-QU</Text>
+      )}
     </Card>
   );
 }
 
 const styles = StyleSheet.create({
+  quote: { fontFamily: fonts.semibold, fontSize: 19, lineHeight: 29, color: colors.primaryDark },
   card: { gap: spacing.md, padding: spacing.xl },
   head: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
 });

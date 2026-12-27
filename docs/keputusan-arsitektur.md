@@ -95,6 +95,6 @@ Sumber data: kabupaten/kota dan batas kecamatan dari `cahyadsn/wilayah` dan `cah
 63. **Teks doa berada di aplikasi, persetujuannya di database.** `features/devotions/library.json` disalin dari dua-dhikr (MIT) dan Tanzil; lihat README di folder itu. `id` adalah sidik jari isi, sehingga teks yang berubah otomatis kembali ke "belum diperiksa".
 64. **Pengguna hanya melihat yang disetujui** peninjau konten (`review_devotion`, tercatat di audit). Di pratinjau semuanya tampil dengan tanda "Belum diperiksa guru", memakai penanda `EXPO_PUBLIC_SHOW_DESIGN_SYSTEM` yang tidak dinyalakan di production.
 65. **Keutamaan (fawaid) tidak disalin** karena banyak yang tanpa rujukan. Perbaikan teks dilakukan lewat kode, bukan panel, agar perubahan terlacak.
-66. **Hikmah harian** hanya ayat Al-Qur'an, dipilih menurut tanggal, dan mengikuti pemeriksaan yang sama.
+66. **Hikmah harian** adalah satu kalimat singkat (maks. 120 huruf): intisari ayat bergantian dengan kata penyemangat umum. Intisari selalu menautkan ayat lengkapnya dan disebut bukan terjemahan. Mengikuti pemeriksaan yang sama.
 67. **Jalur belajar** hanya mengurutkan materi yang sudah terbit; kemajuannya memakai `learning_progress` yang sudah ada.
 68. Kebijakan privasi perlu menyebut doa favorit sebelum rilis (versi dinaikkan bersama migration baru).

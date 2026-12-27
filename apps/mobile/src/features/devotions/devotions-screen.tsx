@@ -25,7 +25,7 @@ export function DevotionsScreen() {
   );
 }
 
-function Library({ categories, favorites, all }: Devotions) {
+function Library({ categories, favorites }: Devotions) {
   const router = useRouter();
   const [query, setQuery] = useState('');
   if (!categories.length) {
@@ -35,7 +35,7 @@ function Library({ categories, favorites, all }: Devotions) {
       </Card>
     );
   }
-  const found = searchDevotions(all, query);
+  const found = searchDevotions([...new Map(categories.flatMap(({ items }) => items).map((item) => [item.id, item])).values()], query);
   const group = (kind: 'dua' | 'dhikr', title: string, icon: 'book-open' | 'sunrise') => {
     const items = categories.filter((category) => category.kind === kind);
     if (!items.length) return null;
