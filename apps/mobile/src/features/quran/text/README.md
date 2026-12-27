@@ -17,3 +17,7 @@ Asal salinan: versi 1.1 dari paket npm `@hududed/ground-truth-mcp` 0.3.1, diband
 karakter dengan salinan 1.0.2 yang masih memuat catatan hak cipta Tanzil. Ke-322 perbedaannya sama
 persis dengan daftar perubahan resmi 1.0.2 ke 1.1 (https://tanzil.net/docs/text_updates).
 Sebelum rilis, unduh ulang dari tanzil.net dan cocokkan checksumnya.
+
+**Kekurangan yang diketahui (27 Desember 2026):** salinan ini tidak memuat tanda waqaf. Huruf dan harakatnya sudah
+cocok dengan salinan Tanzil ketiga (1.0.2 dengan tanda waqaf). Ganti dengan berkas resmi dari https://tanzil.net/download/
+(Uthmani, "Include pause marks", "Include sajdah signs", Text with aya numbers), lalu perbarui checksum di uji.

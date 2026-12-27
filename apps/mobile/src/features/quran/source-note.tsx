@@ -19,7 +19,7 @@ export function QuranSourceNote({ audio = false }: { audio?: boolean }) {
       ) : (
         <>
           <Text variant="helper">
-            Teks Arab: {link('Tanzil Project', 'https://tanzil.net')}, Uthmani 1.1, mengikuti Mushaf Madinah. Tanda baca dan waqafnya berbeda dari Mushaf Standar Indonesia.
+            Teks Arab: {link('Tanzil Project', 'https://tanzil.net')}, Uthmani 1.1, mengikuti Mushaf Madinah. Tanda waqaf belum ditampilkan, jadi berhentilah mengikuti mushaf atau gurumu.
           </Text>
           <Text variant="helper">Terjemahan: Kementerian Agama RI, lewat {link('AlQuran.cloud', 'https://alquran.cloud')}. Butuh koneksi internet.</Text>
         </>
