@@ -1,11 +1,10 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Platform, Pressable, StyleSheet, useWindowDimensions, Vibration, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Checkbox } from '@/components/ui/checkbox';
 import { ChipTabs } from '@/components/ui/chip-tabs';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { ListRow } from '@/components/ui/list-row';
@@ -22,9 +21,7 @@ import { useBreakpoint } from '@/lib/use-breakpoint';
 
 import { saveSession } from './tasbih-service';
 import { MAX_COUNT, newSessionId, PHRASES, startProgress, tasbihStore, TARGETS, type TasbihProgress } from './tasbih-store';
-
-/** iPhone tidak menyediakan getaran singkat untuk web, dan getaran bawaannya terlalu panjang untuk tiap hitungan. */
-const canVibrate = Platform.OS === 'android' || (Platform.OS === 'web' && typeof navigator !== 'undefined' && 'vibrate' in navigator);
+import { detectVibration, vibrateOnce, VibrationCard } from './vibration-card';
 
 export function TasbihScreen() {
   const { userId } = useAccount();
@@ -41,6 +38,7 @@ function Counter({ progress }: { progress: TasbihProgress }) {
   const router = useRouter();
   const wide = useBreakpoint() === 'desktop';
   const [custom, setCustom] = useState(!PHRASES.some((phrase) => phrase === progress.dhikr));
+  const [vibration] = useState(detectVibration);
   const [resetting, setResetting] = useState(false);
   const [saving, setSaving] = useState(false);
   const [failure, setFailure] = useState<Failure | null>(null);
@@ -54,7 +52,7 @@ function Counter({ progress }: { progress: TasbihProgress }) {
     if (count >= MAX_COUNT) return;
     setFinished(null);
     update({ count: count + 1 });
-    if (canVibrate && vibrate) Vibration.vibrate(count + 1 === target ? 200 : 20);
+    if (vibration === 'ready' && vibrate) vibrateOnce(count + 1 === target);
   };
   const restart = () => update({ count: 0, sessionId: newSessionId() });
   const finish = async () => {
@@ -119,12 +117,8 @@ function Counter({ progress }: { progress: TasbihProgress }) {
           value={String(target)}
           onChange={(value) => update({ target: value === 'null' ? null : Number(value) })}
         />
-        {canVibrate && (
-          <Checkbox label="Getar setiap hitungan" checked={vibrate} onChange={(checked) => update({ vibrate: checked })}>
-            Getar setiap hitungan
-          </Checkbox>
-        )}
       </Card>
+      <VibrationCard support={vibration} checked={vibrate} onChange={(checked) => update({ vibrate: checked })} />
       <Card>
         <ListRow link icon="clock" title="Riwayat" description="Hanya kamu yang bisa melihatnya" onPress={() => router.navigate('/tools/tasbih/history')} />
       </Card>
