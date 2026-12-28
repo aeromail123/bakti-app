@@ -109,3 +109,4 @@ Branch `tahap-cd-quran` **jangan digabung ke `main`** sebelum: LPMQ menjawab soa
 66. **Hikmah harian** adalah satu kalimat singkat (maks. 120 huruf): intisari ayat bergantian dengan kata penyemangat umum. Intisari selalu menautkan ayat lengkapnya dan disebut bukan terjemahan. Mengikuti pemeriksaan yang sama.
 67. **Jalur belajar** hanya mengurutkan materi yang sudah terbit; kemajuannya memakai `learning_progress` yang sudah ada.
 68. Kebijakan privasi perlu menyebut doa favorit sebelum rilis (versi dinaikkan bersama migration baru).
+69. **Getar tasbih** (28 Desember 2026): kotak centang hanya tampil di perangkat yang bisa bergetar. iPhone/iPad, Firefox, dan laptop mendapat penjelasan alasannya. Chrome di laptop menyediakan `navigator.vibrate` walau tidak ada motornya, jadi jenis perangkat ikut diperiksa (`vibration-support.ts`). Getaran per hitungan 50 ms karena 20 ms tidak terasa di sebagian HP.
