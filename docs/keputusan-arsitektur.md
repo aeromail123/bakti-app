@@ -89,3 +89,5 @@ Sumber data: kabupaten/kota dan batas kecamatan dari `cahyadsn/wilayah` dan `cah
 54. **Pohon pertumbuhan** hanya gambar dari level pencapaian. Tidak layu karena waktu dan tidak dibandingkan antar pengguna.
 55. **Kalender Hijriah** memakai daftar awal bulan (`hijri_months`), bukan rumus. Data Desember 2025 sampai Januari 2028 disusun dari pemberitaan kalender Kemenag, bukan dari berkas resminya. Setelah sidang isbat, Super Admin menggesernya di Pengaturan Sistem; database menolak bulan yang bukan 29 atau 30 hari dan mencatat perubahan. Di luar daftar, aplikasi berkata belum tersedia.
 56. **Dinding apresiasi** adalah kolom `appreciations.on_wall`. Hanya pengirim yang bisa menampilkan pesan; penerima hanya bisa menurunkannya.
+
+69. **Getar tasbih** (28 Desember 2026): kotak centang hanya tampil di perangkat yang bisa bergetar. iPhone/iPad, Firefox, dan laptop mendapat penjelasan alasannya. Chrome di laptop menyediakan `navigator.vibrate` walau tidak ada motornya, jadi jenis perangkat ikut diperiksa (`vibration-support.ts`). Getaran per hitungan 50 ms karena 20 ms tidak terasa di sebagian HP.
